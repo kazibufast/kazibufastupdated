@@ -12,6 +12,13 @@
         <!-- Validation Errors -->
         <x-auth-validation-errors class="mb-4" :errors="$errors" />
 
+        @if(session('error'))
+            <div class="alert alert-danger" role="alert">
+                <div class="alert-text" style="color: red;">{{ session('error') }}</div>
+            </div>
+            <br>
+        @endif
+
         <form method="POST" action="{{ route('login') }}">
             @csrf
 
@@ -19,7 +26,7 @@
             <div>
                 <x-label for="email" :value="__('Email')" />
 
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
+                <x-input id="email" placeholder="Enter your email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
             </div>
 
             <!-- Password -->
@@ -29,6 +36,7 @@
                 <x-input id="password" class="block mt-1 w-full"
                                 type="password"
                                 name="password"
+                                placeholder="Enter your password"
                                 required autocomplete="current-password" />
             </div>
 
@@ -41,11 +49,11 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
+                <!-- @if (Route::has('password.request'))
                     <a class="underline text-sm text-gray-600 hover:text-gray-900" href="{{ route('password.request') }}">
                         {{ __('Forgot your password?') }}
                     </a>
-                @endif
+                @endif -->
 
                 <x-button class="ml-3">
                     {{ __('Log in') }}

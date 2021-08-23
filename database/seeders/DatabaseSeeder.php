@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
         $admin->address             =   'Bohol';
         $admin->mobile_number       =   '09053042246';
         $admin->email               =   'admin@kazibufastnet.com';
-        $admin->password            =   \Hash::make('kazibufast');
+        $admin->password            =   \Hash::make('admin');
         $admin->user_type           =   'admin';
         $admin->registration_date   =   now();
         $admin->save();

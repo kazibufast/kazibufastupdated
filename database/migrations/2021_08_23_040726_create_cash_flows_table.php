@@ -22,6 +22,7 @@ class CreateCashFlowsTable extends Migration
             $table->string('details')->nullable();
             $table->string('reference_number')->nullable();
             $table->date('date');
+            $table->string('type');
             $table->double('debit_amount')->nullable();
             $table->double('credit_amount')->nullable();
             $table->softDeletes();
