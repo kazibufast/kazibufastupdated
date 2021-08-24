@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Plan extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function adder()
+    {
+        return $this->belongsTo(User::class, 'added_by', 'id');
+    }
 }

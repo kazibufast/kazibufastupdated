@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+use App\Models\DataHistory;
+use Carbon\Carbon;
+use Illuminate\Support\Str;
+use App\Mail\SendUserCredentialMail;
+use App\Mail\SendPasswordResetMail;
+use Illuminate\Support\Facades\Mail;
+
+class ClientController extends Controller
+{
+    public function index()
+    {
+        $clients    =   User::where('user_type', 'client')->get();
+
+        return view('clients.index', compact('clients'));
+    }
+
+    public function create()
+    {
+        return view('clients.create');
+    }
+
+    public function edit($id)
+    {
+        $user   =   User::find($id);
+
+        return view('clients.edit', compact('user'));
+    }
+
+    public function view($id)
+    {
+        $user   =   User::find($id);
+
+        return view('clients.view', compact('user'));
+    }
+
+    public function destroy($id)
+    {
+        $user   =   User::find($id);
+        $client =   $user;
+        $user->delete();
+
+        $data               =   new DataHistory;
+        $data->type         =   'client';
+        $data->description  =   'Deleted client ' . $client->name;
+        $data->prev_data    =   json_encode($client);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return response()->json(['message' => 'deleted client']);
+    }
+
+    public function store(Request $request)
+    {
+        $this->validate($request,[
+            'name'              =>  'required',
+            'email'             =>  'required|email|unique:users',
+            'address'           =>  'required',
+            'mobile_number'     =>  'required|unique:users',
+            'registration_date' =>  'required'
+        ]);
+
+        $password_random                =   Str::random(10);
+
+        $client                         =   new User;
+        $client->name                   =   $request->name;
+        $client->email                  =   $request->email;
+        $client->mobile_number          =   $request->mobile_number;
+        $client->address                =   $request->address;
+        $client->registration_date      =   $request->registration_date;
+        $client->user_type              =   'client';
+        $client->added_by               =   \Auth::user()->id;
+        $client->password               =   \Hash::make($password_random);
+        $client->status                 =   1;
+        $client->save();
+        
+        $data               =   new DataHistory;
+        $data->type         =   'client';
+        $data->description  =   'Added new ' . $client->user_type;
+        $data->new_data     =   json_encode($client);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        Mail::to($client->email)->queue(new SendUserCredentialMail($client->name, $client->email, $password_random));
+
+        return redirect('clients')->withSuccess('New client added successfully.');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->validate($request,[
+            'name'              =>  'required',
+            'email'             =>  'required|email|unique:users,email,'.$id,
+            'address'           =>  'required',
+            'mobile_number'     =>  'required|unique:users,mobile_number,'.$id,
+            'registration_date' =>  'required'
+        ]);
+
+        $password_random                =   Str::random(10);;
+
+        $data                           =   new DataHistory;
+        $client                         =   User::find($id);
+        $data->prev_data                =   json_encode($client);
+
+        $client->name                   =   $request->name;
+        $client->email                  =   $request->email;
+        $client->mobile_number          =   $request->mobile_number;
+        $client->address                =   $request->address;
+        $client->registration_date      =   $request->registration_date;
+        $client->user_type              =   'client';
+        $client->added_by               =   \Auth::user()->id;
+        $client->password               =   \Hash::make($password_random);
+        $client->status                 =   1;
+        $client->save();
+        
+        $data->type                     =   'client';
+        $data->description              =   'Updated client.';
+        $data->new_data                 =   json_encode($client);
+        $data->user_id                  =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('clients')->withSuccess('Client updated successfully.');
+    }
+
+    public function resetPassword($id)
+    {
+        $password_random    =   Str::random(10);
+        $user               =   User::find($id);
+        $client             =   $user;
+        $user->password     =   \Hash::make($password_random);
+        $user->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'client';
+        $data->description  =   'Reset password of ' . $client->name;
+        $data->new_data     =   json_encode($user);
+        $data->prev_data    =   json_encode($client);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        Mail::to($client->email)->queue(new SendPasswordResetMail($client->name, $client->email, $password_random));
+
+        return response()->json(['message' => 'password reset']);
+    }
+}

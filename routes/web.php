@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\SystemSettingController;
+use App\Http\Controllers\PlanController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -14,6 +18,42 @@ use App\Http\Controllers\HomeController;
 */
 Route::prefix('/')->middleware(['auth'])->group(function(){
     Route::get('/', [HomeController::class, 'index']);
+
+    Route::prefix('clients')->group(function(){
+        Route::get('/', [ClientController::class, 'index']);
+        Route::get('create', [ClientController::class, 'create']);
+        Route::get('edit/{id}', [ClientController::class, 'edit']);
+        Route::get('view/{id}', [ClientController::class, 'view']);
+        Route::post('destroy/{id}', [ClientController::class, 'destroy']);
+        Route::post('reset-password/{id}', [ClientController::class, 'resetPassword']);
+        Route::post('update/{id}', [ClientController::class, 'update']);
+        Route::post('store', [ClientController::class, 'store']);
+    });
+
+    Route::prefix('users')->group(function(){
+        Route::get('/', [UserController::class, 'index']);
+        Route::get('create', [UserController::class, 'create']);
+        Route::get('edit/{id}', [UserController::class, 'edit']);
+        Route::get('view/{id}', [UserController::class, 'view']);
+        Route::post('destroy/{id}', [UserController::class, 'destroy']);
+        Route::post('reset-password/{id}', [UserController::class, 'resetPassword']);
+        Route::post('update/{id}', [UserController::class, 'update']);
+        Route::post('store', [UserController::class, 'store']);
+    });
+
+    Route::prefix('system-settings')->group(function(){
+        Route::get('/', [SystemSettingController::class, 'index']);
+        Route::post('update', [SystemSettingController::class, 'update']);
+    });
+
+    Route::prefix('plans')->group(function(){
+        Route::get('/', [PlanController::class, 'index']);
+        Route::get('create', [PlanController::class, 'create']);
+        Route::get('edit/{id}', [PlanController::class, 'edit']);
+        Route::post('destroy/{id}', [PlanController::class, 'destroy']);
+        Route::post('update/{id}', [PlanController::class, 'update']);
+        Route::post('store', [PlanController::class, 'store']);
+    });
 });
 
 require __DIR__.'/auth.php';

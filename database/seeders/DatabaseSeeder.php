@@ -28,5 +28,9 @@ class DatabaseSeeder extends Seeder
         $data->description  =   'Added new ' . $admin->user_type;
         $data->new_data     =   json_encode($admin);
         $data->save();
+
+        $system_setting                         =   new \App\Models\SystemSetting;
+        $system_setting->due_date_notification  =   5;
+        $system_setting->save();
     }
 }

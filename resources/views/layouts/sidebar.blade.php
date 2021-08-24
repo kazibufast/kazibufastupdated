@@ -1,12 +1,12 @@
 <nav class="sidebar">
     <div class="logo d-flex justify-content-between">
-        <a href="index.html"><img src="img/logo.png" alt=""></a>
+        <a href="{{ url('/') }}"><img src="{{ asset('img/logo.png') }}" alt=""></a>
         <div class="sidebar_close_icon d-lg-none">
             <i class="ti-close"></i>
         </div>
     </div>
     <ul id="sidebar_menu">
-        <li class="mm-active">
+        <li class="">
           <a  href="{{ url('/') }}"  aria-expanded="false">
           <img src="{{ asset('img/1.svg') }}" alt="">
             <span>Dashboard</span>
@@ -15,7 +15,7 @@
         </li>
 
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('clients') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Clients</span>
           </a>
@@ -29,7 +29,7 @@
         </li>
 
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('plans') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Plans</span>
           </a>
@@ -65,6 +65,7 @@
 
         <hr>
         
+        @if(\Auth::user()->user_type == 'admin')
         <li class="">
           <a href="javascript:void(0);" aria-expanded="false">
             <span>System</span>
@@ -72,16 +73,17 @@
         </li>
 
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('users') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Users</span>
           </a>
         </li>
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('system-settings') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>System Settings</span>
           </a>
         </li>
+        @endif
       </ul>
 </nav>

@@ -18,7 +18,7 @@
                         </li> -->
                     </div>
                     <div class="profile_info">
-                        <img src="img/client_img.png" alt="#">
+                        <img src="{{ asset('img/client_img.png') }}" style="height: 50px; width: 50px;" alt="#">
                         <div class="profile_info_iner">
                             <p>Welcome {{ ucfirst(\Auth::user()->user_type) }}</p>
                             <h5>{{ ucwords(\Auth::user()->name) }}</h5>

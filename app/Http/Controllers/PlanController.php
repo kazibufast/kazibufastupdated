@@ -3,8 +3,94 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Plan;
+use App\Models\DataHistory;
 
 class PlanController extends Controller
 {
-    //
+    public function index()
+    {
+        $plans  =   Plan::all();
+
+        return view('plans.index', compact('plans'));
+    }
+
+    public function create()
+    {
+        return view('plans.create');
+    }
+    
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'name'          =>  'required|unique:plans',
+            'description'   =>  'required',
+            'price'         =>  'required'
+        ]);
+
+        $plan               =   new Plan;
+        $plan->name         =   $request->name;
+        $plan->description  =   $request->description;
+        $plan->price        =   $request->price;
+        $plan->added_by     =   \Auth::user()->id;
+        $plan->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'plan';
+        $data->description  =   'Added new plan ' . $plan->name;
+        $data->new_data     =   json_encode($plan);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('plans')->withSuccess('New plan added successfully.');
+    }
+
+    public function edit($id)
+    {
+        $plan   =   Plan::find($id);
+
+        return view('plans.edit', compact('plan'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            'name'          =>  'required|unique:plans,name,'.$id,
+            'description'   =>  'required',
+            'price'         =>  'required'
+        ]);
+
+        $plan               =   Plan::find($id);
+        $plan1              =   $plan;
+        $plan->name         =   $request->name;
+        $plan->description  =   $request->description;
+        $plan->price        =   $request->price;
+        $plan->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'plan';
+        $data->description  =   'Updated plan ' . $plan->name;
+        $data->new_data     =   json_encode($plan);
+        $data->prev_data    =   json_encode($plan1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('plans')->withSuccess('Plan updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        $plan   =   Plan::find($id);
+        $plan1  =   $plan;
+        $plan->delete();
+
+        $data               =   new DataHistory;
+        $data->type         =   'plan';
+        $data->description  =   'Deleted plan ' . $plan1->name;
+        $data->prev_data    =   json_encode($plan1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return response()->json(['message' => 'deleted client']);
+    }
 }

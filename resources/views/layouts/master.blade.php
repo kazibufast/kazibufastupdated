@@ -5,7 +5,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>{{ env('APP_NAME') }} - @yield('title')</title>
+    <title> @yield('title') - {{ env('APP_NAME') }}</title>
 
     <link rel="icon" href="{{ asset('img/kazibufast.png') }}" type="image/png">
     <link rel="stylesheet" href="{{ asset('admin/css/bootstrap.min.css') }}" />
@@ -13,14 +13,12 @@
     <link rel="stylesheet" href="{{ asset('admin/css/swiper.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/select2.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/nice-select.css') }}" />
-    <link rel="stylesheet" href="{{ asset('admin/css/owl.carousel.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/gijgo.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('admin/css/all.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('fontawesome/css/all.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/tagsinput.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/jquery.dataTables.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/responsive.dataTables.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/buttons.dataTables.min.css') }}" />
-    <link rel="stylesheet" href="{{ asset('admin/css/summernote-bs4.css') }}" />
     <link rel="stylesheet" href="{{ asset('admin/css/morris.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/material-icons.css') }}" />
 
@@ -59,7 +57,6 @@
     <script src="{{ asset('admin/js/jquery.counterup.min.js') }}"></script>
     <script src="{{ asset('admin/js/swiper.min.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.nice-select.min.js') }}"></script>
-    <script src="{{ asset('admin/js/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('admin/js/gijgo.min.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset('admin/js/dataTables.responsive.min.js') }}"></script>
@@ -73,8 +70,8 @@
     <script src="{{ asset('admin/js/chart2.min.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.barfiller.js') }}"></script>
     <script src="{{ asset('admin/js/tagsinput.js') }}"></script>
-    <script src="{{ asset('admin/js/summernote-bs4.js') }}"></script>
     <script src="{{ asset('admin/js/apexcharts.js') }}"></script>
+    <script src="{{ asset('admin/js/sweetalert.min.js') }}"></script>
     <script src="{{ asset('admin/js/custom.js') }}"></script>
     <!-- <script src="{{ asset('admin/js/active_chart.js') }}"></script>
     <script src="{{ asset('admin/js/radial_active.js') }}"></script>
@@ -82,5 +79,7 @@
     <script src="{{ asset('admin/js/area_chart.js') }}"></script>
     <script src="{{ asset('admin/js/bar_active_1.js') }}"></script>
     <script src="{{ asset('admin/js/chartjs_active.js') }}"></script> -->
+
+    @yield('scripts')
 </body>
 </html>

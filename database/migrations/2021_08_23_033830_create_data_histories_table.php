@@ -19,6 +19,7 @@ class CreateDataHistoriesTable extends Migration
             $table->string('description')->nullable();
             $table->longText('new_data')->nullable();
             $table->longText('prev_data')->nullable();
+            $table->bigInteger('user_id')->nullable();
             $table->timestamps();
         });
     }
