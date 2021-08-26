@@ -9,4 +9,24 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Subscription extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo(Plan::class);
+    }
+
+    public function adder()
+    {
+        return $this->belongsTo(User::class, 'added_by', 'id');
+    }
+
+    public function billing()
+    {
+        return $this->hasMany(Billing::class);
+    }
 }

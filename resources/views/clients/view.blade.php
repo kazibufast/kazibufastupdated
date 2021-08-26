@@ -44,8 +44,77 @@
             </li>
         </ul>
         <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">...</div>
-            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">...</div>
+            <div class="tab-pane fade show active p-3" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <div class="QA_section card mb-4 col-6">
+                    <div class="card-body">
+                        <div class="white_box_tittle list_header">
+                            <h4><a href="{{ url('subscriptions/view', $user->current_subscription->id) }}">Current Subscription</a></h4>
+                        </div>
+                        <table style="width: 100%;" class="mb-4">
+                            <tr>
+                                <td><h5>Subscription ID:</h5></td>
+                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->subscription_id }}</h5></td>
+                            </tr>
+                            <tr>
+                                <td><h5>Client Name:</h5></td>
+                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->user->name }}</h5></td>
+                            </tr>
+                            <tr>
+                                <td><h5>Plan:</h5></td>
+                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->plan->name }}</h5></td>
+                            </tr>
+                            <tr>
+                                <td><h5>Status:</h5></td>
+                                <td><h5 class="font-weight-bold text-warning">{{ ucfirst($user->current_subscription->status) }}</h5></td>
+                            </tr>
+                            <tr>
+                                <td><h5>Date Started:</h5></td>
+                                <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($user->current_subscription->start_date)->format('F d, Y') }}</h5></td>
+                            </tr>
+                            @if($user->current_subscription->status != 'active')
+                            <tr>
+                                <td><h5>Date Ended:</h5></td>
+                                <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($user->current_subscription->end_date)->format('F d, Y') }}</h5></td>
+                            </tr>
+                            @endif
+                            <tr>
+                                <td><h5>Added By:</h5></td>
+                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->adder->name }}</h5></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade p-3" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                <div class="QA_section">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Subscription ID</th>
+                                <th>Due Date</th>
+                                <th>Payment Date</th>
+                                <th>Amount Due</th>
+                                <th>Amount Paid</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($user->billing as $k => $bill)
+                                <tr>
+                                    <td>{{ ++$k }}</td>
+                                    <td><a href="{{ url('subscriptions/view', $bill->subscription->id) }}">{{ $bill->reference_number }}</a></td>
+                                    <td>{{ \Carbon\Carbon::parse($bill->due_date)->format('F d, Y') }}</td>
+                                    <td>{{ $bill->payment_date ? \Carbon\Carbon::parse($bill->payment_date)->format('F d, Y') : '' }}</td>
+                                    <td>{{ number_format($bill->amount_due, 2) }}</td>
+                                    <td>{{ $bill->amount_paid ? number_format($bill->amount_paid, 2) : '' }}</td>
+                                    <td><span class="@if($bill->status == 'active') text-warning @else text-danger @endif">{{ ucfirst($bill->status) }}</span></td>
+                                </tr>
+                            @endforeach 
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>

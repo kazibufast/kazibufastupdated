@@ -28,10 +28,10 @@
 
 
     //niceselect select jquery
-    $('.nice_Select').niceSelect();
+    // $('.nice_Select').niceSelect();
     //niceselect select jquery
-    $('.nice_Select2').niceSelect();
-    $('.default_sel').niceSelect();
+    // $('.nice_Select2').niceSelect();
+    // $('.default_sel').niceSelect();
 
     $(document).ready(function () {
         $('#start_datepicker').datepicker();

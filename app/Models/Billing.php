@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Billing extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function subscription()
+    {
+        return $this->belongsTo(Subscription::class);
+    }
 }

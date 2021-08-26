@@ -10,9 +10,9 @@
                 </div>
                 <div class="header_right d-flex justify-content-between align-items-center">
                     <div class="header_notification_warp d-flex align-items-center">
-                        <li>
+                        <!-- <li>
                             <a href="#"> <img src="{{asset('img/bell.svg') }}" alt=""> </a>
-                        </li>
+                        </li> -->
                         <!-- <li>
                             <a href="#"> <img src="{{ asset('img/msg.svg') }}" alt=""> </a>
                         </li> -->
@@ -23,9 +23,12 @@
                             <p>Welcome {{ ucfirst(\Auth::user()->user_type) }}</p>
                             <h5>{{ ucwords(\Auth::user()->name) }}</h5>
                             <div class="profile_info_details">
-                                <a href="#">My Profile <i class="ti-user"></i></a>
-                                <a href="#">Settings <i class="ti-settings"></i></a>
-                                <a href="#">Log Out <i class="ti-shift-left"></i></a>
+                                <a href="{{ url('profile') }}">My Profile <i class="ti-user"></i></a>
+                                <a href="{{ url('profile/settings') }}">Settings <i class="ti-settings"></i></a>
+                                <a href="#" id="logout">Log Out <i class="ti-shift-left"></i></a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                    @csrf
+                                </form>
                             </div>
                         </div>
                     </div>

@@ -18,13 +18,13 @@ class CreateBillingsTable extends Migration
             $table->bigInteger('user_id');
             $table->bigInteger('plan_id');
             $table->bigInteger('subscription_id');
-            $table->bigInteger('transacted_by');
+            $table->bigInteger('transacted_by')->nullable();
             $table->string('reference_number')->nullable();
             $table->string('transaction_number')->nullable();
             $table->date('due_date');
             $table->date('payment_date')->nullable();
             $table->double('amount_due', 15, 2);
-            $table->double('amount_paid', 15, 2);
+            $table->double('amount_paid', 15, 2)->nullable();
             $table->double('balance', 15, 2)->defualt(0);
             $table->string('status')->default('unpaid');
             $table->string('remarks')->nullable();

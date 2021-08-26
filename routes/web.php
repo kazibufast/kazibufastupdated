@@ -6,6 +6,12 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\PlanController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\BillingController;
+use App\Http\Controllers\CashFlowController;
+use App\Http\Controllers\ProfileController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -53,6 +59,33 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('destroy/{id}', [PlanController::class, 'destroy']);
         Route::post('update/{id}', [PlanController::class, 'update']);
         Route::post('store', [PlanController::class, 'store']);
+    });
+
+    Route::prefix('subscriptions')->group(function(){
+        Route::get('/', [SubscriptionController::class, 'index']);
+        Route::get('create', [SubscriptionController::class, 'create']);
+        Route::post('store', [SubscriptionController::class, 'store']);
+        Route::get('view/{id}', [SubscriptionController::class, 'view']);
+        Route::post('destroy/{id}', [SubscriptionController::class, 'destroy']);
+    });
+
+    Route::prefix('billing')->group(function(){
+        Route::get('/', [BillingController::class, 'index']);
+    });
+
+    Route::prefix('cashflow')->group(function(){
+        Route::get('/', [CashFlowController::class, 'index']);
+    });
+    
+    Route::prefix('announcements')->group(function(){
+        Route::get('/', [AnnouncementController::class, 'index']);
+    });
+    
+    Route::prefix('profile')->group(function(){
+        Route::get('/', [ProfileController::class, 'index']);
+        Route::get('settings', [ProfileController::class, 'settings']);
+        Route::post('update-profile/{id}', [ProfileController::class, 'updateProfile']);
+        Route::post('update-settings/{id}', [ProfileController::class, 'updateSettings']);
     });
 });
 

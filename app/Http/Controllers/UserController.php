@@ -74,7 +74,6 @@ class UserController extends Controller
         $user->mobile_number        =   $request->mobile_number;
         $user->address              =   $request->address;
         $user->registration_date    =   $request->registration_date;
-        $user->user_type            =   'user';
         $user->added_by             =   \Auth::user()->id;
         $user->password             =   \Hash::make($password_random);
         $user->status               =   1;
@@ -88,8 +87,9 @@ class UserController extends Controller
         $data->user_id      =   \Auth::user()->id;
         $data->save();
 
-        Mail::to($user->email)->queue(new SendUserCredentialMail($user->name, $user->email, $password_random));
-
+        if(env('APP_ENV') == 'production'){
+            Mail::to($user->email)->queue(new SendUserCredentialMail($user->name, $user->email, $password_random));
+        }
         return redirect('users')->withSuccess('New user added successfully.');
     }
 
@@ -115,7 +115,6 @@ class UserController extends Controller
         $user->mobile_number          =   $request->mobile_number;
         $user->address                =   $request->address;
         $user->registration_date      =   $request->registration_date;
-        $user->user_type              =   'user';
         $user->added_by               =   \Auth::user()->id;
         $user->password               =   \Hash::make($password_random);
         $user->status                 =   1;
@@ -148,8 +147,9 @@ class UserController extends Controller
         $data->user_id      =   \Auth::user()->id;
         $data->save();
 
-        Mail::to($userd->email)->queue(new SendPasswordResetMail($userd->name, $userd->email, $password_random));
-
+        if(env('APP_ENV') == 'production'){
+            Mail::to($userd->email)->queue(new SendPasswordResetMail($userd->name, $userd->email, $password_random));
+        }
         return response()->json(['message' => 'password reset']);
     }
 }

@@ -86,7 +86,9 @@ class ClientController extends Controller
         $data->user_id      =   \Auth::user()->id;
         $data->save();
 
-        Mail::to($client->email)->queue(new SendUserCredentialMail($client->name, $client->email, $password_random));
+        if(env('APP_ENV') == 'production'){
+            Mail::to($client->email)->queue(new SendUserCredentialMail($client->name, $client->email, $password_random));
+        }
 
         return redirect('clients')->withSuccess('New client added successfully.');
     }
@@ -143,8 +145,10 @@ class ClientController extends Controller
         $data->user_id      =   \Auth::user()->id;
         $data->save();
 
-        Mail::to($client->email)->queue(new SendPasswordResetMail($client->name, $client->email, $password_random));
-
+        if(env('APP_ENV') == 'production'){
+            Mail::to($client->email)->queue(new SendPasswordResetMail($client->name, $client->email, $password_random));
+        }
+        
         return response()->json(['message' => 'password reset']);
     }
 }

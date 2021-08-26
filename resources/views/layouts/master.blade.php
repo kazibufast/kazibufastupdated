@@ -56,7 +56,7 @@
     <script src="{{ asset('admin/js/Chart.min.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.counterup.min.js') }}"></script>
     <script src="{{ asset('admin/js/swiper.min.js') }}"></script>
-    <script src="{{ asset('admin/js/jquery.nice-select.min.js') }}"></script>
+    <script src="{{ asset('admin/js/select2.min.js') }}"></script>
     <script src="{{ asset('admin/js/gijgo.min.js') }}"></script>
     <script src="{{ asset('admin/js/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset('admin/js/dataTables.responsive.min.js') }}"></script>
@@ -80,6 +80,28 @@
     <script src="{{ asset('admin/js/bar_active_1.js') }}"></script>
     <script src="{{ asset('admin/js/chartjs_active.js') }}"></script> -->
 
+    <script>
+
+        $('#logout').click(function(e){
+            e.preventDefault();
+            swal({
+                title: "Confirmation",
+                text: "Are you sure you want to logout?",
+                icon: "warning",
+                buttons: ["No", "Yes"],
+                dangerMode: false,
+            })
+            .then((willLogout) => {
+                if (willLogout){
+
+                    $('#logout-form').submit();
+                    
+                }
+            });
+        });
+
+    </script>
     @yield('scripts')
+    
 </body>
 </html>

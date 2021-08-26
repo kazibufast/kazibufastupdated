@@ -47,4 +47,19 @@ class User extends Authenticatable
     {
         return $this->belongsTo(User::class, 'added_by', 'id');
     }
+
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function getCurrentSubscriptionAttribute()
+    {
+        return $this->subscriptions()->where('status', 'active')->first();
+    }
+
+    public function billing()
+    {
+        return $this->hasMany(Billing::class);
+    }
 }

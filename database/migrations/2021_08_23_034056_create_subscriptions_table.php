@@ -19,7 +19,7 @@ class CreateSubscriptionsTable extends Migration
             $table->bigInteger('plan_id');
             $table->date('start_date')->nullable();
             $table->date('end_date')->nullable();
-            $table->string('status')->default(1);
+            $table->string('status')->default('active');
             $table->bigInteger('added_by');
             $table->softDeletes();
             $table->timestamps();

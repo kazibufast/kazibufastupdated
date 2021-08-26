@@ -22,7 +22,7 @@
         </li>
 
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('subscriptions') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Subscriptions</span>
           </a>
@@ -35,12 +35,12 @@
           </a>
         </li>
 
-        <li class="">
+        <!-- <li class="">
           <a href="{{ url('/') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Tickets</span>
           </a>
-        </li>
+        </li> -->
 
         <hr>
 
@@ -51,13 +51,14 @@
         </li>
 
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('billing') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Billing</span>
           </a>
         </li>
+
         <li class="">
-          <a href="{{ url('/') }}" aria-expanded="false">
+          <a href="{{ url('cashflow') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Cash Flow</span>
           </a>
@@ -73,11 +74,19 @@
         </li>
 
         <li class="">
+          <a href="{{ url('announcements') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>Announcements</span>
+          </a>
+        </li>
+
+        <li class="">
           <a href="{{ url('users') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Users</span>
           </a>
         </li>
+
         <li class="">
           <a href="{{ url('system-settings') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
