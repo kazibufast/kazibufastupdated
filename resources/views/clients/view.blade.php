@@ -47,6 +47,7 @@
             <div class="tab-pane fade show active p-3" id="home" role="tabpanel" aria-labelledby="home-tab">
                 <div class="QA_section card mb-4 col-6">
                     <div class="card-body">
+                        @if($user->current_subscription)
                         <div class="white_box_tittle list_header">
                             <h4><a href="{{ url('subscriptions/view', $user->current_subscription->id) }}">Current Subscription</a></h4>
                         </div>
@@ -82,6 +83,11 @@
                                 <td><h5 class="font-weight-bold">{{ $user->current_subscription->adder->name }}</h5></td>
                             </tr>
                         </table>
+                        @else
+                        <div class="white_box_tittle list_header">
+                            <h4><a href="{{ url('subscriptions/create') }}">Add Subscription</a></h4>
+                        </div>
+                        @endif
                     </div>
                 </div>
             </div>

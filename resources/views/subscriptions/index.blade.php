@@ -5,7 +5,7 @@
 <div class="col-12">
     <div class="QA_section">
         <div class="white_box_tittle list_header">
-            <h4>List Of Subscriptions ({{ 0 }})</h4>
+            <h4>List Of Subscriptions ({{ $subscriptions->count() }})</h4>
             <div class="box_right d-flex lms_block">
                 <div class="add_button ml-10">
                     <a href="{{ url('subscriptions/create') }}" class="btn_1">Add New</a>
