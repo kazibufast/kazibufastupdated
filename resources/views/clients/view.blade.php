@@ -45,51 +45,50 @@
         </ul>
         <div class="tab-content" id="myTabContent">
             <div class="tab-pane fade show active p-3" id="home" role="tabpanel" aria-labelledby="home-tab">
-                <div class="QA_section card mb-4 col-6">
-                    <div class="card-body">
-                        @if($user->current_subscription)
-                        <div class="white_box_tittle list_header">
-                            <h4><a href="{{ url('subscriptions/view', $user->current_subscription->id) }}">Current Subscription</a></h4>
-                        </div>
-                        <table style="width: 100%;" class="mb-4">
-                            <tr>
-                                <td><h5>Subscription ID:</h5></td>
-                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->subscription_id }}</h5></td>
-                            </tr>
-                            <tr>
-                                <td><h5>Client Name:</h5></td>
-                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->user->name }}</h5></td>
-                            </tr>
-                            <tr>
-                                <td><h5>Plan:</h5></td>
-                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->plan->name }}</h5></td>
-                            </tr>
-                            <tr>
-                                <td><h5>Status:</h5></td>
-                                <td><h5 class="font-weight-bold text-warning">{{ ucfirst($user->current_subscription->status) }}</h5></td>
-                            </tr>
-                            <tr>
-                                <td><h5>Date Started:</h5></td>
-                                <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($user->current_subscription->start_date)->format('F d, Y') }}</h5></td>
-                            </tr>
-                            @if($user->current_subscription->status != 'active')
-                            <tr>
-                                <td><h5>Date Ended:</h5></td>
-                                <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($user->current_subscription->end_date)->format('F d, Y') }}</h5></td>
-                            </tr>
-                            @endif
-                            <tr>
-                                <td><h5>Added By:</h5></td>
-                                <td><h5 class="font-weight-bold">{{ $user->current_subscription->adder->name }}</h5></td>
-                            </tr>
-                        </table>
-                        @else
-                        <div class="white_box_tittle list_header">
-                            <h4><a href="{{ url('subscriptions/create') }}">Add Subscription</a></h4>
-                        </div>
-                        @endif
-                    </div>
+                <div class="white_box_tittle list_header">
+                    <h4>Current Subscriptions</h4>
                 </div>
+                <div class="alert alert-info alert-dismissible fade show col-6" role="alert">
+                    <strong>Info!</strong> Click account number to view subscription details.
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>  
+                @foreach($user->subscriptions as $subscription)
+                    <div class="QA_section card mb-3 col-6">
+                        <div class="card-body">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 40%;"><h5>Account No.:</h5></td>
+                                    <td><h5 class="font-weight-bold"><a href="{{ url('subscriptions/view', $subscription->id) }}">{{ $subscription->subscription_id }}</h5></a></td>
+                                </tr>
+                                <tr>
+                                    <td><h5>Plan:</h5></td>
+                                    <td><h5 class="font-weight-bold">{{ $subscription->plan->name }}</h5></td>
+                                </tr>
+                                <tr>
+                                    <td><h5>Status:</h5></td>
+                                    <td>
+                                        <h5 class="font-weight-bold 
+                                            @if($subscription->status == 'active') text-success @endif
+                                            @if($subscription->status == 'for-installation') text-secondary @endif
+                                            @if($subscription->status == 'pending') text-warning @endif
+                                            @if($subscription->status == 'ended') text-danger @endif
+                                        ">
+                                            {{ ucfirst($subscription->status) }}
+                                        </h5>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                @endforeach
+
+                @if(!$user->subscriptions)
+                    <div class="white_box_tittle list_header">
+                        <h4><a href="{{ url('subscriptions/create') }}">Add Subscription</a></h4>
+                    </div>
+                @endif
             </div>
             <div class="tab-pane fade p-3" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                 <div class="QA_section">
@@ -97,7 +96,7 @@
                         <thead>
                             <tr>
                                 <th>#</th>
-                                <th>Subscription ID</th>
+                                <th>Account No.</th>
                                 <th>Due Date</th>
                                 <th>Payment Date</th>
                                 <th>Amount Due</th>

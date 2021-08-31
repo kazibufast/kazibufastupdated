@@ -11,7 +11,7 @@
             @csrf
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="subsID">Subscription ID</label>
+                    <label for="subsID">Account No.</label>
                     <input type="text" readonly class="form-control @error('subscription_id') is-invalid @enderror" name="subscription_id" id="subsID" value="{{ old('subscription_id', $subscription_id) }}">
                 </div>
             </div>
@@ -51,9 +51,9 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="startDate">Start Date</label>
-                    <input type="date" class="form-control @error('start_date') is-invalid @enderror" name="start_date" id="startDate" value="{{ old('start_date', \Carbon\Carbon::now()->toDateString()) }}">
-                    @error('start_date')
+                    <label for="transactionDate">Transaction Date</label>
+                    <input type="date" class="form-control @error('transaction_date') is-invalid @enderror" name="transaction_date" id="transactionDate" value="{{ old('transaction_date', \Carbon\Carbon::now()->toDateString()) }}">
+                    @error('transaction_date')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
@@ -62,9 +62,16 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="nextDue">Next Due Date</label>
-                    <input type="date" class="form-control @error('next_due_date') is-invalid @enderror" name="next_due_date" id="nextDue" value="{{ old('next_due_date', \Carbon\Carbon::now()->addMonths(1)->toDateString()) }}">
-                    @error('next_due_date')
+                    <label for="referralId">Referral</label>
+                    <select class="form-control @error('referral') is-invalid @enderror" name="referral" id="referralId">
+                        <option value="" selected disabled>Select referral</option>
+                        @foreach($all_users as $user)
+                            @if($user->subscriptions->where('status', 'active')->count() < 1)
+                                <option value="{{ $user->id }}" {{ old('referral') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                    @error('referral')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
@@ -72,7 +79,7 @@
                 </div>
             </div>
 
-            <a href="{{ url('users') }}" class="btn btn-secondary mt-3">Cancel</a>
+            <a href="{{ url('subscriptions') }}" class="btn btn-secondary mt-3">Cancel</a>
             <button type="submit" class="btn btn-primary mt-3">Save</button>
         </form>
     </div>
@@ -84,6 +91,7 @@
     $(document).ready(function(){
         $('#clientName').select2();
         $('#planName').select2();
+        $('#referralId').select2();
     });    
 </script>
 @endsection

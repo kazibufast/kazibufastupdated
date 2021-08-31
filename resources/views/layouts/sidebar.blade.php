@@ -22,6 +22,13 @@
         </li>
 
         <li class="">
+          <a href="{{ url('plans') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>Plans</span>
+          </a>
+        </li>
+
+        <li class="">
           <a href="{{ url('subscriptions') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Subscriptions</span>
@@ -29,9 +36,9 @@
         </li>
 
         <li class="">
-          <a href="{{ url('plans') }}" aria-expanded="false">
+          <a href="{{ url('job-orders') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
-            <span>Plans</span>
+            <span>Job Orders</span>
           </a>
         </li>
 

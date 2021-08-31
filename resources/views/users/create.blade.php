@@ -61,7 +61,7 @@
                         <option value="admin" {{ old('user_type') == 'admin' ? 'selected' : '' }}>Admin</option>
                         <option value="sales" {{ old('user_type') == 'sales' ? 'selected' : '' }}>Sales</option>
                         <option value="tech_support" {{ old('user_type') == 'tech_support' ? 'selected' : '' }}>Tech Support</option>
-                        <option value="agent" {{ old('user_type') == 'agent' ? 'selected' : '' }}>Agent</option>
+                        <!-- <option value="agent" {{ old('user_type') == 'agent' ? 'selected' : '' }}>Agent</option> -->
                     </select>
                     @error('user_type')
                     <div class="invalid-feedback">

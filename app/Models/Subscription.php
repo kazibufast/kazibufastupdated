@@ -25,8 +25,18 @@ class Subscription extends Model
         return $this->belongsTo(User::class, 'added_by', 'id');
     }
 
+    public function referral()
+    {
+        return $this->belongsTo(User::class, 'referred_by', 'id');
+    }
+
     public function billing()
     {
         return $this->hasMany(Billing::class);
+    }
+
+    public function job_order()
+    {
+        return $this->hasOne(JobOrder::class);
     }
 }

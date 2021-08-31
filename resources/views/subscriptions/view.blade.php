@@ -10,20 +10,29 @@
             </div>
             <table style="width: 100%;" class="mb-4">
                 <tr>
-                    <td><h5>Subscription ID:</h5></td>
+                    <td><h5>Account No.:</h5></td>
                     <td><h5 class="font-weight-bold">{{ $subscription->subscription_id }}</h5></td>
                 </tr>
                 <tr>
                     <td><h5>Client Name:</h5></td>
-                    <td><h5 class="font-weight-bold">{{ $subscription->user->name }}</h5></td>
+                    <td><h5 class="font-weight-bold"><a href="{{ url('clients/view', $subscription->user->id) }}">{{ $subscription->user->name }}</a></h5></td>
                 </tr>
-                <tr>
+                <tr> 
                     <td><h5>Plan:</h5></td>
                     <td><h5 class="font-weight-bold">{{ $subscription->plan->name }}</h5></td>
                 </tr>
                 <tr>
                     <td><h5>Status:</h5></td>
-                    <td><h5 class="font-weight-bold @if($subscription->status == 'active') text-warning @else text-danger @endif">{{ ucfirst($subscription->status) }}</h5></td>
+                    <td>
+                        <h5 class="font-weight-bold 
+                            @if($subscription->status == 'active') text-success @endif
+                            @if($subscription->status == 'for-installation') text-secondary @endif
+                            @if($subscription->status == 'pending') text-warning @endif
+                            @if($subscription->status == 'ended') text-danger @endif
+                        ">
+                            {{ ucfirst($subscription->status) }}
+                        </h5>
+                    </td>
                 </tr>
                 <tr>
                     <td><h5>Date Started:</h5></td>
@@ -39,11 +48,26 @@
                     <td><h5>Added By:</h5></td>
                     <td><h5 class="font-weight-bold">{{ $subscription->adder->name }}</h5></td>
                 </tr>
+                <tr>
+                    <td><h5>Referred By:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ $subscription->referral->name }}</h5></td>
+                </tr>
             </table>
+            @if(!$subscription->job_order)
+                <a href="{{ url('job-orders/create', $subscription->id) }}" class="btn btn-primary">Create Job Order</a>
+            @endif
         </div>
     </div>
 </div>
 <div class="col-8">
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Success!</strong> {{ session('success') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>  
+    @endif
     <div class="QA_section">
         <div class="white_box_tittle list_header">
             <h4>Billing </h4>

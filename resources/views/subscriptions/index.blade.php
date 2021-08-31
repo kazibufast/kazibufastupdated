@@ -5,7 +5,19 @@
 <div class="col-12">
     <div class="QA_section">
         <div class="white_box_tittle list_header">
-            <h4>List Of Subscriptions ({{ $subscriptions->count() }})</h4>
+            <div class="box_left lms_block">
+                <h4>List Of Subscriptions ({{ $subscriptions->count() }})</h4>
+                <br>
+                <form action="" id="statusForm">
+                    <select name="status" id="status" class="form-control">
+                        <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
+                        <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
+                        <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
+                        <option value="for-installation" {{ $status == 'for-installation' ? 'selected' : '' }}>For Installation</option>
+                        <option value="ended" {{ $status == 'ended' ? 'selected' : '' }}>Ended</option>
+                    </select>
+                </form>
+            </div> 
             <div class="box_right d-flex lms_block">
                 <div class="add_button ml-10">
                     <a href="{{ url('subscriptions/create') }}" class="btn_1">Add New</a>
@@ -27,10 +39,10 @@
             <table class="table subscription_table">
                 <thead>
                     <tr>
-                        <th scope="col">ID</th>
+                        <th scope="col">Account #</th>
                         <th scope="col">Client</th>
                         <th scope="col">Plan</th>
-                        <th scope="col">Date Started</th>
+                        <th scope="col">Transaction Date</th>
                         <th scope="col">Status</th>
                         <th scope="col">Actions</th>
                     </tr>
@@ -41,8 +53,17 @@
                             <th scope="row"> <a href="#" class="question_content"> {{ $subscription->subscription_id }}</a></th>
                             <th scope="row"> <a href="#" class="question_content"> {{ $subscription->user->name }}</a></th>
                             <td>{{ $subscription->plan->name }}</td>
-                            <td>{{ $subscription->start_date }}</td>
-                            <td><span class="badge badge-pill @if($subscription->status == 'active') badge-warning @else badge-danger @endif">{{ ucfirst($subscription->status) }}</span></td>
+                            <td>{{ \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y') }}</td>
+                            <td>
+                                <span class="badge badge-pill 
+                                    @if($subscription->status == 'active') badge-success @endif
+                                    @if($subscription->status == 'for-installation') badge-secondary @endif
+                                    @if($subscription->status == 'pending') badge-warning @endif
+                                    @if($subscription->status == 'ended') badge-danger @endif
+                                ">
+                                    {{ ucfirst($subscription->status) }}
+                                </span>
+                            </td>
                             <td>
                                 <div class="btn-group dropup">
                                     <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -122,6 +143,10 @@
 
                 }
             });
+        });
+
+        $('#status').change(function(){
+            $('#statusForm').submit();
         });
         
     });

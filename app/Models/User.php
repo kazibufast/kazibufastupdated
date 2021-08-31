@@ -53,11 +53,6 @@ class User extends Authenticatable
         return $this->hasMany(Subscription::class);
     }
 
-    public function getCurrentSubscriptionAttribute()
-    {
-        return $this->subscriptions()->where('status', 'active')->first();
-    }
-
     public function billing()
     {
         return $this->hasMany(Billing::class);

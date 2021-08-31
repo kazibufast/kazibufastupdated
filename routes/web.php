@@ -11,6 +11,7 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\JobOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -67,6 +68,17 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('store', [SubscriptionController::class, 'store']);
         Route::get('view/{id}', [SubscriptionController::class, 'view']);
         Route::post('destroy/{id}', [SubscriptionController::class, 'destroy']);
+        Route::get('edit/{id}', [SubscriptionController::class, 'edit']);
+        Route::post('update/{id}', [SubscriptionController::class, 'update']);
+    });
+
+    Route::prefix('job-orders')->group(function(){
+        Route::get('/', [JobOrderController::class, 'index']);
+        Route::get('create', [JobOrderController::class, 'create']);
+        Route::post('store', [JobOrderController::class, 'store']);
+        Route::get('view/{id}', [JobOrderController::class, 'view']);
+        Route::get('edit/{id}', [JobOrderController::class, 'edit']);
+        Route::post('update/{id}', [JobOrderController::class, 'update']);
     });
 
     Route::prefix('billing')->group(function(){
