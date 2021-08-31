@@ -18,6 +18,7 @@ class CreateJobOrdersTable extends Migration
             $table->bigInteger('subscription_id');
             $table->bigInteger('client_id');
             $table->date('transaction_date');
+            $table->date('for_installation_date')->nullable();
             $table->date('installed_date')->nullable();
             $table->date('end_date')->nullable();
             $table->string('lcp_no')->nullable();

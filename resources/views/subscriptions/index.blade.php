@@ -14,6 +14,7 @@
                         <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
                         <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="for-installation" {{ $status == 'for-installation' ? 'selected' : '' }}>For Installation</option>
+                        <option value="for-installation" {{ $status == 'for-activation' ? 'selected' : '' }}>For Activation</option>
                         <option value="ended" {{ $status == 'ended' ? 'selected' : '' }}>Ended</option>
                     </select>
                 </form>
@@ -58,6 +59,7 @@
                                 <span class="badge badge-pill 
                                     @if($subscription->status == 'active') badge-success @endif
                                     @if($subscription->status == 'for-installation') badge-secondary @endif
+                                    @if($subscription->status == 'for-activation') badge-primary @endif
                                     @if($subscription->status == 'pending') badge-warning @endif
                                     @if($subscription->status == 'ended') badge-danger @endif
                                 ">

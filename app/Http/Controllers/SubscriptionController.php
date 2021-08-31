@@ -6,10 +6,13 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\DataHistory;
 use App\Models\Subscription;
+use App\Models\JobOrder;
 use App\Models\Plan;
 use App\Models\Billing;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
+use App\Mail\NewAccountMail;
+use Illuminate\Support\Facades\Mail;
 
 class SubscriptionController extends Controller
 {
@@ -58,17 +61,6 @@ class SubscriptionController extends Controller
         $subscription->subscription_id  =   $request->subscription_id;
         $subscription->save();
 
-        // $billing                    =   new Billing;
-        // $billing->user_id           =   $request->client;
-        // $billing->plan_id           =   $request->plan;
-        // $billing->subscription_id   =   $subscription->id;
-        // $billing->amount_due        =   Plan::find($request->plan)->price;
-        // $billing->due_date          =   $request->next_due_date;
-        // $billing->balance           =   Plan::find($request->plan)->price;
-        // $billing->status            =   'unpaid';
-        // $billing->reference_number  =   $request->subscription_id;
-        // $billing->save();
-
         $data               =   new DataHistory;
         $data->type         =   'subscription';
         $data->description  =   'Added new subscription';
@@ -81,9 +73,27 @@ class SubscriptionController extends Controller
 
     public function view($id)
     {
-        $subscription   =   Subscription::find($id);
+        $subscription       =   Subscription::find($id);
 
-        return view('subscriptions.view', compact('subscription'));
+        $next               =   null;
+        $next_amount_due    =   0;
+        $next_due_date      =   null;
+        $prev_bal           =   0;
+        $total_due          =   0;
+
+        if($subscription->billing){
+            $next               =   $subscription->billing()->where('status', 'unpaid')->first();
+            $next_due_date      =   $next ? $next->due_date : '';
+            $next_amount_due    =   $next ? $next->amount_due : 0;
+    
+            if($subscription->billing()->where('status', 'paid')->count() > 0){
+                $prev_bal   =   $subscription->billing()->where('status', 'paid')->orderBy('id')->first()->balance;
+            }
+
+            $total_due  =   $next_amount_due + $prev_bal;
+        }
+
+        return view('subscriptions.view', compact('subscription', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due'));
     }
 
     public function destroy($id)
@@ -140,5 +150,76 @@ class SubscriptionController extends Controller
 
         return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Subscription updated successfully.');
     }
-    
+
+    public function updateStatus(Request $request, $id)
+    {
+        $this->validate($request, [
+            'status'    =>  'required'
+        ]);
+
+        $subscription                   =   Subscription::find($id);
+
+        if($subscription->job_order){
+            $job_order                      =   JobOrder::find($subscription->job_order->id);
+            $job_order1                     =   $job_order;
+        }
+        
+        $subscription1                  =   $subscription;
+
+        if($request->status == 'active'){
+            $subscription->status       =   $request->status;
+            $subscription->start_date   =   $request->activation_date;
+
+            $billing                    =   new Billing;
+            $billing->user_id           =   $subscription->user_id;
+            $billing->plan_id           =   $subscription->plan_id;
+            $billing->subscription_id   =   $subscription->id;
+            $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
+            $billing->due_date          =   Carbon::parse($request->activation_date)->addDays(1)->toDateString();
+            $billing->statement_date    =   Carbon::parse($request->activation_date)->toDateString();
+            $billing->balance           =   Plan::find($subscription->plan_id)->price;
+            $billing->status            =   'unpaid';
+            $billing->reference_number  =   $subscription->subscription_id;
+            $billing->save();
+
+            // if(env('APP_ENV') == 'production'){
+                Mail::to($subscription->user->email)->queue(new NewAccountMail($subscription->subscription_id, $subscription->user->name, Carbon::parse($billing->statement_date)->format('F d, Y'), number_format($billing->amount_due, 2), Carbon::parse($billing->due_date)->format('F d, Y'), number_format($billing->amount_due, 2) ));
+            // }
+        } 
+
+        if($request->status == 'ended'){
+            if($subscription->job_order){
+                $job_order->status          =   $request->status;
+                $job_order->end_date        =   $request->end_date;
+            }
+            $subscription->status       =   $request->status;
+            $subscription->end_date     =   $request->end_date;
+
+            $subscription->billing()->where('status', 'unpaid')->delete();
+        } 
+
+        if($subscription->job_order){
+            $job_order->save();
+        }
+        $subscription->save();
+
+        if($subscription->job_order){
+            $data               =   new DataHistory;
+            $data->type         =   'job_order';
+            $data->description  =   'Updated job order status';
+            $data->new_data     =   json_encode($job_order);
+            $data->prev_data    =   json_encode($job_order1);
+            $data->user_id      =   \Auth::user()->id;
+            $data->save();
+        }
+        $data               =   new DataHistory;
+        $data->type         =   'subscription';
+        $data->description  =   'Updateds subscription status';
+        $data->new_data     =   json_encode($subscription);
+        $data->prev_data    =   json_encode($subscription1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Subscription status updated successfully.');
+    }
 }

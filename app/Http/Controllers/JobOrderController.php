@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\JobOrder;
+use App\Models\Subscription;
+use App\Models\DataHistory;
 
 class JobOrderController extends Controller
 {
@@ -22,5 +24,155 @@ class JobOrderController extends Controller
         }
 
         return view('job_orders.index', compact('job_orders', 'status'));
+    }
+
+    public function chooseSubscription()
+    {
+        $subscriptions  =   Subscription::where('status', 'pending')->get();
+
+        return view('job_orders.choose_subscription', compact('subscriptions'));
+    }
+
+    public function create($id)
+    {
+        $subscription   =   Subscription::find($id);
+
+        return view('job_orders.create', compact('subscription'));
+    }
+
+    public function store(Request $request, $id)
+    {
+        $this->validate($request, [
+            'lcp_no'    =>  'required',
+            'nap_no'    =>  'required',
+            'port_no'   =>  'required',
+            'span_no'   =>  'required',
+            'olt_no'    =>  'required',
+        ]);
+
+        $subscription                   =   Subscription::find($id);
+        $job_order                      =   new JobOrder;
+        $job_order->subscription_id     =   $subscription->id;
+        $job_order->client_id           =   $subscription->user_id;
+        $job_order->lcp_no              =   $request->lcp_no;
+        $job_order->nap_no              =   $request->nap_no;
+        $job_order->port_no             =   $request->port_no;
+        $job_order->span_no             =   $request->span_no;
+        $job_order->olt_no              =   $request->olt_no;
+        $job_order->remarks             =   $request->remarks;
+        $job_order->transaction_date    =   $request->transaction_date;
+        $job_order->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'job_order';
+        $data->description  =   'Added new job order';
+        $data->new_data     =   json_encode($job_order);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order created successfully.');
+    }
+
+    public function view($id)
+    {
+        $job_order      =   JobOrder::find($id);
+        $subscription   =   Subscription::find($job_order->subscription_id);
+
+        return view('job_orders.view', compact('job_order', 'subscription'));
+    }
+
+    public function edit($id)
+    {
+        $job_order      =   JobOrder::find($id);
+        $subscription   =   Subscription::find($job_order->subscription_id);
+
+        return view('job_orders.edit', compact('job_order', 'subscription'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            'lcp_no'    =>  'required',
+            'nap_no'    =>  'required',
+            'port_no'   =>  'required',
+            'span_no'   =>  'required',
+            'olt_no'    =>  'required',
+        ]);
+
+        $job_order                      =   JobOrder::find($id);
+        $job_order1                     =   $job_order;
+        $job_order->lcp_no              =   $request->lcp_no;
+        $job_order->nap_no              =   $request->nap_no;
+        $job_order->port_no             =   $request->port_no;
+        $job_order->span_no             =   $request->span_no;
+        $job_order->olt_no              =   $request->olt_no;
+        $job_order->remarks             =   $request->remarks;
+        $job_order->transaction_date    =   $request->transaction_date;
+        $job_order->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'job_order';
+        $data->description  =   'Updated job order';
+        $data->new_data     =   json_encode($job_order);
+        $data->prev_data    =   json_encode($job_order1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order updated successfully.');
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $this->validate($request, [
+            'status'    =>  'required'
+        ]);
+        $job_order                      =   JobOrder::find($id);
+        $job_order1                     =   $job_order;
+        $subscription                   =   Subscription::find($job_order->subscription_id);
+        $subscription1                  =   $subscription;
+
+        if($request->status == 'for-installation'){
+            $job_order->status                  =   $request->status;
+            $job_order->for_installation_date   =   $request->for_installation_date;
+
+            $subscription->status               =   $request->status;
+        } 
+
+        if($request->status == 'installed'){
+            $job_order->status              =   $request->status;
+            $job_order->installed_date      =   $request->installed_date;
+
+            $subscription->status           =   'for-activation';
+            $subscription->installed_date   =   $request->installed_date;
+        } 
+
+        if($request->status == 'ended'){
+            $job_order->status          =   $request->status;
+            $job_order->end_date        =   $request->end_date;
+
+            $subscription->status       =   $request->status;
+            $subscription->end_date     =   $request->end_date;
+        } 
+
+        $job_order->save();
+        $subscription->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'job_order';
+        $data->description  =   'Updated job order status';
+        $data->new_data     =   json_encode($job_order);
+        $data->prev_data    =   json_encode($job_order1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'subscription';
+        $data->description  =   'Updateds subscription status';
+        $data->new_data     =   json_encode($subscription);
+        $data->prev_data    =   json_encode($subscription1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order status updated successfully.');
     }
 }

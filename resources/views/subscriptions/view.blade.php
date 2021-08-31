@@ -7,7 +7,14 @@
         <div class="card-body">
             <div class="white_box_tittle list_header">
                 <h4>Subscription Details </h4>
+                <a href="{{ url('subscriptions/edit', $subscription->id) }}">Edit Subscription</a>
             </div>
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <strong>Info!</strong> Click blue texts to view details.
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div> 
             <table style="width: 100%;" class="mb-4">
                 <tr>
                     <td><h5>Account No.:</h5></td>
@@ -27,6 +34,7 @@
                         <h5 class="font-weight-bold 
                             @if($subscription->status == 'active') text-success @endif
                             @if($subscription->status == 'for-installation') text-secondary @endif
+                            @if($subscription->status == 'for-activation') text-primary @endif
                             @if($subscription->status == 'pending') text-warning @endif
                             @if($subscription->status == 'ended') text-danger @endif
                         ">
@@ -35,10 +43,16 @@
                     </td>
                 </tr>
                 <tr>
+                    <td><h5>Transaction Date:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y') }}</h5></td>
+                </tr>
+                @if($subscription->start_date)
+                <tr>
                     <td><h5>Date Started:</h5></td>
                     <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->start_date)->format('F d, Y') }}</h5></td>
                 </tr>
-                @if($subscription->status != 'active')
+                @endif
+                @if($subscription->end_date)
                 <tr>
                     <td><h5>Date Ended:</h5></td>
                     <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->end_date)->format('F d, Y') }}</h5></td>
@@ -56,6 +70,43 @@
             @if(!$subscription->job_order)
                 <a href="{{ url('job-orders/create', $subscription->id) }}" class="btn btn-primary">Create Job Order</a>
             @endif
+            @if($subscription->job_order)
+                <a href="{{ url('job-orders/view', $subscription->job_order->id) }}" class="btn btn-primary">View Job Order</a>
+            @endif
+
+            <hr>
+            <hr>
+            <h4>Update Subscription Status</h4>
+            <form class="mt-4" action="{{ url('subscriptions/update-status', $subscription->id) }}" method="post">
+                @csrf
+                <div class="form-row">
+                    <div class="form-group col-12">
+                        <label for="remarks">Status</label>
+                        <select name="status" id="status" class="form-control" required>
+                            <option value="" selected disabled>Select Status</option>
+                            @if($subscription->status == 'for-activation')
+                                <option value="active">Activate</option>
+                            @endif
+                            <option value="ended">End Subscription</option>
+                        </select>
+                    </div>
+                </div>
+                @if($subscription->status == 'for-activation')
+                <div class="form-row" id="activeForm" hidden>
+                    <div class="form-group col-12">
+                        <label for="id">Activation Date</label>
+                        <input type="date" name="activation_date" class="form-control">
+                    </div>
+                </div>
+                @endif
+                <div class="form-row" id="endForm" hidden>
+                    <div class="form-group col-12">
+                        <label for="ed">End Date</label>
+                        <input type="date" name="end_date" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Update</button>
+            </form>
         </div>
     </div>
 </div>
@@ -72,7 +123,13 @@
         <div class="white_box_tittle list_header">
             <h4>Billing </h4>
         </div>
-        <table class="table table-bordered">
+        <div>
+            <h6>Next Due Date: <span class="font-weight-bold">{{ $next_due_date ? \Carbon\Carbon::parse($next_due_date)->format('F d, Y') : '-' }} </span></h6>
+            <h6>Previous Balance: <span class="font-weight-bold">{{ number_format($prev_bal, 2) }}</span></h6>
+            <h6>Next Amount Due: <span class="font-weight-bold">{{ number_format($next_amount_due, 2) }}</span></h6>
+            <h6>Total Next Due: <span class="font-weight-bold">{{ number_format($total_due, 2) }}</span></h6>
+        </div>
+        <table class="table table-bordered mt-4">
             <thead>
                 <tr>
                     <th>#</th>
@@ -117,7 +174,25 @@
 @section('scripts')
 <script>
     $(document).ready(function(){
-        
+        $('#status').change(function(){
+            var val = $('#status option:selected').val();
+
+            if(val == 'active'){
+                $('#activeForm').removeAttr('hidden');
+                $('#activeForm input').attr('required', true);
+                
+                $('#endForm').attr('hidden', true);
+                $('#endForm input').removeAttr('required');
+            }
+
+            if(val == 'ended'){
+                $('#endForm').removeAttr('hidden');
+                $('#endForm input').attr('required', true);
+
+                $('#activeForm').attr('hidden', true);
+                $('#activeForm input').removeAttr('required');
+            }
+        });
         
     });
 </script>

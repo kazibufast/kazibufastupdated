@@ -17,7 +17,7 @@
                 <tbody>
                     <tr>
                         <td style="vertical-align: top; padding-bottom:30px;" align="center">
-                            <img src="https://sys.kazibufastnet.com/img/kazibu.png" alt="KazibuFast Networks" style="border:none; height: 150px; width: 150px;"></a>
+                            <img src="https://sys.kazibufastnet.com/img/kazibu.png" alt="KazibuFast Networks" style="border:none; height: 150px; width: 150px;">
                         </td>
                     </tr>
                 </tbody>

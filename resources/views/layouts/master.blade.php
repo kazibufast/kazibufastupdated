@@ -72,6 +72,7 @@
     <script src="{{ asset('admin/js/tagsinput.js') }}"></script>
     <script src="{{ asset('admin/js/apexcharts.js') }}"></script>
     <script src="{{ asset('admin/js/sweetalert.min.js') }}"></script>
+    <script src="{{ asset('admin/js/jquery.PrintArea.js') }}"></script>
     <script src="{{ asset('admin/js/custom.js') }}"></script>
     <!-- <script src="{{ asset('admin/js/active_chart.js') }}"></script>
     <script src="{{ asset('admin/js/radial_active.js') }}"></script>

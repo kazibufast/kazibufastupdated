@@ -11,7 +11,7 @@
                 <form action="" id="statusForm">
                     <select name="status" id="status" class="form-control">
                         <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
-                        <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
+                        <option value="active" {{ $status == 'installed' ? 'selected' : '' }}>Installed</option>
                         <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="for-installation" {{ $status == 'for-installation' ? 'selected' : '' }}>For Installation</option>
                         <option value="ended" {{ $status == 'ended' ? 'selected' : '' }}>Ended</option>
@@ -20,7 +20,7 @@
             </div> 
             <div class="box_right d-flex lms_block">
                 <div class="add_button ml-10">
-                    <a href="{{ url('job-orders/create') }}" class="btn_1">Add New</a>
+                    <a href="{{ url('job-orders/choose-subscription') }}" class="btn_1">Add New</a>
                 </div>
             </div> 
         </div>

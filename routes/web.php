@@ -70,15 +70,18 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('destroy/{id}', [SubscriptionController::class, 'destroy']);
         Route::get('edit/{id}', [SubscriptionController::class, 'edit']);
         Route::post('update/{id}', [SubscriptionController::class, 'update']);
+        Route::post('update-status/{id}', [SubscriptionController::class, 'updateStatus']);
     });
 
     Route::prefix('job-orders')->group(function(){
         Route::get('/', [JobOrderController::class, 'index']);
-        Route::get('create', [JobOrderController::class, 'create']);
-        Route::post('store', [JobOrderController::class, 'store']);
+        Route::get('choose-subscription', [JobOrderController::class, 'chooseSubscription']);
+        Route::get('create/{id}', [JobOrderController::class, 'create']);
+        Route::post('store/{id}', [JobOrderController::class, 'store']);
         Route::get('view/{id}', [JobOrderController::class, 'view']);
         Route::get('edit/{id}', [JobOrderController::class, 'edit']);
         Route::post('update/{id}', [JobOrderController::class, 'update']);
+        Route::post('update-status/{id}', [JobOrderController::class, 'updateStatus']);
     });
 
     Route::prefix('billing')->group(function(){

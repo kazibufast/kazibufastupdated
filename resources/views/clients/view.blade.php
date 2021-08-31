@@ -72,6 +72,7 @@
                                         <h5 class="font-weight-bold 
                                             @if($subscription->status == 'active') text-success @endif
                                             @if($subscription->status == 'for-installation') text-secondary @endif
+                                            @if($subscription->status == 'for-activation') text-primary @endif
                                             @if($subscription->status == 'pending') text-warning @endif
                                             @if($subscription->status == 'ended') text-danger @endif
                                         ">

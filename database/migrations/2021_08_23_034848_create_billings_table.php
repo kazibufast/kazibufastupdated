@@ -23,6 +23,7 @@ class CreateBillingsTable extends Migration
             $table->string('transaction_number')->nullable();
             $table->date('due_date');
             $table->date('payment_date')->nullable();
+            $table->date('statement_date')->nullable();
             $table->double('amount_due', 15, 2);
             $table->double('amount_paid', 15, 2)->nullable();
             $table->double('balance', 15, 2)->defualt(0);
