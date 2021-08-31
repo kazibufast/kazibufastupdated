@@ -182,9 +182,9 @@ class SubscriptionController extends Controller
             $billing->reference_number  =   $subscription->subscription_id;
             $billing->save();
 
-            // if(env('APP_ENV') == 'production'){
+            if(env('APP_ENV') == 'production'){
                 Mail::to($subscription->user->email)->queue(new NewAccountMail($subscription->subscription_id, $subscription->user->name, Carbon::parse($billing->statement_date)->format('F d, Y'), number_format($billing->amount_due, 2), Carbon::parse($billing->due_date)->format('F d, Y'), number_format($billing->amount_due, 2) ));
-            // }
+            }
         } 
 
         if($request->status == 'ended'){
