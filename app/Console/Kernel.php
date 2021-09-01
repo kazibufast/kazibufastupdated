@@ -4,6 +4,8 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use App\Models\Announcement;
+use Carbon\Carbon;
 
 class Kernel extends ConsoleKernel
 {
@@ -25,7 +27,23 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+        if(env('APP_ENV') == 'production'){
+            try {
+                $schedule->call(function () {
+                    $announcement   =   Announcement::where('status', 'active')->first();
+
+                    if($announcement->ended_date <= Carbon::now()->toDateTimeString()){
+                        $announcement->status   =   'ended';
+                        $announcement->save();
+                    }
+
+                })->hourly()->runInBackground();
+            } catch (\Throwable $th) {
+                echo 'Caught exception: ',  $e->getMessage(), "\n";
+            }
+        }
     }
+
 
     /**
      * Register the commands for the application.

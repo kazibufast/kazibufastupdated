@@ -94,6 +94,12 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
     
     Route::prefix('announcements')->group(function(){
         Route::get('/', [AnnouncementController::class, 'index']);
+        Route::get('create', [AnnouncementController::class, 'create']);
+        Route::post('store', [AnnouncementController::class, 'store']);
+        Route::get('edit/{id}', [AnnouncementController::class, 'edit']);
+        Route::post('update/{id}', [AnnouncementController::class, 'update']);
+        Route::post('destroy/{id}', [AnnouncementController::class, 'destroy']);
+        Route::post('end-announcement/{id}', [AnnouncementController::class, 'endAnnouncement']);
     });
     
     Route::prefix('profile')->group(function(){
