@@ -90,6 +90,12 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
 
     Route::prefix('cashflow')->group(function(){
         Route::get('/', [CashFlowController::class, 'index']);
+        Route::get('create', [CashFlowController::class, 'create']);
+        Route::post('store', [CashFlowController::class, 'store']);
+        Route::get('edit/{id}', [CashFlowController::class, 'edit']);
+        Route::post('update/{id}', [CashFlowController::class, 'update']);
+        Route::post('destroy/{id}', [CashFlowController::class, 'destroy']);
+        Route::get('view/{id}', [CashFlowController::class, 'view']);
     });
     
     Route::prefix('announcements')->group(function(){

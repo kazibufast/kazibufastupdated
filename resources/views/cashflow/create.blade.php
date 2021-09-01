@@ -1,0 +1,87 @@
+@extends('layouts.master')
+@section('title', 'Create Transaction')
+
+@section('content')
+<div class="col-12">
+    <div class="QA_section">
+        <div class="white_box_tittle list_header">
+            <h4>Transaction Form</h4>
+        </div>
+        <form method="POST" action="{{ url('cashflow/store') }}" class="mb-5">
+            @csrf
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="referenceNumber">Reference Number</label>
+                    <input type="text" class="form-control @error('reference_number') is-invalid @enderror" name="reference_number" id="referenceNumber" placeholder="Enter reference number" value="{{ old('reference_number', $ref_no) }}">
+                    @error('reference_number')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="transactionDetails">Transaction Details</label>
+                    <input type="text" class="form-control @error('details') is-invalid @enderror" name="details" id="transactionDetails" placeholder="Enter transaction details" value="{{ old('details') }}">
+                    @error('details')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="transactionDate">Transaction Date</label>
+                    <input type="date" class="form-control @error('date') is-invalid @enderror" name="date" id="transactionDate"  value="{{ old('date', \Carbon\Carbon::now()->toDateString()) }}">
+                    @error('date')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="transactionType">Transaction Type</label>
+                    <select name="type" id="transaction" class="form-control @error('type') is-invalid @enderror">
+                        <option value="" selected disabled>Select transaction type</option>
+                        <option value="in" {{ old('type') == 'in' ? 'selected' : '' }}>Cash In</option>
+                        <option value="out" {{ old('type') == 'out' ? 'selected' : '' }}>Cash Out</option>
+                    </select>
+                    @error('type')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="amount">Amount</label>
+                    <input type="number" min=".0" steps="any" class="form-control @error('amount') is-invalid @enderror" placeholder="Enter amount" name="amount" id="amount"  value="{{ old('amount') }}">
+                    @error('amount')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+
+            <a href="{{ url('cashflow') }}" class="btn btn-secondary mt-3">Cancel</a>
+            <button type="submit" class="btn btn-primary mt-3">Save</button>
+        </form>
+    </div>
+</div>
+@endsection
+
+@section('scripts')
+<script>
+    
+</script>
+@endsection

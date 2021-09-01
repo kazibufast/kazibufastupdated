@@ -13,17 +13,18 @@
                             <h3>👤 <span class="counter">{{ number_format($clients) }}</span> </h3>
                         </div>
                         <div class="single_quick_activity">
-                            <h4>Total Income</h4>
-                            <h3>₱ <span class="counter">0</span> </h3>
+                            <h4>Active Subscriptions</h4>
+                            <h3>🎫 <span class="counter">{{ number_format($subscriptions) }}</span> </h3>
                         </div>
                         <div class="single_quick_activity">
-                            <h4>Total Expences</h4>
-                            <h3>₱ <span class="counter">0</span> </h3>
+                            <h4>Total Cash In</h4>
+                            <h3>₱ <span class="counter">{{ number_format($cash_in, 2) }}</span> </h3>
                         </div>
                         <div class="single_quick_activity">
-                            <h4>Cash on Hand</h4>
-                            <h3>₱ <span class="counter">0</span> </h3>
+                            <h4>Total Cash Out</h4>
+                            <h3>₱ <span class="counter">{{ number_format($cash_out, 2) }}</span> </h3>
                         </div>
+                       
                     </div>
                 </div>
             </div>

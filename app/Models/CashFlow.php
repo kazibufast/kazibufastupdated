@@ -9,4 +9,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class CashFlow extends Model
 {
     use HasFactory, SoftDeletes;
+    
+    public function transactor()
+    {
+        return $this->belongsTo(User::class, 'transacted_by', 'id');
+    }
+
 }
