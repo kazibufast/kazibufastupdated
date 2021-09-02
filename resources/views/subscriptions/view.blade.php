@@ -62,10 +62,12 @@
                     <td><h5>Added By:</h5></td>
                     <td><h5 class="font-weight-bold">{{ $subscription->adder->name }}</h5></td>
                 </tr>
+                @if($subscription->referral)
                 <tr>
                     <td><h5>Referred By:</h5></td>
                     <td><h5 class="font-weight-bold">{{ $subscription->referral->name }}</h5></td>
                 </tr>
+                @endif
             </table>
             @if(!$subscription->job_order)
                 <a href="{{ url('job-orders/create', $subscription->id) }}" class="btn btn-primary">Create Job Order</a>

@@ -59,8 +59,9 @@ class ClientController extends Controller
     {
         $this->validate($request,[
             'name'              =>  'required',
-            'email'             =>  'required|email|unique:users',
-            'address'           =>  'required',
+            'email'             =>  'nullable|email|unique:users',
+            'street'            =>  'required',
+            'barangay'          =>  'required',
             'mobile_number'     =>  'required|unique:users',
             'registration_date' =>  'required'
         ]);
@@ -68,10 +69,14 @@ class ClientController extends Controller
         $password_random                =   Str::random(10);
 
         $client                         =   new User;
+        $client->username               =   'kazibu'.User::count();
         $client->name                   =   $request->name;
         $client->email                  =   $request->email;
         $client->mobile_number          =   $request->mobile_number;
-        $client->address                =   $request->address;
+        $client->street                 =   $request->street;
+        $client->barangay               =   $request->barangay;
+        $client->town                   =   $request->town;
+        $client->province               =   $request->province;
         $client->registration_date      =   $request->registration_date;
         $client->user_type              =   'client';
         $client->added_by               =   \Auth::user()->id;
@@ -87,7 +92,7 @@ class ClientController extends Controller
         $data->save();
 
         if(env('APP_ENV') == 'production'){
-            Mail::to($client->email)->queue(new SendUserCredentialMail($client->name, $client->email, $password_random));
+            Mail::to($client->email)->queue(new SendUserCredentialMail($client->name, $client->username, $password_random));
         }
 
         return redirect('clients')->withSuccess('New client added successfully.');
@@ -98,7 +103,8 @@ class ClientController extends Controller
         $this->validate($request,[
             'name'              =>  'required',
             'email'             =>  'required|email|unique:users,email,'.$id,
-            'address'           =>  'required',
+            'street'            =>  'required',
+            'barangay'          =>  'required',
             'mobile_number'     =>  'required|unique:users,mobile_number,'.$id,
             'registration_date' =>  'required'
         ]);
@@ -112,7 +118,10 @@ class ClientController extends Controller
         $client->name                   =   $request->name;
         $client->email                  =   $request->email;
         $client->mobile_number          =   $request->mobile_number;
-        $client->address                =   $request->address;
+        $client->street                 =   $request->street;
+        $client->barangay               =   $request->barangay;
+        $client->town                   =   $request->town;
+        $client->province               =   $request->province;
         $client->registration_date      =   $request->registration_date;
         $client->user_type              =   'client';
         $client->added_by               =   \Auth::user()->id;
@@ -146,7 +155,7 @@ class ClientController extends Controller
         $data->save();
 
         if(env('APP_ENV') == 'production'){
-            Mail::to($client->email)->queue(new SendPasswordResetMail($client->name, $client->email, $password_random));
+            Mail::to($client->email)->queue(new SendPasswordResetMail($client->name, $client->username, $password_random));
         }
         
         return response()->json(['message' => 'password reset']);

@@ -42,8 +42,12 @@
                     </td>
                 </tr>
                 <tr>
-                    <td><h5>Transaction Date:</h5></td>
+                    <td><h5>Application Date:</h5></td>
                     <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->transacton_date)->format('F d, Y') }}</h5></td>
+                </tr>
+                <tr>
+                    <td><h5>Connection Type:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ ucfirst($job_order->type) }}</h5></td>
                 </tr>
                 @if($job_order->for_installation_date)
                     <tr>
@@ -55,6 +59,10 @@
                     <tr>
                         <td><h5>Installed Date:</h5></td>
                         <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->installed_date)->format('F d, Y') }}</h5></td>
+                    </tr>
+                    <tr>
+                        <td><h5>Installed By:</h5></td>
+                        <td><h5 class="font-weight-bold">{{ $job_order->installed_by }}</h5></td>
                     </tr>
                 @endif
                 @if($job_order->end_date)
@@ -110,6 +118,12 @@
                         <div class="form-group col-12">
                             <label for="id">Installed Date</label>
                             <input type="date" name="installed_date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-row" id="installedByForm" hidden>
+                        <div class="form-group col-12">
+                            <label for="id">Installed By</label>
+                            <input type="text" name="installed_by" placeholder="Enter installer name" class="form-control">
                         </div>
                     </div>
                     <div class="form-row" id="endForm" hidden>
@@ -169,17 +183,22 @@
                             <td class="font-weight-bold">{{ $subscription->subscription_id }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Client: </td>
+                            <td style="width: 30%;" class="text-dark">Account Name: </td>
                             <td class="font-weight-bold">{{ $subscription->user->name }}</td>
                         </tr>
                         <tr>
                             <td style="width: 30%;" class="text-dark">Plan: </td>
-                            <td class="font-weight-bold">{{ $subscription->plan->name }}</td>
+                            <td class="font-weight-bold">{{ $subscription->plan->name . ' ' . $subscription->plan->description }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Transaction Date: </td>
+                            <td style="width: 30%;" class="text-dark">Application Date: </td>
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->transaction_date)->format('F d, Y') }}</td>
                         </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Connection Type: </td>
+                            <td class="font-weight-bold">{{ ucfirst($job_order->type) }}</td>
+                        </tr>
+                        @if($job_order->type == 'wired')
                         <tr>
                             <td style="width: 30%;" class="text-dark">LCP NO: </td>
                             <td class="font-weight-bold">{{ $job_order->lcp_no }}</td>
@@ -197,11 +216,38 @@
                             <td class="font-weight-bold">{{ $job_order->span_no }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">OLT NO: </td>
-                            <td class="font-weight-bold">{{ $job_order->olt_no }}</td>
+                            <td style="width: 30%;" class="text-dark">OLT QUEUE: </td>
+                            <td class="font-weight-bold">{{ $job_order->olt_queue }}</td>
+                        </tr>
+                        @endif
+                        @if($job_order->type == 'wireless')
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Device Use: </td>
+                            <td class="font-weight-bold">{{ $job_order->device_use }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">REMARKS: </td>
+                            <td style="width: 30%;" class="text-dark">IP Address: </td>
+                            <td class="font-weight-bold">{{ $job_order->ip_address }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">PPPoE Name: </td>
+                            <td class="font-weight-bold">{{ $job_order->pppoe_name }}</td>
+                        </tr>
+                        @endif
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Installed By: </td>
+                            <td class="font-weight-bold">{{  $job_order->installed_by }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Activated By: </td>
+                            <td class="font-weight-bold">@if($job_order->activator) {{ $job_order->activator->name }} @endif</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Activation Date: </td>
+                            <td class="font-weight-bold">@if($job_order->activation_date) {{ \Carbon\Carbon::parse($job_order->activation_date)->format('F d, Y') }} @endif</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Remarks: </td>
                             <td class="font-weight-bold">{{ $job_order->remarks }}</td>
                         </tr>
                     </table>
@@ -246,6 +292,8 @@
             if(val == 'installed'){
                 $('#installedForm').removeAttr('hidden');
                 $('#installedForm input').attr('required', true);
+                $('#installedByForm').removeAttr('hidden');
+                $('#installedByForm input').attr('required', true);
                 
                 $('#endForm').attr('hidden', true);
                 $('#endForm input').removeAttr('required');
@@ -260,6 +308,8 @@
 
                 $('#installedForm').attr('hidden', true);
                 $('#installedForm input').removeAttr('required');
+                $('#installedByForm').attr('hidden', true);
+                $('#installedByForm input').removeAttr('required');
             }
         });
     });

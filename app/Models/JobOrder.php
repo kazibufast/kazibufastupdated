@@ -14,4 +14,10 @@ class JobOrder extends Model
     {
         return $this->belongsTo(Subscription::class);
     }
+
+    public function activator()
+    {
+        return $this->belongsTo(User::class, 'activated_by', 'id');
+    }
+
 }

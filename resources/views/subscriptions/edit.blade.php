@@ -65,6 +65,7 @@
                     <label for="referralId">Referral</label>
                     <select class="form-control @error('referral') is-invalid @enderror" name="referral" id="referralId">
                         <option value="" selected disabled>Select referral</option>
+                        <option value="">No referral</option>
                         @foreach($all_users as $user)
                             @if($user->subscriptions->where('status', 'active')->count() < 1)
                                 <option value="{{ $user->id }}" {{ old('referral', $subscription->referred_by) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>

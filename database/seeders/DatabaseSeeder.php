@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $admin                      =   new \App\Models\User;
         $admin->name                =   'Braiel Tapdasan';
+        $admin->username            =   'kazibu'.\App\Models\User::count();
         $admin->address             =   'Bohol';
         $admin->mobile_number       =   '09053042246';
         $admin->email               =   'admin@kazibufastnet.com';

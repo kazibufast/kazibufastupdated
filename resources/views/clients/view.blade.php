@@ -25,9 +25,9 @@
             <small class="text-muted p-t-30 db">Added By</small>
             <h6>{{ $user->adder->name }}</h6> 
             <small class="text-muted p-t-30 db">Address</small>
-            <h6>{{ $user->address }}</h6>
+            <h6>{{ $user->street }}, {{ $user->barangay }}, {{ $user->town }}, {{ $user->province }}</h6>
             <div class="map-box">
-                <iframe width="100%" height="200" frameborder="0" style="border:0" allowfullscreen src="https://maps.google.it/maps?q={{ $user->address }}&output=embed"></iframe>
+                <iframe width="100%" height="200" frameborder="0" style="border:0" allowfullscreen src="https://maps.google.it/maps?q={{ $user->street }}, {{ $user->barangay }}, {{ $user->town }}, {{ $user->province }}&output=embed"></iframe>
             </div>
         </div>
     </div>

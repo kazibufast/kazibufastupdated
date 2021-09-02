@@ -39,7 +39,7 @@
                     @foreach($clients as $client)
                     <tr>
                         <th scope="row"> <a href="#" class="question_content"> {{ $client->name }}</a></th>
-                        <td>{{ $client->address }}</td>
+                        <td>{{ $client->street }}, {{ $client->barangay }}, {{ $client->town }}, {{ $client->province }}</td>
                         <td>{{ $client->email }}</td>
                         <td>{{ $client->mobile_number }}</td>
                         <td>{{ \Carbon\Carbon::parse($client->registration_date)->format('F d, Y') }}</td>

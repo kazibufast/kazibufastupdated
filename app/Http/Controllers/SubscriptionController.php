@@ -132,6 +132,7 @@ class SubscriptionController extends Controller
             'transaction_date'  =>  'required',
         ]);
 
+
         $subscription                   =   Subscription::find($id);
         $subscription1                  =   $subscription;
         $subscription->user_id          =   $request->client;
@@ -169,6 +170,11 @@ class SubscriptionController extends Controller
         if($request->status == 'active'){
             $subscription->status       =   $request->status;
             $subscription->start_date   =   $request->activation_date;
+
+            if($subscription->job_order){
+                $job_order->activation_date =   $request->activation_date;
+                $job_order->activated_by    =   \Auth::user()->id;
+            }
 
             $billing                    =   new Billing;
             $billing->user_id           =   $subscription->user_id;

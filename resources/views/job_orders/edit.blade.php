@@ -44,9 +44,13 @@
 
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="lcpNo">LCP No.</label>
-                    <input type="text" class="form-control @error('lcp_no') is-invalid @enderror" placeholder="Enter LCP No" name="lcp_no" id="lcpNo" value="{{ old('lcp_no', $job_order->lcp_no) }}">
-                    @error('lcp_no')
+                    <label for="type">Connection Type</label>
+                    <select class="form-control @error('type') is-invalid @enderror" name="type" id="type">
+                        <option value="" disabled selected>Select connection type</option>
+                        <option value="wireless" {{ old('type', $job_order->type) == 'wireless' ? 'selected' : '' }}>Wireless</option>
+                        <option value="wired" {{ old('type', $job_order->type) == 'wired' ? 'selected' : '' }}>Wired</option>
+                    </select>
+                    @error('type')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
@@ -54,51 +58,101 @@
                 </div>
             </div>
 
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="napNo">NAP No.</label>
-                    <input type="text" class="form-control @error('nap_no') is-invalid @enderror" placeholder="Enter NAP No" name="nap_no" id="napNo" value="{{ old('nap_no', $job_order->nap_no) }}">
-                    @error('nap_no')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+            <div id="wirelessForm" @if(!old('type', $job_order->type)) hidden @endif @if(old('type', $job_order->type) == 'wired') hidden @endif>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="deviceUse">Device Use</label>
+                        <input type="text" class="form-control @error('device_use') is-invalid @enderror" placeholder="Enter device use" name="device_use" id="deviceUse" value="{{ old('device_use', $job_order->device_use) }}">
+                        @error('device_use')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="ipAddress">IP Address</label>
+                        <input type="text" class="form-control @error('ip_address') is-invalid @enderror" placeholder="Enter IP address" name="ip_address" id="ipAddress" value="{{ old('ip_address', $job_order->ip_address) }}">
+                        @error('ip_address')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="PPPoEName">PPPoE Name</label>
+                        <input type="text" class="form-control @error('pppoe_name') is-invalid @enderror" placeholder="Enter PPPoE Name" name="pppoe_name" id="PPPoEName" value="{{ old('pppoe_name', $job_order->pppoe_name) }}">
+                        @error('pppoe_name')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
                 </div>
             </div>
 
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="portNo">PORT No.</label>
-                    <input type="text" class="form-control @error('port_no') is-invalid @enderror" placeholder="Enter PORT No" name="port_no" id="portNo" value="{{ old('port_no', $job_order->port_no) }}">
-                    @error('port_no')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+            <div id="wiredForm" @if(!old('type', $job_order->type)) hidden @endif @if(old('type', $job_order->type) == 'wireless') hidden @endif>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="lcpNo">LCP No.</label>
+                        <input type="text" class="form-control @error('lcp_no') is-invalid @enderror" placeholder="Enter LCP No" name="lcp_no" id="lcpNo" value="{{ old('lcp_no', $job_order->lcp_no) }}">
+                        @error('lcp_no')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="spanNo">SPAN No.</label>
-                    <input type="text" class="form-control @error('span_no') is-invalid @enderror" placeholder="Enter SPAN No" name="span_no" id="spanNo" value="{{ old('span_no', $job_order->span_no) }}">
-                    @error('span_no')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="napNo">NAP No.</label>
+                        <input type="text" class="form-control @error('nap_no') is-invalid @enderror" placeholder="Enter NAP No" name="nap_no" id="napNo" value="{{ old('nap_no', $job_order->nap_no) }}">
+                        @error('nap_no')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div>
 
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="oltNo">OLT No.</label>
-                    <input type="text" class="form-control @error('olt_no') is-invalid @enderror" placeholder="Enter OLT No" name="olt_no" id="oltNo" value="{{ old('olt_no', $job_order->olt_no) }}">
-                    @error('olt_no')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="portNo">PORT No.</label>
+                        <input type="text" class="form-control @error('port_no') is-invalid @enderror" placeholder="Enter PORT No" name="port_no" id="portNo" value="{{ old('port_no', $job_order->port_no) }}">
+                        @error('port_no')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="spanNo">SPAN No.</label>
+                        <input type="text" class="form-control @error('span_no') is-invalid @enderror" placeholder="Enter SPAN No" name="span_no" id="spanNo" value="{{ old('span_no', $job_order->span_no) }}">
+                        @error('span_no')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="oltQueue">OLT QUEUE</label>
+                        <input type="text" class="form-control @error('olt_queue') is-invalid @enderror" placeholder="Enter OLT Queue" name="olt_queue" id="oltQueue" value="{{ old('olt_queue', $job_order->olt_queue) }}">
+                        @error('olt_queue')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
                 </div>
             </div>
 
@@ -125,6 +179,17 @@
 @section('scripts')
 <script>
     $(document).ready(function(){
+        $('#type').change(function(){
+            var val = $('#type option:selected').val();
+
+            if(val == 'wireless'){
+                $('#wirelessForm').removeAttr('hidden');
+                $('#wiredForm').attr('hidden', true);
+            }else{
+                $('#wiredForm').removeAttr('hidden');
+                $('#wirelessForm').attr('hidden', true);
+            }
+        });
     });    
 </script>
 @endsection

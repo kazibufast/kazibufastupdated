@@ -42,7 +42,7 @@
                         <th scope="col">Account #</th>
                         <th scope="col">Client</th>
                         <th scope="col">Plan</th>
-                        <th scope="col">Transaction Date</th>
+                        <th scope="col">Application Date</th>
                         <th scope="col">Status</th>
                         <th scope="col">Actions</th>
                     </tr>

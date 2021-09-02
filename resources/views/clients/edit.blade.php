@@ -22,9 +22,42 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="clientAddress">Address</label>
-                    <input type="text" class="form-control @error('address') is-invalid @enderror" name="address" id="clientAddress" placeholder="Enter client address" value="{{ old('address', $user->address) }}">
-                    @error('address')
+                    <label for="clientStreet">Street</label>
+                    <input type="text" class="form-control @error('street') is-invalid @enderror" name="street" id="clientStreet" placeholder="Enter client street" value="{{ old('street', $user->street) }}">
+                    @error('street')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="clientBarangay">Barangay</label>
+                    <input type="text" class="form-control @error('barangay') is-invalid @enderror" name="barangay" id="clientBarangay" placeholder="Enter client barangay" value="{{ old('barangay', $user->barangay) }}">
+                    @error('barangay')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="clientTown">Town</label>
+                    <input type="text" readonly class="form-control @error('town') is-invalid @enderror" name="town" id="clientTown" placeholder="Enter client town" value="{{ old('town', $user->town) }}">
+                    @error('town')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="clientProvince">Province</label>
+                    <input type="text" readonly class="form-control @error('province') is-invalid @enderror" name="province" id="clientProvince" placeholder="Enter client province" value="{{ old('province', $user->province) }}">
+                    @error('province')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>

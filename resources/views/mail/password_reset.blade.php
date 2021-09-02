@@ -36,7 +36,7 @@
                             <td>
                                 <p>Hi, {{ $name }}.</p>
                                 <p>Your password have been reset. This mail contains your credentials. Please do not share your personal information to others.</p>
-                                <p>Email: {{ $email }}<br>Password: {{ $password }}</p>
+                                <p>Username: {{ $email }}<br>Password: {{ $password }}</p>
 
                                 <div style="margin-top: 30px;"><b style="font-size:12px;">This is a system generated mail. For concerns send direct message to <a href="mailto:kazibufast@gmail.com">kazibufast@gmail.com</a></b></div>
                             </td>

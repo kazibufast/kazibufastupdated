@@ -43,22 +43,28 @@ class JobOrderController extends Controller
     public function store(Request $request, $id)
     {
         $this->validate($request, [
-            'lcp_no'    =>  'required',
-            'nap_no'    =>  'required',
-            'port_no'   =>  'required',
-            'span_no'   =>  'required',
-            'olt_no'    =>  'required',
+            'transaction_date'  =>  'required',
+            'type'              =>  'required'
         ]);
 
         $subscription                   =   Subscription::find($id);
         $job_order                      =   new JobOrder;
         $job_order->subscription_id     =   $subscription->id;
         $job_order->client_id           =   $subscription->user_id;
-        $job_order->lcp_no              =   $request->lcp_no;
-        $job_order->nap_no              =   $request->nap_no;
-        $job_order->port_no             =   $request->port_no;
-        $job_order->span_no             =   $request->span_no;
-        $job_order->olt_no              =   $request->olt_no;
+        $job_order->type                =   $request->type;
+
+        if($request->type == 'wired'){
+            $job_order->lcp_no          =   $request->lcp_no;
+            $job_order->nap_no          =   $request->nap_no;
+            $job_order->port_no         =   $request->port_no;
+            $job_order->span_no         =   $request->span_no;
+            $job_order->olt_queue       =   $request->olt_queue;
+        }else{
+            $job_order->device_use      =   $request->device_use;
+            $job_order->ip_address      =   $request->ip_address;
+            $job_order->pppoe_name      =   $request->pppoe_name;
+        }
+       
         $job_order->remarks             =   $request->remarks;
         $job_order->transaction_date    =   $request->transaction_date;
         $job_order->save();
@@ -92,20 +98,25 @@ class JobOrderController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'lcp_no'    =>  'required',
-            'nap_no'    =>  'required',
-            'port_no'   =>  'required',
-            'span_no'   =>  'required',
-            'olt_no'    =>  'required',
+            'transaction_date'    =>  'required'
         ]);
 
         $job_order                      =   JobOrder::find($id);
         $job_order1                     =   $job_order;
-        $job_order->lcp_no              =   $request->lcp_no;
-        $job_order->nap_no              =   $request->nap_no;
-        $job_order->port_no             =   $request->port_no;
-        $job_order->span_no             =   $request->span_no;
-        $job_order->olt_no              =   $request->olt_no;
+        $job_order->type                =   $request->type;
+
+        if($request->type == 'wired'){
+            $job_order->lcp_no          =   $request->lcp_no;
+            $job_order->nap_no          =   $request->nap_no;
+            $job_order->port_no         =   $request->port_no;
+            $job_order->span_no         =   $request->span_no;
+            $job_order->olt_queue       =   $request->olt_queue;
+        }else{
+            $job_order->device_use      =   $request->device_use;
+            $job_order->ip_address      =   $request->ip_address;
+            $job_order->pppoe_name      =   $request->pppoe_name;
+        }
+        
         $job_order->remarks             =   $request->remarks;
         $job_order->transaction_date    =   $request->transaction_date;
         $job_order->save();
@@ -141,6 +152,7 @@ class JobOrderController extends Controller
         if($request->status == 'installed'){
             $job_order->status              =   $request->status;
             $job_order->installed_date      =   $request->installed_date;
+            $job_order->installed_by        =   $request->installed_by;
 
             $subscription->status           =   'for-activation';
             $subscription->installed_date   =   $request->installed_date;
