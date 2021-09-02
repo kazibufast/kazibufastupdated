@@ -1,0 +1,177 @@
+@extends('layouts.master')
+@section('title', 'Billing')
+
+@section('content')
+<div class="col-4">
+    <div class="QA_section card mb-4">
+        <div class="card-body">
+            <div class="white_box_tittle list_header">
+                <h4>Subscription </h4>
+            </div>
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <strong>Info!</strong> Click blue texts to view details.
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div> 
+            <table style="width: 100%;" class="mb-4">
+                <tr>
+                    <td><h5>Account No.:</h5></td>
+                    <td><h5 class="font-weight-bold"><a href="{{ url('subscriptions/view', $subscription->id) }}">{{ $subscription->subscription_id }}</a></h5></td>
+                </tr>
+                <tr>
+                    <td><h5>Account Name:</h5></td>
+                    <td><h5 class="font-weight-bold"><a href="{{ url('clients/view', $subscription->user->id) }}">{{ $subscription->user->name }}</a></h5></td>
+                </tr>
+                <tr> 
+                    <td><h5>Plan:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ $subscription->plan->name }}</h5></td>
+                </tr>
+                <tr>
+                    <td><h5>Status:</h5></td>
+                    <td>
+                        <h5 class="font-weight-bold 
+                            @if($subscription->status == 'active') text-success @endif
+                            @if($subscription->status == 'for-installation') text-secondary @endif
+                            @if($subscription->status == 'for-activation') text-primary @endif
+                            @if($subscription->status == 'pending') text-warning @endif
+                            @if($subscription->status == 'ended') text-danger @endif
+                        ">
+                            {{ ucfirst($subscription->status) }}
+                        </h5>
+                    </td>
+                </tr>
+                <tr>
+                    <td><h5>Transaction Date:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y') }}</h5></td>
+                </tr>
+                @if($subscription->start_date)
+                <tr>
+                    <td><h5>Date Started:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->start_date)->format('F d, Y') }}</h5></td>
+                </tr>
+                @endif
+                @if($subscription->end_date)
+                <tr>
+                    <td><h5>Date Ended:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->end_date)->format('F d, Y') }}</h5></td>
+                </tr>
+                @endif
+                <tr>
+                    <td><h5>Added By:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ $subscription->adder->name }}</h5></td>
+                </tr>
+                @if($subscription->referral)
+                <tr>
+                    <td><h5>Referred By:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ $subscription->referral->name }}</h5></td>
+                </tr>
+                @endif
+            </table>
+           
+
+        </div>
+    </div>
+</div>
+<div class="col-8">
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show col-md-6" role="alert">
+            <strong>Success!</strong> {{ session('success') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>  
+    @endif
+    <div class="QA_section card">
+        <div class="card-body">
+            <div class="printableArea" style="background: #fff;">
+                <table style="width: 100%; margin-top: 70px;">
+                    <tr>
+                        <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
+                            <img src="{{ asset('img/kazibu.png') }}" style="height: 100px; width: 100px; text-align: center;" alt="">
+                        </td>
+                        <td style="padding-left: 10px;">
+                            <h3 style="margin-top: -40px; font-weight: bold;">KAZIBUFAST NETWORKS</h3>
+                            <h5 style="margin-top: -10px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
+                            <h5 style="margin-top: -10px;">Contact No: 09505358971</h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: center;">
+                            <h4 class="font-weight-bold">Payment Details</h4>
+                        </td>
+                    </tr>
+                </table>
+                <div class="p-5">
+                <table class="table table-bordered">
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Account Number: </td>
+                            <td class="font-weight-bold">{{ $subscription->subscription_id }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Account Name: </td>
+                            <td class="font-weight-bold">{{ $subscription->user->name }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Plan: </td>
+                            <td class="font-weight-bold">{{ $subscription->plan->name . ' ' . $subscription->plan->description }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Transacted By: </td>
+                            <td class="font-weight-bold">{{ $billing->transactor->name }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Due Date: </td>
+                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Payment Date: </td>
+                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->payment_date)->format('F d, Y') }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Previous Balance: </td>
+                            <td class="font-weight-bold">{{ number_format($billing->prev_balance, 2) }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Current Charges: </td>
+                            <td class="font-weight-bold">{{ number_format($billing->original_amount, 2) }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Total Amount Due: </td>
+                            <td class="font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Paid Amount: </td>
+                            <td class="font-weight-bold">{{ number_format($billing->amount_paid, 2) }}</td>
+                        </tr>
+                    </table>
+                </div>
+                <button class="btn btn-info float-right" id="print"><i class="fa fa-print"></i>Print</button>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+@endsection
+
+@section('scripts')
+<script>
+    $(document).ready(function(){
+        $("#print").click(function() {
+            $('button').hide();
+
+            var mode = 'iframe'; //popup
+            var close = mode == "popup";
+            var options = {
+                mode: mode,
+                popClose: close
+            };
+            $("div.printableArea").printArea(options);
+
+            $('button').show();
+        });
+        
+    });
+</script>
+@endsection

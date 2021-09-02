@@ -41,7 +41,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Account #</th>
-                        <th scope="col">Client</th>
+                        <th scope="col">Account Name</th>
                         <th scope="col">Plan</th>
                         <th scope="col">Transaction Date</th>
                         <th scope="col">Status</th>
@@ -52,7 +52,7 @@
                     @foreach($subscriptions as $subscription)
                         <tr>
                             <th scope="row"> <a href="#" class="question_content"> {{ $subscription->subscription_id }}</a></th>
-                            <th scope="row"> <a href="#" class="question_content"> {{ $subscription->user->name }}</a></th>
+                            <td> <a href="#" class="question_content"> {{ $subscription->user->name }}</a></td>
                             <td>{{ $subscription->plan->name }}</td>
                             <td>{{ \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y') }}</td>
                             <td>

@@ -14,4 +14,10 @@ class Billing extends Model
     {
         return $this->belongsTo(Subscription::class);
     }
+
+    public function transactor()
+    {
+        return $this->belongsTo(User::class, 'transacted_by', 'id');
+    }
+
 }

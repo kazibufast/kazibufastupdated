@@ -86,6 +86,9 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
 
     Route::prefix('billing')->group(function(){
         Route::get('/', [BillingController::class, 'index']);
+        Route::get('view/{id}', [BillingController::class, 'view']);
+        Route::get('pay/{id}', [BillingController::class, 'payView']);
+        Route::post('submit-payment/{id}', [BillingController::class, 'submitPayment']);
     });
 
     Route::prefix('cashflow')->group(function(){

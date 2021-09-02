@@ -7,7 +7,9 @@
         <div class="card-body">
             <div class="white_box_tittle list_header">
                 <h4>Transaction Details </h4>
+                @if(!$cashflow->subscription)
                 <a href="{{ url('cashflow/edit', $cashflow->id) }}">Edit Transaction</a>
+                @endif
             </div>
            
             <table style="width: 100%;" class="mb-4">
@@ -36,6 +38,15 @@
                     <td><h5 class="font-weight-bold">@if($cashflow->type == 'in') {{ number_format($cashflow->debit_amount, 2) }} @else ({{ number_format($cashflow->credit_amount, 2) }}) @endif</h5></td>
                 </tr>
             </table>
+            <hr>
+            <hr>
+            @if($cashflow->subscription)
+                <a href="{{ url('subscriptions/view', $cashflow->subscription_id) }}" class="btn btn-primary">View Subscription Details</a>
+            @endif
+
+            @if($cashflow->billing)
+                <a href="{{ url('billing/view', $cashflow->billing_id) }}" class="btn btn-primary">View Billing Details</a>
+            @endif
         </div>
     </div>
 </div>

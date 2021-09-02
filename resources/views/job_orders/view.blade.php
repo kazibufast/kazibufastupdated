@@ -21,7 +21,7 @@
                     <td><h5 class="font-weight-bold"><a href="{{ url('subscriptions/view', $subscription->id) }}">{{ $subscription->subscription_id }}</a></h5></td>
                 </tr>
                 <tr>
-                    <td><h5>Client Name:</h5></td>
+                    <td><h5>Account Name:</h5></td>
                     <td><h5 class="font-weight-bold"><a href="{{ url('clients/view', $subscription->user->id) }}">{{ $subscription->user->name }}</a></h5></td>
                 </tr>
                 <tr> 

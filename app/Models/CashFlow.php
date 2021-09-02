@@ -14,5 +14,15 @@ class CashFlow extends Model
     {
         return $this->belongsTo(User::class, 'transacted_by', 'id');
     }
+    
+    public function subscription()
+    {
+        return $this->belongsTo(Subscription::class);
+    }
+
+    public function billing()
+    {
+        return $this->belongsTo(Billing::class);
+    }
 
 }

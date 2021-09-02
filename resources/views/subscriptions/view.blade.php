@@ -21,7 +21,7 @@
                     <td><h5 class="font-weight-bold">{{ $subscription->subscription_id }}</h5></td>
                 </tr>
                 <tr>
-                    <td><h5>Client Name:</h5></td>
+                    <td><h5>Account Name:</h5></td>
                     <td><h5 class="font-weight-bold"><a href="{{ url('clients/view', $subscription->user->id) }}">{{ $subscription->user->name }}</a></h5></td>
                 </tr>
                 <tr> 
@@ -160,7 +160,7 @@
                                 @if($bill->status == 'unpaid')
                                     <a href="{{ url('billing/pay', $bill->id) }}" class="btn btn-warning btn-sm round">Pay </a>
                                 @else
-                                    <a href="{{ url('billing/invoice', $bill->id) }}" class="btn btn-success btn-sm round">Invoice </a>
+                                    <a href="{{ url('billing/view', $bill->id) }}" class="btn btn-success btn-sm round">View </a>
                                 @endif
                             </td>
                         @endif

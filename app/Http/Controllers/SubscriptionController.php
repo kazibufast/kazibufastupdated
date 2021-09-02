@@ -84,13 +84,9 @@ class SubscriptionController extends Controller
         if($subscription->billing){
             $next               =   $subscription->billing()->where('status', 'unpaid')->first();
             $next_due_date      =   $next ? $next->due_date : '';
-            $next_amount_due    =   $next ? $next->amount_due : 0;
-    
-            if($subscription->billing()->where('status', 'paid')->count() > 0){
-                $prev_bal   =   $subscription->billing()->where('status', 'paid')->orderBy('id')->first()->balance;
-            }
-
-            $total_due  =   $next_amount_due + $prev_bal;
+            $next_amount_due    =   $next ? $next->original_amount : 0;
+            $prev_bal           =   $next ? $next->prev_balance : 0;
+            $total_due          =   $next ? $next->amount_due : 0;
         }
 
         return view('subscriptions.view', compact('subscription', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due'));
@@ -181,6 +177,8 @@ class SubscriptionController extends Controller
             $billing->plan_id           =   $subscription->plan_id;
             $billing->subscription_id   =   $subscription->id;
             $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
+            $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
+            $billing->prev_balance      =   0;
             $billing->due_date          =   Carbon::parse($request->activation_date)->addDays(1)->toDateString();
             $billing->statement_date    =   Carbon::parse($request->activation_date)->toDateString();
             $billing->balance           =   Plan::find($subscription->plan_id)->price;

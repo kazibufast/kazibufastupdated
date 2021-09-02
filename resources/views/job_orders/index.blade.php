@@ -40,7 +40,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Account #</th>
-                        <th scope="col">Client</th>
+                        <th scope="col">Account Name</th>
                         <th scope="col">Plan</th>
                         <th scope="col">Application Date</th>
                         <th scope="col">Status</th>
@@ -51,7 +51,7 @@
                     @foreach($job_orders as $job_order)
                         <tr>
                             <th scope="row"> <a href="#" class="question_content"> {{ $job_order->subscription->subscription_id }}</a></th>
-                            <th scope="row"> <a href="#" class="question_content"> {{ $job_order->subscription->user->name }}</a></th>
+                            <td> <a href="#" class="question_content"> {{ $job_order->subscription->user->name }}</a></td>
                             <td>{{ $job_order->subscription->plan->name }}</td>
                             <td>{{ \Carbon\Carbon::parse($job_order->transaction_date)->format('F d, Y') }}</td>
                             <td>
