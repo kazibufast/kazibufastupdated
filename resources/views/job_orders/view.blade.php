@@ -159,7 +159,7 @@
     <div class="QA_section card">
         <div class="card-body">
             <div class="printableArea" style="background: #fff;">
-                <table style="width: 100%; margin-top: 70px;">
+                <table style="width: 100%; margin-top: 50px;">
                     <tr>
                         <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
                             <img src="{{ asset('img/kazibu.png') }}" style="height: 100px; width: 100px; text-align: center;" alt="">
@@ -176,79 +176,131 @@
                         </td>
                     </tr>
                 </table>
-                <div class="p-5">
+                <div class="p-5 pt-3">
                     <table class="table table-bordered">
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Account Number: </td>
+                            <td style="width: 20%;" class="text-dark">Account Number: </td>
                             <td class="font-weight-bold">{{ $subscription->subscription_id }}</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 30%;" class="text-dark">Account Name: </td>
+                            <td style="width: 20%;" class="text-dark">Account Name: </td>
                             <td class="font-weight-bold">{{ $subscription->user->name }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Plan: </td>
+                            <td style="width: 20%;" class="text-dark">Plan: </td>
                             <td class="font-weight-bold">{{ $subscription->plan->name . ' ' . $subscription->plan->description }}</td>
-                        </tr>
-                        <tr>
-                            <td style="width: 30%;" class="text-dark">Application Date: </td>
+                            <td style="width: 20%;" class="text-dark">Application Date: </td>
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->transaction_date)->format('F d, Y') }}</td>
                         </tr>
+                            
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Connection Type: </td>
-                            <td class="font-weight-bold">{{ ucfirst($job_order->type) }}</td>
+                            <td style="width: 20%;" class="text-dark">Connection Type: </td>
+                            <td class="font-weight-bold" colspan="3">{{ ucfirst($job_order->type) }}</td>
                         </tr>
                         @if($job_order->type == 'wired')
                         <tr>
-                            <td style="width: 30%;" class="text-dark">LCP NO: </td>
-                            <td class="font-weight-bold">{{ $job_order->lcp_no }}</td>
+                            <td style="width: 20%;" class="text-dark">LCP NO: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->lcp_no }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">NAP NO: </td>
-                            <td class="font-weight-bold">{{ $job_order->nap_no }}</td>
+                            <td style="width: 20%;" class="text-dark">NAP NO: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->nap_no }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">PORT NO: </td>
-                            <td class="font-weight-bold">{{ $job_order->port_no }}</td>
+                            <td style="width: 20%;" class="text-dark">PORT NO: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->port_no }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">SPAN NO: </td>
-                            <td class="font-weight-bold">{{ $job_order->span_no }}</td>
+                            <td style="width: 20%;" class="text-dark">SPAN NO: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->span_no }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">OLT QUEUE: </td>
-                            <td class="font-weight-bold">{{ $job_order->olt_queue }}</td>
+                            <td style="width: 20%;" class="text-dark">OLT QUEUE: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->olt_queue }}</td>
                         </tr>
                         @endif
                         @if($job_order->type == 'wireless')
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Device Use: </td>
-                            <td class="font-weight-bold">{{ $job_order->device_use }}</td>
+                            <td style="width: 20%;" class="text-dark">Device Use: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->device_use }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">IP Address: </td>
-                            <td class="font-weight-bold">{{ $job_order->ip_address }}</td>
+                            <td style="width: 20%;" class="text-dark">IP Address: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->ip_address }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">PPPoE Name: </td>
-                            <td class="font-weight-bold">{{ $job_order->pppoe_name }}</td>
+                            <td style="width: 20%;" class="text-dark">PPPoE Name: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->pppoe_name }}</td>
                         </tr>
                         @endif
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Installed By: </td>
-                            <td class="font-weight-bold">{{  $job_order->installed_by }}</td>
+                            <td style="width: 20%;" class="text-dark">Installed By: </td>
+                            <td class="font-weight-bold" colspan="3">{{  $job_order->installed_by }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Activated By: </td>
-                            <td class="font-weight-bold">@if($job_order->activator) {{ $job_order->activator->name }} @endif</td>
+                            <td style="width: 20%;" class="text-dark">Activated By: </td>
+                            <td class="font-weight-bold" colspan="3">@if($job_order->activator) {{ $job_order->activator->name }} @endif</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Activation Date: </td>
-                            <td class="font-weight-bold">@if($job_order->activation_date) {{ \Carbon\Carbon::parse($job_order->activation_date)->format('F d, Y') }} @endif</td>
+                            <td style="width: 20%;" class="text-dark">Activation Date: </td>
+                            <td class="font-weight-bold" colspan="3">@if($job_order->activation_date) {{ \Carbon\Carbon::parse($job_order->activation_date)->format('F d, Y') }} @endif</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Remarks: </td>
-                            <td class="font-weight-bold">{{ $job_order->remarks }}</td>
+                            <td style="width: 20%;" class="text-dark">Remarks: </td>
+                            <td class="font-weight-bold" colspan="3">{{ $job_order->remarks }}</td>
+                        </tr>
+                    </table>
+                </div>
+                <hr style="border-top: 1px dashed #000;">
+                <table style="width: 100%; margin-top: 50px;">
+                    <tr>
+                        <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
+                            <img src="{{ asset('img/kazibu.png') }}" style="height: 100px; width: 100px; text-align: center;" alt="">
+                        </td>
+                        <td style="padding-left: 10px;">
+                            <h3 style="margin-top: -40px; font-weight: bold;">KAZIBUFAST NETWORKS</h3>
+                            <h5 style="margin-top: -10px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
+                            <h5 style="margin-top: -10px;">Contact No: 09505358971</h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="text-align: center;">
+                            <h4 class="font-weight-bold">ACCEPTANCE FORM</h4>
+                        </td>
+                    </tr>
+                </table>
+                <div class="p-5 pt-3">
+                    <table class="table table-bordered">
+                        <tr>
+                            <td style="width: 20%;" class="text-dark">Account Number: </td>
+                            <td class="font-weight-bold">{{ $subscription->subscription_id }}</td>
+                            <td style="width: 20%;" class="text-dark">Account Name: </td>
+                            <td class="font-weight-bold">{{ $subscription->user->name }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%;" class="text-dark">Plan: </td>
+                            <td class="font-weight-bold">{{ $subscription->plan->name . ' ' . $subscription->plan->description }}</td>
+                            <td style="width: 20%;" class="text-dark">Application Date: </td>
+                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->transaction_date)->format('F d, Y') }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%;" class="text-dark">Installation Date: </td>
+                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->installed_date)->format('F d, Y') }}</td>
+                            <td style="width: 20%;" class="text-dark">Installed By: </td>
+                            <td class="font-weight-bold">{{ $job_order->installed_by }}</td>
+                        </tr>
+                        <tr>
+                            <td style="width: 20%;" class="text-dark">Activation Date: </td>
+                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->activation_date)->format('F d, Y') }}</td>
+                            <td style="width: 20%;" class="text-dark">Activated By: </td>
+                            <td class="font-weight-bold">{{ $job_order->activator->name }}</td>
+                        </tr>
+                    </table>
+                    <br><br><br>
+                    <table style="width: 100%;">
+                        <tr>
+                            <td style="width: 60%;"></td>
+                            <td>
+                                <h5 class="text-center" style="border-top: 1px solid #000;">Client Signature</h5>
+                            </td>
                         </tr>
                     </table>
                 </div>
