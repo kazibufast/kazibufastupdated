@@ -69,7 +69,7 @@ class ClientController extends Controller
         $password_random                =   Str::random(10);
 
         $client                         =   new User;
-        $client->username               =   'kazibu'.User::count();
+        $client->username               =   'kazibu'.User::count().Carbon::now()->format('ymd');
         $client->name                   =   $request->name;
         $client->email                  =   $request->email;
         $client->mobile_number          =   $request->mobile_number;
