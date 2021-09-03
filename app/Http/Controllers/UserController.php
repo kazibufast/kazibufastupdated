@@ -69,7 +69,7 @@ class UserController extends Controller
         $password_random            =   Str::random(10);
 
         $user                       =   new User;
-        $user->username             =   'kazibu'.User::count().Carbon::now()->format('ymd');
+        $user->username             =   'kazibu'.Carbon::now()->format('ymdhis');
         $user->name                 =   $request->name;
         $user->email                =   $request->email;
         $user->mobile_number        =   $request->mobile_number;
