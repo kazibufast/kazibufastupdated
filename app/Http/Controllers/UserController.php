@@ -88,7 +88,9 @@ class UserController extends Controller
         $data->save();
 
         if(env('APP_ENV') == 'production'){
-            Mail::to($user->email)->queue(new SendUserCredentialMail($user->name, $user->email, $password_random));
+            if($user->email){
+                Mail::to($user->email)->queue(new SendUserCredentialMail($user->name, $user->email, $password_random));
+            }
         }
         return redirect('users')->withSuccess('New user added successfully.');
     }
@@ -148,7 +150,9 @@ class UserController extends Controller
         $data->save();
 
         if(env('APP_ENV') == 'production'){
-            Mail::to($userd->email)->queue(new SendPasswordResetMail($userd->name, $userd->email, $password_random));
+            if($client->email){
+                Mail::to($userd->email)->queue(new SendPasswordResetMail($userd->name, $userd->email, $password_random));
+            }
         }
         return response()->json(['message' => 'password reset']);
     }
