@@ -212,16 +212,18 @@ class SubscriptionController extends Controller
             $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
             $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
             $billing->prev_balance      =   0;
-            $billing->due_date          =   Carbon::parse($request->activation_date)->addDays(1)->toDateString();
-            $billing->statement_date    =   Carbon::parse($request->activation_date)->toDateString();
+            $billing->due_date          =   Carbon::parse($request->activation_date)->addMonths(1)->addDays(1)->toDateString();
+            $billing->statement_date    =   Carbon::parse($request->activation_date)->addMonths(1)->toDateString();
             $billing->balance           =   Plan::find($subscription->plan_id)->price;
             $billing->status            =   'unpaid';
             $billing->reference_number  =   $subscription->subscription_id;
             $billing->save();
 
-            if(env('APP_ENV') == 'production'){
-                Mail::to($subscription->user->email)->queue(new NewAccountMail($subscription->subscription_id, $subscription->user->name, Carbon::parse($billing->statement_date)->format('F d, Y'), number_format($billing->amount_due, 2), Carbon::parse($billing->due_date)->format('F d, Y'), number_format($billing->amount_due, 2) ));
-            }
+            // if(env('APP_ENV') == 'production'){
+            //     if($subscription->user->email){
+            //         Mail::to($subscription->user->email)->queue(new NewAccountMail($subscription->subscription_id, $subscription->user->name, Carbon::parse($billing->statement_date)->format('F d, Y'), number_format($billing->amount_due, 2), Carbon::parse($billing->due_date)->format('F d, Y'), number_format($billing->amount_due, 2) ));
+            //     }
+            // }
         } 
 
         if($request->status == 'ended'){
