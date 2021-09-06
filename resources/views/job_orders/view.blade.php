@@ -283,15 +283,15 @@
                         </tr>
                         <tr>
                             <td style="width: 20%;" class="text-dark">Installation Date: </td>
-                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->installed_date)->format('F d, Y') }}</td>
+                            <td class="font-weight-bold">@if($job_order->installed_date) {{ \Carbon\Carbon::parse($job_order->installed_date)->format('F d, Y') }} @endif</td>
                             <td style="width: 20%;" class="text-dark">Installed By: </td>
-                            <td class="font-weight-bold">{{ $job_order->installed_by }}</td>
+                            <td class="font-weight-bold">@if($job_order->installed_by) {{ $job_order->installed_by }} @endif</td>
                         </tr>
                         <tr>
                             <td style="width: 20%;" class="text-dark">Activation Date: </td>
-                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->activation_date)->format('F d, Y') }}</td>
+                            <td class="font-weight-bold">@if($job_order->activation_date) {{ \Carbon\Carbon::parse($job_order->activation_date)->format('F d, Y') }} @endif</td>
                             <td style="width: 20%;" class="text-dark">Activated By: </td>
-                            <td class="font-weight-bold">{{ $job_order->activator->name }}</td>
+                            <td class="font-weight-bold">@if($job_order->activator) {{ $job_order->activator->name }} @endif</td>
                         </tr>
                     </table>
                     <br><br><br>
