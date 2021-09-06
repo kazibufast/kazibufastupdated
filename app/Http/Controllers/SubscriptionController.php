@@ -259,4 +259,16 @@ class SubscriptionController extends Controller
 
         return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Subscription status updated successfully.');
     }
+
+    public function setInstallationAddress()
+    {
+        $subscriptions  =   Subscription::all();
+
+        foreach($subscriptions as $subscription){
+            $subscription->installation_address = $subscription->user->street . ', ' . $subscription->user->barangay . ', ' . $subscription->user->town . ', ' . $subscription->user->province;
+            $subscription->save();
+        }
+
+        return $subscriptions->pluck('installation_address');
+    }
 }

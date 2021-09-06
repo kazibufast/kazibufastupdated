@@ -73,6 +73,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('edit/{id}', [SubscriptionController::class, 'edit']);
         Route::post('update/{id}', [SubscriptionController::class, 'update']);
         Route::post('update-status/{id}', [SubscriptionController::class, 'updateStatus']);
+        Route::get('set-installation-address', [SubscriptionController::class, 'setInstallationAddress']);
     });
 
     Route::prefix('job-orders')->group(function(){
