@@ -16,6 +16,7 @@
                             <h4>Active Subscriptions</h4>
                             <h3>🎫 <span class="counter">{{ number_format($subscriptions) }}</span> </h3>
                         </div>
+                        @if(\Auth::user()->user_type == 'admin')
                         <div class="single_quick_activity">
                             <h4>Total Cash In</h4>
                             <h3>₱ <span class="counter">{{ number_format($cash_in, 2) }}</span> </h3>
@@ -24,7 +25,7 @@
                             <h4>Total Cash Out</h4>
                             <h3>₱ <span class="counter">{{ number_format($cash_out, 2) }}</span> </h3>
                         </div>
-                       
+                       @endif
                     </div>
                 </div>
             </div>

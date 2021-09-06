@@ -35,10 +35,10 @@ class SubscriptionController extends Controller
 
     public function create()
     {
-        $users              =   User::where('user_type', 'client')->get();
+        $users              =   User::where('user_type', 'client')->where('status', 'active')->get();
         $plans              =   Plan::all();
         $subscription_id    =   Carbon::now()->format('Y').rand(000000, 999999);
-        $all_users          =   User::all();
+        $all_users          =   User::where('user_type', 'sales')->get();
 
         return view('subscriptions.create', compact('users', 'plans', 'subscription_id', 'all_users'));
     }
@@ -51,14 +51,21 @@ class SubscriptionController extends Controller
             'transaction_date'  =>  'required',
         ]);
 
-        $subscription                   =   new Subscription;
-        $subscription->user_id          =   $request->client;
-        $subscription->plan_id          =   $request->plan;
-        $subscription->transaction_date =   $request->transaction_date;
-        $subscription->status           =   'pending';
-        $subscription->added_by         =   \Auth::user()->id;
-        $subscription->referred_by      =   $request->referral;
-        $subscription->subscription_id  =   $request->subscription_id;
+        $subscription                       =   new Subscription;
+        $subscription->user_id              =   $request->client;
+        $subscription->plan_id              =   $request->plan;
+        $subscription->transaction_date     =   $request->transaction_date;
+
+        if(\Auth::user()->user_type == 'admin'){
+            $subscription->status               =   'pending';
+        }else{
+            $subscription->status               =   'for-approval';
+        }
+
+        $subscription->added_by             =   \Auth::user()->id;
+        $subscription->referred_by          =   $request->referral;
+        $subscription->installation_address =   $request->installation_address;
+        $subscription->subscription_id      =   $request->subscription_id;
         $subscription->save();
 
         $data               =   new DataHistory;
@@ -68,7 +75,11 @@ class SubscriptionController extends Controller
         $data->user_id      =   \Auth::user()->id;
         $data->save();
 
-        return redirect('subscriptions/view/'.$subscription->id)->withSuccess('New subscription addded successfully.');
+        if(\Auth::user()->user_type == 'admin'){
+            return redirect('subscriptions/view/'.$subscription->id)->withSuccess('New subscription addded successfully.');
+        }else{
+            return redirect('subscriptions')->withSuccess('New subscription addded successfully.');
+        }
     }
 
     public function view($id)
@@ -98,7 +109,9 @@ class SubscriptionController extends Controller
         $subscriptiond  =   $subscription;
         $subscription->delete();
 
-        Billing::where('subscription_id', $subscription->id)->delete();
+        if(Billing::where('subscription_id')->get()){
+            Billing::where('subscription_id', $subscription->id)->delete();
+        }
 
         $data               =   new DataHistory;
         $data->type         =   'subscription';
@@ -110,12 +123,31 @@ class SubscriptionController extends Controller
         return response()->json(['message' => 'deleted subscription']);
     }
 
+    public function approveSubscription($id)
+    {
+        $subscription                   =   Subscription::find($id);
+        $subscriptiond                  =   $subscription;
+        $subscription->status           =   'pending';
+        $subscription->approved_by      =   \Auth::user()->id;
+        $subscription->approval_date    =   Carbon::now()->toDateString();
+        $subscription->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'subscription';
+        $data->description  =   'Approved subscription ' . $subscriptiond->subscription_id;
+        $data->prev_data    =   json_encode($subscriptiond);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return response()->json(['message' => 'approved subscription']);
+    }
+
     public function edit($id)
     {
-        $users              =   User::where('user_type', 'client')->get();
+        $users              =   User::where('user_type', 'client')->where('status', 'active')->get();
         $plans              =   Plan::all();
         $subscription       =   Subscription::find($id);
-        $all_users          =   User::all();
+        $all_users          =   User::where('user_type', 'sales')->get();
 
         return view('subscriptions.edit', compact('users', 'plans', 'all_users', 'subscription'));
     }
@@ -129,12 +161,13 @@ class SubscriptionController extends Controller
         ]);
 
 
-        $subscription                   =   Subscription::find($id);
-        $subscription1                  =   $subscription;
-        $subscription->user_id          =   $request->client;
-        $subscription->plan_id          =   $request->plan;
-        $subscription->transaction_date =   $request->transaction_date;
-        $subscription->referred_by      =   $request->referral;
+        $subscription                       =   Subscription::find($id);
+        $subscription1                      =   $subscription;
+        $subscription->user_id              =   $request->client;
+        $subscription->plan_id              =   $request->plan;
+        $subscription->transaction_date     =   $request->transaction_date;
+        $subscription->referred_by          =   $request->referral;
+        $subscription->installation_address =   $request->installation_address;
         $subscription->save();
 
         $data               =   new DataHistory;

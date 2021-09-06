@@ -20,13 +20,15 @@
             <span>Clients</span>
           </a>
         </li>
-
+        
+        @if(\Auth::user()->user_type == 'admin')
         <li class="">
           <a href="{{ url('plans') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Plans</span>
           </a>
         </li>
+        @endif
 
         <li class="">
           <a href="{{ url('subscriptions') }}" aria-expanded="false">
@@ -34,7 +36,8 @@
             <span>Subscriptions</span>
           </a>
         </li>
-
+  
+        @if(\Auth::user()->user_type == 'admin')
         <li class="">
           <a href="{{ url('job-orders') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
@@ -72,7 +75,8 @@
         </li>
 
         <hr>
-        
+        @endif
+
         @if(\Auth::user()->user_type == 'admin')
         <li class="">
           <a href="javascript:void(0);" aria-expanded="false">

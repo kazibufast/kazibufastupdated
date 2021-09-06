@@ -17,10 +17,10 @@ class LoginController extends Controller
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
             $user = Auth::user();
 
-            if($user->status == '1' && $user->user_type != 'client'){
+            if($user->status == 'active' && $user->user_type != 'client'){
                 return redirect()->intended('/');
             }
-            else if($user->status != '1' || $user->user_type == 'client'){
+            else if($user->status != 'active' || $user->user_type == 'client'){
                 Auth::logout();
                 return back()->withInput($request->only('email'))->withError("Oops! We can't find your account.");
             }else{

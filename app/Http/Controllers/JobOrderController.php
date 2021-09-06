@@ -47,34 +47,36 @@ class JobOrderController extends Controller
             'type'              =>  'required'
         ]);
 
-        $subscription                   =   Subscription::find($id);
-        $job_order                      =   new JobOrder;
-        $job_order->subscription_id     =   $subscription->id;
-        $job_order->client_id           =   $subscription->user_id;
-        $job_order->type                =   $request->type;
-
-        if($request->type == 'wired'){
-            $job_order->lcp_no          =   $request->lcp_no;
-            $job_order->nap_no          =   $request->nap_no;
-            $job_order->port_no         =   $request->port_no;
-            $job_order->span_no         =   $request->span_no;
-            $job_order->olt_queue       =   $request->olt_queue;
-        }else{
-            $job_order->device_use      =   $request->device_use;
-            $job_order->ip_address      =   $request->ip_address;
-            $job_order->pppoe_name      =   $request->pppoe_name;
+        if(!JobOrder::where('subscription_id', $id)->first()){
+            $subscription                   =   Subscription::find($id);
+            $job_order                      =   new JobOrder;
+            $job_order->subscription_id     =   $subscription->id;
+            $job_order->client_id           =   $subscription->user_id;
+            $job_order->type                =   $request->type;
+    
+            if($request->type == 'wired'){
+                $job_order->lcp_no          =   $request->lcp_no;
+                $job_order->nap_no          =   $request->nap_no;
+                $job_order->port_no         =   $request->port_no;
+                $job_order->span_no         =   $request->span_no;
+                $job_order->olt_queue       =   $request->olt_queue;
+            }else{
+                $job_order->device_use      =   $request->device_use;
+                $job_order->ip_address      =   $request->ip_address;
+                $job_order->pppoe_name      =   $request->pppoe_name;
+            }
+           
+            $job_order->remarks             =   $request->remarks;
+            $job_order->transaction_date    =   $request->transaction_date;
+            $job_order->save();
+    
+            $data               =   new DataHistory;
+            $data->type         =   'job_order';
+            $data->description  =   'Added new job order';
+            $data->new_data     =   json_encode($job_order);
+            $data->user_id      =   \Auth::user()->id;
+            $data->save();
         }
-       
-        $job_order->remarks             =   $request->remarks;
-        $job_order->transaction_date    =   $request->transaction_date;
-        $job_order->save();
-
-        $data               =   new DataHistory;
-        $data->type         =   'job_order';
-        $data->description  =   'Added new job order';
-        $data->new_data     =   json_encode($job_order);
-        $data->user_id      =   \Auth::user()->id;
-        $data->save();
 
         return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order created successfully.');
     }
@@ -186,5 +188,22 @@ class JobOrderController extends Controller
         $data->save();
 
         return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order status updated successfully.');
+    }
+
+    public function destroy($id)
+    {
+        $job_order   =   JobOrder::find($id);
+        $job_orderd  =   $job_order;
+        $job_order->delete();
+
+
+        $data               =   new DataHistory;
+        $data->type         =   'job_order';
+        $data->description  =   'Deleted job_order ' . $job_orderd->id;
+        $data->prev_data    =   json_encode($job_orderd);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+
+        return response()->json(['message' => 'deleted job order']);
     }
 }

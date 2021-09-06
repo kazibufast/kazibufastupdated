@@ -33,6 +33,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('view/{id}', [ClientController::class, 'view']);
         Route::post('destroy/{id}', [ClientController::class, 'destroy']);
         Route::post('reset-password/{id}', [ClientController::class, 'resetPassword']);
+        Route::post('approve-client/{id}', [ClientController::class, 'approveClient']);
         Route::post('update/{id}', [ClientController::class, 'update']);
         Route::post('store', [ClientController::class, 'store']);
     });
@@ -68,6 +69,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('store', [SubscriptionController::class, 'store']);
         Route::get('view/{id}', [SubscriptionController::class, 'view']);
         Route::post('destroy/{id}', [SubscriptionController::class, 'destroy']);
+        Route::post('approve-subscription/{id}', [SubscriptionController::class, 'approveSubscription']);
         Route::get('edit/{id}', [SubscriptionController::class, 'edit']);
         Route::post('update/{id}', [SubscriptionController::class, 'update']);
         Route::post('update-status/{id}', [SubscriptionController::class, 'updateStatus']);
@@ -80,6 +82,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('store/{id}', [JobOrderController::class, 'store']);
         Route::get('view/{id}', [JobOrderController::class, 'view']);
         Route::get('edit/{id}', [JobOrderController::class, 'edit']);
+        Route::post('destroy/{id}', [JobOrderController::class, 'destroy']);
         Route::post('update/{id}', [JobOrderController::class, 'update']);
         Route::post('update-status/{id}', [JobOrderController::class, 'updateStatus']);
     });

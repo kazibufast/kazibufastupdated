@@ -21,9 +21,7 @@
                     <select class="form-control @error('client') is-invalid @enderror" name="client" id="clientName">
                         <option value="" selected disabled>Select client</option>
                         @foreach($users as $user)
-                            @if($user->subscriptions->where('status', 'active')->count() < 1)
-                                <option value="{{ $user->id }}" {{ old('client', $subscription->user_id) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
-                            @endif
+                            <option value="{{ $user->id }}" {{ old('client', $subscription->user_id) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                         @endforeach
                     </select>
                     @error('client')
@@ -67,9 +65,7 @@
                         <option value="" selected disabled>Select referral</option>
                         <option value="">No referral</option>
                         @foreach($all_users as $user)
-                            @if($user->subscriptions->where('status', 'active')->count() < 1)
-                                <option value="{{ $user->id }}" {{ old('referral', $subscription->referred_by) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
-                            @endif
+                            <option value="{{ $user->id }}" {{ old('referral', $subscription->referred_by) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                         @endforeach
                     </select>
                     @error('referral')

@@ -24,6 +24,12 @@
             <h6>{{ \Carbon\Carbon::parse($user->registration_date)->format('F d, Y') }}</h6> 
             <small class="text-muted p-t-30 db">Added By</small>
             <h6>{{ $user->adder->name }}</h6> 
+            @if($user->approved_by)
+            <small class="text-muted p-t-30 db">Approved By</small>
+            <h6>{{ $user->approver->name }}</h6>
+            <small class="text-muted p-t-30 db">Approved Date</small>
+            <h6>{{ \Carbon\Carbon::parse($user->approved_date)->format('F d, Y') }}</h6> 
+            @endif
             <small class="text-muted p-t-30 db">Address</small>
             <h6>{{ $user->street }}, {{ $user->barangay }}, {{ $user->town }}, {{ $user->province }}</h6>
             <div class="map-box">

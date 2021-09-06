@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->belongsTo(User::class, 'added_by', 'id');
     }
 
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
+    }
+
     public function subscriptions()
     {
         return $this->hasMany(Subscription::class);

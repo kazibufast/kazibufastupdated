@@ -11,6 +11,7 @@
                 <form action="" id="statusForm">
                     <select name="status" id="status" class="form-control">
                         <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
+                        <option value="for-approval" {{ $status == 'for-approval' ? 'selected' : '' }}>For Approval</option>
                         <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
                         <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="for-installation" {{ $status == 'for-installation' ? 'selected' : '' }}>For Installation</option>
@@ -45,7 +46,9 @@
                         <th scope="col">Plan</th>
                         <th scope="col">Transaction Date</th>
                         <th scope="col">Status</th>
+                        @if(\Auth::user()->user_type == 'admin')
                         <th scope="col">Actions</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -59,6 +62,7 @@
                                 <span class="badge badge-pill 
                                     @if($subscription->status == 'active') badge-success @endif
                                     @if($subscription->status == 'for-installation') badge-secondary @endif
+                                    @if($subscription->status == 'for-approval') badge-info @endif
                                     @if($subscription->status == 'for-activation') badge-primary @endif
                                     @if($subscription->status == 'pending') badge-warning @endif
                                     @if($subscription->status == 'ended') badge-danger @endif
@@ -66,6 +70,7 @@
                                     {{ ucfirst($subscription->status) }}
                                 </span>
                             </td>
+                            @if(\Auth::user()->user_type == 'admin')
                             <td>
                                 <div class="btn-group dropup">
                                     <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -74,12 +79,16 @@
                                     <div class="dropdown-menu">
                                         <a class="dropdown-item" href="{{ url('subscriptions/view', $subscription->id) }}">View</a>
                                         <a class="dropdown-item" href="{{ url('subscriptions/edit', $subscription->id) }}">Edit</a>
+                                        @if($subscription->status == 'for-approval')
+                                        <a class="dropdown-item btnApprove" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Approve Subscription</a>
+                                        @endif
                                         @if($subscription->has_payment == 0)
                                             <a class="dropdown-item btnDelete" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
                                         @endif
                                     </div>
                                 </div>
                             </td>
+                            @endif
                         </tr>
                     @endforeach
                 </tbody>
@@ -134,6 +143,40 @@
                         data:{_method: 'post', _token:token, id: id},
                         success: function(){
                             swal("Subscription " + name + " deleted successfully.",{
+                            icon: "success",
+                            timer: 2000
+                            }).then(() => {
+
+                                setTimeout(function(){ location.reload(1); }, 500); 
+                            });
+                        },
+                    });
+
+                }
+            });
+        });
+
+        $('.subscription_table').on('click','.btnApprove',function(){
+
+            var id      = $(this).data('id');
+            var token   = $(this).data("token");
+            var name    = $(this).data("name");
+
+            swal({
+                text: "Are you sure you want to approve this subscription " + name + "?",
+                icon: "warning",
+                buttons: ["Cancel", "Yes"],
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete){
+
+                    $.ajax({
+                        url: '/subscriptions/approve-subscription/'+id,
+                        type: 'POST',
+                        data:{_method: 'post', _token:token, id: id},
+                        success: function(){
+                            swal("Subscription " + name + " approved successfully.",{
                             icon: "success",
                             timer: 2000
                             }).then(() => {

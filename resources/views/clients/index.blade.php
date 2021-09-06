@@ -5,7 +5,17 @@
 <div class="col-12">
     <div class="QA_section">
         <div class="white_box_tittle list_header">
-            <h4>List Of Clients ({{ $clients->count() }})</h4>
+            <div class="box_left lms_block">
+                <h4>List Of Clients ({{ $clients->count() }})</h4>
+                <br>
+                <form action="" id="statusForm">
+                    <select name="status" id="status" class="form-control">
+                        <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
+                        <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
+                        <option value="for-approval" {{ $status == 'for-approval' ? 'selected' : '' }}>For Approval</option>
+                    </select>
+                </form>
+            </div>
             <div class="box_right d-flex lms_block">
                 <div class="add_button ml-10">
                     <a href="{{ url('clients/create') }}" class="btn_1">Add New</a>
@@ -32,7 +42,10 @@
                         <th scope="col">Email</th>
                         <th scope="col">Mobile Number</th>
                         <th scope="col">Date Registered</th>
+                        <th scope="col">Status</th>
+                        @if(\Auth::user()->user_type == 'admin')
                         <th scope="col">Actions</th>
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -44,6 +57,15 @@
                         <td>{{ $client->mobile_number }}</td>
                         <td>{{ \Carbon\Carbon::parse($client->registration_date)->format('F d, Y') }}</td>
                         <td>
+                            <span class="badge badge-pill 
+                                @if($client->status == 'active') badge-success @endif
+                                @if($client->status == 'for-approval') badge-info @endif
+                            ">
+                                {{ ucfirst($client->status) }}
+                            </span>
+                        </td>
+                        @if(\Auth::user()->user_type == 'admin')
+                        <td>
                             <div class="btn-group dropup">
                                 <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Action
@@ -51,11 +73,13 @@
                                 <div class="dropdown-menu">
                                     <a class="dropdown-item" href="{{ url('clients/view', $client->id) }}">View</a>
                                     <a class="dropdown-item" href="{{ url('clients/edit', $client->id) }}">Edit</a>
+                                        <a class="dropdown-item btnApproval" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Approve Client</a>
                                     <a class="dropdown-item btnResetPassword" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Reset Password</a>
                                     <a class="dropdown-item btnDelete" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
                                 </div>
                             </div>
                         </td>
+                        @endif
                     </tr>
                     @endforeach
                 </tbody>
@@ -88,6 +112,10 @@
                 searching: true,
             });
         }
+
+        $('#status').change(function(){
+            $('#statusForm').submit();
+        });
 
         $('.client_table').on('click','.btnDelete',function(){
 
@@ -144,6 +172,40 @@
                         data:{_method: 'post', _token:token, id: id},
                         success: function(){
                             swal("Client " + name + " password reset successful.",{
+                            icon: "success",
+                            timer: 2000
+                            }).then(() => {
+
+                                setTimeout(function(){ location.reload(1); }, 500); 
+                            });
+                        },
+                    });
+
+                }
+            });
+        });
+
+        $('.client_table').on('click','.btnApproval',function(){
+
+            var id      = $(this).data('id');
+            var token   = $(this).data("token");
+            var name    = $(this).data("name");
+
+            swal({
+                text: "Are you sure you want to approve " + name + "?",
+                icon: "warning",
+                buttons: ["Cancel", "Yes"],
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete){
+
+                    $.ajax({
+                        url: '/clients/approve-client/'+id,
+                        type: 'POST',
+                        data:{_method: 'post', _token:token, id: id},
+                        success: function(){
+                            swal("Client " + name + " approved successfully.",{
                             icon: "success",
                             timer: 2000
                             }).then(() => {

@@ -57,7 +57,7 @@
                             <td>
                                 <span class="badge badge-pill 
                                     @if($job_order->status == 'for-activation') badge-primary @endif
-                                    @if($job_order->status == 'active') badge-success @endif
+                                    @if($job_order->status == 'installed') badge-success @endif
                                     @if($job_order->status == 'for-installation') badge-secondary @endif
                                     @if($job_order->status == 'pending') badge-warning @endif
                                     @if($job_order->status == 'ended') badge-danger @endif
@@ -73,6 +73,9 @@
                                     <div class="dropdown-menu">
                                         <a class="dropdown-item" href="{{ url('job-orders/view', $job_order->id) }}">View</a>
                                         <a class="dropdown-item" href="{{ url('job-orders/edit', $job_order->id) }}">Edit</a>
+                                        @if($job_order->status != 'installed')
+                                        <a class="dropdown-item btnDelete" data-id="{{ $job_order->id }}" data-name="{{ $job_order->subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -112,6 +115,40 @@
         $('#status').change(function(){
             $('#statusForm').submit();
         });
+
+        $('.job_order_table').on('click','.btnDelete',function(){
+
+            var id      = $(this).data('id');
+            var token   = $(this).data("token");
+            var name    = $(this).data("name");
+
+            swal({
+                text: "Are you sure you want to delete the job order of " + name + "?",
+                icon: "warning",
+                buttons: ["Cancel", "Yes"],
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete){
+
+                    $.ajax({
+                        url: '/job-orders/destroy/'+id,
+                        type: 'POST',
+                        data:{_method: 'post', _token:token, id: id},
+                        success: function(){
+                            swal("Job order of " + name + " deleted successfully.",{
+                            icon: "success",
+                            timer: 2000
+                            }).then(() => {
+
+                                setTimeout(function(){ location.reload(1); }, 500); 
+                            });
+                        },
+                    });
+
+                }
+            });
+            });
         
     });
 </script>

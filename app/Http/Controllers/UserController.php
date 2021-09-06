@@ -77,7 +77,7 @@ class UserController extends Controller
         $user->registration_date    =   $request->registration_date;
         $user->added_by             =   \Auth::user()->id;
         $user->password             =   \Hash::make($password_random);
-        $user->status               =   1;
+        $user->status               =   'active';
         $user->user_type            =   $request->user_type;
         $user->save();
         
@@ -120,7 +120,6 @@ class UserController extends Controller
         $user->registration_date      =   $request->registration_date;
         $user->added_by               =   \Auth::user()->id;
         $user->password               =   \Hash::make($password_random);
-        $user->status                 =   1;
         $user->user_type              =   $request->user_type;
         $user->save();
         

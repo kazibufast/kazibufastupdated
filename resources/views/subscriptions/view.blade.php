@@ -46,6 +46,10 @@
                     <td><h5>Transaction Date:</h5></td>
                     <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y') }}</h5></td>
                 </tr>
+                <tr>
+                    <td><h5>Installation Address:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ $subscription->installation_address }}</h5></td>
+                </tr>
                 @if($subscription->start_date)
                 <tr>
                     <td><h5>Date Started:</h5></td>

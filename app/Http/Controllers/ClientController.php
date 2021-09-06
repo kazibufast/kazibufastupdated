@@ -13,11 +13,21 @@ use Illuminate\Support\Facades\Mail;
 
 class ClientController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $clients    =   User::where('user_type', 'client')->get();
+        $status     =   'all';
 
-        return view('clients.index', compact('clients'));
+        if($request->has('status')){
+            $status =   $request->status;
+        }
+
+        if($status == 'all'){
+            $clients    =   User::where('user_type', 'client')->get();
+        }else{
+            $clients    =   User::where('user_type', 'client')->where('status', $status)->get();
+        }
+
+        return view('clients.index', compact('clients', 'status'));
     }
 
     public function create()
@@ -81,7 +91,13 @@ class ClientController extends Controller
         $client->user_type              =   'client';
         $client->added_by               =   \Auth::user()->id;
         $client->password               =   \Hash::make($password_random);
-        $client->status                 =   1;
+
+        if(\Auth::user()->user_type != 'admin'){
+            $client->status                 =   'for-approval';  
+        }else{
+            $client->status                 =   'active';
+        }
+
         $client->save();
         
         $data               =   new DataHistory;
@@ -128,7 +144,6 @@ class ClientController extends Controller
         $client->user_type              =   'client';
         $client->added_by               =   \Auth::user()->id;
         $client->password               =   \Hash::make($password_random);
-        $client->status                 =   1;
         $client->save();
         
         $data->type                     =   'client';
@@ -163,5 +178,25 @@ class ClientController extends Controller
         }
         
         return response()->json(['message' => 'password reset']);
+    }
+
+    public function approveClient($id)
+    {
+        $user                   =   User::find($id);
+        $client                 =   $user;
+        $user->status           =   'active';
+        $user->approved_by     =   \Auth::user()->id;
+        $user->approval_date    =   Carbon::now()->toDateString();
+        $user->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'client';
+        $data->description  =   'approve client ' . $client->name;
+        $data->new_data     =   json_encode($user);
+        $data->prev_data    =   json_encode($client);
+        $data->user_id      =   \Auth::user()->id;
+        $data->save();
+        
+        return response()->json(['message' => 'approved client']);
     }
 }
