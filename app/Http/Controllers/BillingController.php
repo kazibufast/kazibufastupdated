@@ -13,11 +13,16 @@ use Illuminate\Support\Str;
 
 class BillingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $billings   =   Billing::where('status', 'unpaid')->orderBy('due_date', 'asc')->get();
+        $status     =   'unpaid';
 
-        return view('billing.index', compact('billings'));
+        if($request->has('status')){
+            $status =   $request->status;    
+        }
+        $billings   =   Billing::where('status', $status)->orderBy('due_date', 'asc')->get();
+
+        return view('billing.index', compact('billings', 'status'));
     }
 
     public function payView($id)
@@ -91,5 +96,12 @@ class BillingController extends Controller
         $subscription   =   Subscription::find($billing->subscription_id);
 
         return view('billing.view', compact('billing', 'subscription'));
+    }
+
+    public function multiplePrint(Request $request)
+    {
+        $billings =   Billing::whereIn('id', $request->ids)->get();
+
+        return view('billing.multiple_print', compact('billings'));
     }
 }

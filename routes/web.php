@@ -86,6 +86,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('destroy/{id}', [JobOrderController::class, 'destroy']);
         Route::post('update/{id}', [JobOrderController::class, 'update']);
         Route::post('update-status/{id}', [JobOrderController::class, 'updateStatus']);
+        Route::post('multi-print', [JobOrderController::class, 'multiplePrint']);
     });
 
     Route::prefix('billing')->group(function(){
@@ -93,6 +94,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('view/{id}', [BillingController::class, 'view']);
         Route::get('pay/{id}', [BillingController::class, 'payView']);
         Route::post('submit-payment/{id}', [BillingController::class, 'submitPayment']);
+        Route::post('multi-print', [BillingController::class, 'multiplePrint']);
     });
 
     Route::prefix('cashflow')->group(function(){

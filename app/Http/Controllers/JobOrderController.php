@@ -206,4 +206,11 @@ class JobOrderController extends Controller
 
         return response()->json(['message' => 'deleted job order']);
     }
+
+    public function multiplePrint(Request $request)
+    {
+        $job_orders =   JobOrder::whereIn('id', $request->ids)->get();
+
+        return view('job_orders.multiple_print', compact('job_orders'));
+    }
 }

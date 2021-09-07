@@ -5,35 +5,67 @@
 <div class="col-12">
     <div class="QA_section">
         <div class="white_box_tittle list_header">
-            <h4>Billing</h4>
+            <div class="box_left lms_block">
+                <h4>Billing ({{ number_format($billings->sum('amount_due'), 2) }})</h4>
+                <br>
+                <form action="" id="statusForm">
+                    <select name="status" id="status" class="form-control">
+                        <option value="unpaid" {{ $status == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
+                        <option value="paid" {{ $status == 'paid' ? 'selected' : '' }}>Paid</option>
+                    </select>
+                </form>
+            </div>
         </div>
 
-        <div class="QA_table mb-5">
+        <form class="QA_table mb-5" method="POST" action="{{ url('billing/multi-print') }}">
+            @csrf
             <table class="table billing_table">
                 <thead>
                     <tr>
+                        @if($status == 'paid')
+                        <th style="width: 10px;"><input type="checkbox" class="checkall" name="checkall"></th>
+                        @endif
                         <th scope="col">Account #</th>
                         <th scope="col">Account Name</th>
                         <th scope="col">Plan</th>
                         <th scope="col">Due Date</th>
                         <th scope="col">Amount Due</th>
+                        <th scope="col">Status</th>
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach($billings as $billing)
                         <tr>
+                            @if($status == 'paid')
+                            <td><input type="checkbox" class="check_multiple" value="{{ $billing->id }}" name="ids[]"></td>
+                            @endif
                             <th scope="row"> <a href="#" class="question_content text-dark font-weight-bold"> {{ $billing->subscription->subscription_id }}</a></th>
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->user->name }}</td>
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->plan->name }}</td>
                             <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
                             <td class="text-dark font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
-                            <td class="text-dark"><a href="{{ url('billing/pay', $billing->id) }}" class="btn btn-primary text-white">Pay</a></td>
+                            <td>
+                                <span class="badge badge-pill 
+                                    @if($billing->status == 'paid') badge-success @endif
+                                    @if($billing->status == 'unpaid') badge-info @endif
+                                ">
+                                    {{ ucfirst($billing->status) }}
+                                </span>
+                            </td>
+                            <td class="text-dark">
+                                @if($billing->status == 'unpaid' )
+                                    <a href="{{ url('billing/pay', $billing->id) }}" class="btn btn-primary text-white">Pay</a>
+                                @elseif($billing->status == 'paid')
+                                    <a href="{{ url('billing/view', $billing->id) }}" class="btn btn-secondary text-white">View</a>
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-        </div>
+            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print</button>
+        </form>
     </div>
 </div>
 
@@ -62,7 +94,33 @@
                 ordering: false,
             });
         }
+
+        $('#status').change(function(){
+            $('#statusForm').submit();
+        });
         
+        $('.billing_table').on('click', function(){
+            var count = $('input[name="ids[]"]:checked').length;
+
+            if(count > 0){
+                $('#printSubmit').removeAttr('hidden');
+            }else{
+                $('#printSubmit').attr('hidden', true);
+            }
+        });
+
+        $('.checkall').click(function(event) {   
+            if(this.checked) {
+                // Iterate each checkbox
+                $(':checkbox').each(function() {
+                    this.checked = true;                        
+                });
+            } else {
+                $(':checkbox').each(function() {
+                    this.checked = false;                       
+                });
+            }
+        });
     });
 </script>
 @endsection

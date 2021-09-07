@@ -35,10 +35,12 @@
             </div>  
         @endif
 
-        <div class="QA_table mb-5">
+        <form class="QA_table mb-5" method="POST" action="{{ url('job-orders/multi-print') }}"> 
+            @csrf
             <table class="table job_order_table">
                 <thead>
                     <tr>
+                        <th style="width: 10px;"><input type="checkbox" class="checkall" name="checkall"></th>
                         <th scope="col">Account #</th>
                         <th scope="col">Account Name</th>
                         <th scope="col">Plan</th>
@@ -50,6 +52,7 @@
                 <tbody>
                     @foreach($job_orders as $job_order)
                         <tr>
+                            <td><input type="checkbox" class="check_multiple" value="{{ $job_order->id }}" name="ids[]"></td>
                             <th scope="row"> <a href="#" class="question_content"> {{ $job_order->subscription->subscription_id }}</a></th>
                             <td> <a href="#" class="question_content"> {{ $job_order->subscription->user->name }}</a></td>
                             <td>{{ $job_order->subscription->plan->name }}</td>
@@ -83,7 +86,9 @@
                     @endforeach
                 </tbody>
             </table>
-        </div>
+
+            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print</button>
+        </form>
     </div>
 </div>
 
@@ -148,7 +153,30 @@
 
                 }
             });
-            });
+        });
+
+        $('.job_order_table').on('click', function(){
+            var count = $('input[name="ids[]"]:checked').length;
+
+            if(count > 0){
+                $('#printSubmit').removeAttr('hidden');
+            }else{
+                $('#printSubmit').attr('hidden', true);
+            }
+        });
+
+        $('.checkall').click(function(event) {   
+            if(this.checked) {
+                // Iterate each checkbox
+                $(':checkbox').each(function() {
+                    this.checked = true;                        
+                });
+            } else {
+                $(':checkbox').each(function() {
+                    this.checked = false;                       
+                });
+            }
+        });
         
     });
 </script>
