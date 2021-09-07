@@ -185,6 +185,10 @@
 
             $('#balance').text(balance);
         });
+
+        $('#submitPayment').click(function(){
+            $('#submitPayment').attr('hidden', true);
+        });
         
     });
 </script>
