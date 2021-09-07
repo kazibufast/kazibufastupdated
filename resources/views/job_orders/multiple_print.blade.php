@@ -18,7 +18,7 @@
         <div class="card-body">
             <div class="printableArea" style="background: #fff;">
                 @foreach($job_orders as $job_order)
-                    <table style="width: 100%; margin-top: 100px;">
+                    <table style="width: 100%; margin-top: 90px;">
                         <tr>
                             <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
                                 <img src="{{ asset('img/kazibu.png') }}" style="height: 100px; width: 100px; text-align: center;" alt="">
@@ -52,34 +52,34 @@
                                 
                             <tr>
                                 <td style="width: 20%;" class="text-dark">Connection Type: </td>
-                                <td class="font-weight-bold" colspan="3">{{ ucfirst($job_order->type) }}</td>
+                                <td class="font-weight-bold">{{ ucfirst($job_order->type) }}</td>
+                                @if($job_order->type == 'wired')
+                                <td style="width: 20%;" class="text-dark">LCP NO: </td>
+                                <td class="font-weight-bold">{{ $job_order->lcp_no }}</td>
+                                @else
+                                <td style="width: 20%;" class="text-dark">Device Use: </td>
+                                <td class="font-weight-bold">{{ $job_order->device_use }}</td>
+                                @endif
                             </tr>
                             @if($job_order->type == 'wired')
                             <tr>
-                                <td style="width: 20%;" class="text-dark">LCP NO: </td>
-                                <td class="font-weight-bold">{{ $job_order->lcp_no }}</td>
                                 <td style="width: 20%;" class="text-dark">NAP NO: </td>
                                 <td class="font-weight-bold">{{ $job_order->nap_no }}</td>
-                            </tr>
-                            <tr>
                                 <td style="width: 20%;" class="text-dark">PORT NO: </td>
                                 <td class="font-weight-bold">{{ $job_order->port_no }}</td>
-                                <td style="width: 20%;" class="text-dark">SPAN NO: </td>
-                                <td class="font-weight-bold">{{ $job_order->span_no }}</td>
                             </tr>
                             <tr>
+                                
+                                <td style="width: 20%;" class="text-dark">SPAN NO: </td>
+                                <td class="font-weight-bold">{{ $job_order->span_no }}</td>
                                 <td style="width: 20%;" class="text-dark">OLT QUEUE: </td>
                                 <td class="font-weight-bold" colspan="3">{{ $job_order->olt_queue }}</td>
                             </tr>
                             @endif
                             @if($job_order->type == 'wireless')
                             <tr>
-                                <td style="width: 20%;" class="text-dark">Device Use: </td>
-                                <td class="font-weight-bold">{{ $job_order->device_use }}</td>
                                 <td style="width: 20%;" class="text-dark">IP Address: </td>
                                 <td class="font-weight-bold">{{ $job_order->ip_address }}</td>
-                            </tr>
-                            <tr>
                                 <td style="width: 20%;" class="text-dark">PPPoE Name: </td>
                                 <td class="font-weight-bold" colspan="3">{{ $job_order->pppoe_name }}</td>
                             </tr>
