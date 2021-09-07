@@ -55,6 +55,10 @@
                         <td><h5 class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->for_installation_date)->format('F d, Y') }}</h5></td>
                     </tr>
                 @endif
+                <tr>
+                    <td><h5>Instalaltion Address:</h5></td>
+                    <td><h5 class="font-weight-bold">{{ $job_order->subscription->installation_address }}</h5></td>
+                </tr>
                 @if($job_order->installed_date)
                     <tr>
                         <td><h5>Installed Date:</h5></td>
@@ -231,6 +235,10 @@
                             <td class="font-weight-bold" colspan="3">{{ $job_order->pppoe_name }}</td>
                         </tr>
                         @endif
+                        <tr>
+                            <td style="width: 20%;" class="text-dark">Installation Address: </td>
+                            <td class="font-weight-bold" colspan="3">{{  $job_order->subscription->installation_address }}</td>
+                        </tr>
                         <tr>
                             <td style="width: 20%;" class="text-dark">Installed By: </td>
                             <td class="font-weight-bold" colspan="3">{{  $job_order->installed_by }}</td>

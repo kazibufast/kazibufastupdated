@@ -66,7 +66,7 @@ class UserController extends Controller
             'user_type'         =>  'required'
         ]); 
 
-        $password_random            =   Str::random(10);
+        $password_random            =   'kazibuteam';
 
         $user                       =   new User;
         $user->username             =   'kazibu'.Carbon::now()->format('ymdhis');
@@ -134,7 +134,7 @@ class UserController extends Controller
 
     public function resetPassword($id)
     {
-        $password_random    =   Str::random(10);
+        $password_random    =   'kazibuteam';
 
         $user               =   User::find($id);
         $userd              =   $user;
