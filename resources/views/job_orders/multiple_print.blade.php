@@ -18,7 +18,7 @@
         <div class="card-body">
             <div class="printableArea" style="background: #fff;">
                 @foreach($job_orders as $job_order)
-                    <table style="width: 100%; margin-top: 90px;">
+                    <table style="width: 100%; margin-top: 100px;">
                         <tr>
                             <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
                                 <img src="{{ asset('img/kazibu.png') }}" style="height: 100px; width: 100px; text-align: center;" alt="">
