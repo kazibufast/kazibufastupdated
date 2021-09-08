@@ -96,6 +96,8 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('submit-payment/{id}', [BillingController::class, 'submitPayment']);
         Route::post('multi-print', [BillingController::class, 'multiplePrint']);
         Route::post('multi-print-billing', [BillingController::class, 'multiplePrintBilling']);
+        Route::post('multi-print-all', [BillingController::class, 'multiplePrintAll']);
+        Route::post('multi-print-billing-all', [BillingController::class, 'multiplePrintBillingAll']);
     });
 
     Route::prefix('cashflow')->group(function(){

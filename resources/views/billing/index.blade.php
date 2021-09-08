@@ -28,6 +28,11 @@
             </div>
         </div>
 
+        <form action="@if($status == 'paid') {{ url('billing/multi-print-all') }} @endif @if($status == 'unpaid') {{ url('billing/multi-print-billing-all') }} @endif" method="post" style="display: none;" id="printAllForm">
+            @csrf     
+            <input type="text" name="ids" value="{{ json_encode($billings->pluck('id')) }}">
+        </form>
+
         <form class="QA_table mb-5" method="POST" action="@if($status == 'paid') {{ url('billing/multi-print') }} @endif @if($status == 'unpaid') {{ url('billing/multi-print-billing') }} @endif">
             @csrf
             <table class="table billing_table">
@@ -71,7 +76,8 @@
                     @endforeach
                 </tbody>
             </table>
-            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print Billing Statement</button>
+            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print Selected Billing Statement</button>
+            <button type="button" class="btn btn-primary" id="printSubmitAll"><i class="fa fa-print" ></i> Print All Billing Statement</button>
         </form>
     </div>
 </div>
@@ -135,6 +141,10 @@
                     this.checked = false;                       
                 });
             }
+        });
+
+        $('#printSubmitAll').click(function(){
+            $('#printAllForm').submit();
         });
     });
 </script>

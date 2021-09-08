@@ -136,4 +136,20 @@ class BillingController extends Controller
 
         return view('billing.multiple_print_billing', compact('billings'));
     }
+
+    public function multiplePrintAll(Request $request)
+    {
+        $ids        =   json_decode($request->ids);
+        $billings   =   Billing::whereIn('id', $ids)->get();
+
+        return view('billing.multiple_print', compact('billings'));
+    }
+
+    public function multiplePrintBillingAll(Request $request)
+    {
+        $ids        =   json_decode($request->ids);
+        $billings   =   Billing::whereIn('id', $ids)->get();
+
+        return view('billing.multiple_print_billing', compact('billings'));
+    }
 }
