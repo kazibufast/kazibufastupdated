@@ -16,13 +16,17 @@ class BillingController extends Controller
     public function index(Request $request)
     {
         $status     =   'unpaid';
+        $from       =   Carbon::now()->startOfYear()->toDateString();
+        $to         =   Carbon::now()->endOfYear()->toDateString();
 
-        if($request->has('status')){
+        if($request->has('status') && $request->has('from') && $request->has('to')){
             $status =   $request->status;    
+            $from   =   $request->from;    
+            $to     =   $request->to;    
         }
-        $billings   =   Billing::where('status', $status)->orderBy('due_date', 'asc')->get();
+        $billings   =   Billing::where('status', $status)->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->get();
 
-        return view('billing.index', compact('billings', 'status'));
+        return view('billing.index', compact('billings', 'status', 'from', 'to'));
     }
 
     public function payView($id)
@@ -124,5 +128,12 @@ class BillingController extends Controller
         $billings =   Billing::whereIn('id', $request->ids)->get();
 
         return view('billing.multiple_print', compact('billings'));
+    }
+
+    public function multiplePrintBilling(Request $request)
+    {
+        $billings =   Billing::whereIn('id', $request->ids)->get();
+
+        return view('billing.multiple_print_billing', compact('billings'));
     }
 }

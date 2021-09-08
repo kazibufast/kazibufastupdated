@@ -8,23 +8,32 @@
             <div class="box_left lms_block">
                 <h4>Billing ({{ number_format($billings->sum('amount_due'), 2) }})</h4>
                 <br>
-                <form action="" id="statusForm">
-                    <select name="status" id="status" class="form-control">
-                        <option value="unpaid" {{ $status == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
-                        <option value="paid" {{ $status == 'paid' ? 'selected' : '' }}>Paid</option>
-                    </select>
+                <form action="" id="statusForm" class="row">
+                    <div class="form-group col-md-4">
+                        <label for="status">Status</label>
+                        <select name="status" id="status" class="form-control">
+                            <option value="unpaid" {{ $status == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
+                            <option value="paid" {{ $status == 'paid' ? 'selected' : '' }}>Paid</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="from">From</label>
+                        <input type="date" class="form-control" id="from" name="from" value="{{ $from }}">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="to">To</label>
+                        <input type="date" class="form-control" name="to" id="to" value="{{ $to }}">
+                    </div>
                 </form>
             </div>
         </div>
 
-        <form class="QA_table mb-5" method="POST" action="{{ url('billing/multi-print') }}">
+        <form class="QA_table mb-5" method="POST" action="@if($status == 'paid') {{ url('billing/multi-print') }} @endif @if($status == 'unpaid') {{ url('billing/multi-print-billing') }} @endif">
             @csrf
             <table class="table billing_table">
                 <thead>
                     <tr>
-                        @if($status == 'paid')
                         <th style="width: 10px;"><input type="checkbox" class="checkall" name="checkall"></th>
-                        @endif
                         <th scope="col">Account #</th>
                         <th scope="col">Account Name</th>
                         <th scope="col">Plan</th>
@@ -37,9 +46,7 @@
                 <tbody>
                     @foreach($billings as $billing)
                         <tr>
-                            @if($status == 'paid')
                             <td><input type="checkbox" class="check_multiple" value="{{ $billing->id }}" name="ids[]"></td>
-                            @endif
                             <th scope="row"> <a href="#" class="question_content text-dark font-weight-bold"> {{ $billing->subscription->subscription_id }}</a></th>
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->user->name }}</td>
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->plan->name }}</td>
@@ -64,7 +71,7 @@
                     @endforeach
                 </tbody>
             </table>
-            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print</button>
+            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print Billing Statement</button>
         </form>
     </div>
 </div>
@@ -96,6 +103,14 @@
         }
 
         $('#status').change(function(){
+            $('#statusForm').submit();
+        });
+
+        $('#from').change(function(){
+            $('#statusForm').submit();
+        });
+
+        $('#to').change(function(){
             $('#statusForm').submit();
         });
         
