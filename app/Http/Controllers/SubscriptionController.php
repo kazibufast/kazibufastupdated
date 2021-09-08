@@ -25,9 +25,17 @@ class SubscriptionController extends Controller
         }
 
         if($status == 'all'){
-            $subscriptions  =   Subscription::whereHas('user')->get();
+            if(\Auth::user()->user_type == 'admin'){
+                $subscriptions  =   Subscription::whereHas('user')->get();
+            }else{
+                $subscriptions  =   Subscription::whereHas('user')->where('referred_by', \Auth::user()->id)->get();
+            }
         }else{
-            $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->get();
+            if(\Auth::user()->user_type == 'admin'){
+                $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->get();
+            }else{
+                $subscriptions  =   Subscription::where('status', $status)->where('referred_by', \Auth::user()->id)->whereHas('user')->get();
+            }
         }
 
         return view('subscriptions.index', compact('subscriptions', 'status'));

@@ -22,9 +22,17 @@ class ClientController extends Controller
         }
 
         if($status == 'all'){
-            $clients    =   User::where('user_type', 'client')->get();
+            if(\Auth::user()->user_type == 'admin'){
+                $clients    =   User::where('user_type', 'client')->get();
+            }else{
+                $clients    =   User::where('user_type', 'client')->where('added_by', \Auth::user()->id)->get();
+            }
         }else{
-            $clients    =   User::where('user_type', 'client')->where('status', $status)->get();
+            if(\Auth::user()->user_type == 'admin'){
+                $clients    =   User::where('user_type', 'client')->where('status', $status)->get();
+            }else{
+                $clients    =   User::where('user_type', 'client')->where('added_by', \Auth::user()->id)->where('status', $status)->get();
+            }
         }
 
         return view('clients.index', compact('clients', 'status'));
