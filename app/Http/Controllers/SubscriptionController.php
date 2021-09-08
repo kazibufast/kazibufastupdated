@@ -25,9 +25,9 @@ class SubscriptionController extends Controller
         }
 
         if($status == 'all'){
-            $subscriptions  =   Subscription::all();
+            $subscriptions  =   Subscription::whereHas('user')->get();
         }else{
-            $subscriptions  =   Subscription::where('status', $status)->get();
+            $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->get();
         }
 
         return view('subscriptions.index', compact('subscriptions', 'status'));
@@ -205,6 +205,20 @@ class SubscriptionController extends Controller
                 $job_order->activated_by    =   \Auth::user()->id;
             }
 
+            $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->addDays(1)->toDateString();
+
+            if(intval(Carbon::parse($request->activation_date)->format('d')) >= 30){
+                if(intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
+                    $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth();
+                }
+            }
+
+            if(intval(Carbon::parse($request->activation_date)->format('d')) >= 28){
+                if(intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
+                    $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth();
+                }
+            }
+
             $billing                    =   new Billing;
             $billing->user_id           =   $subscription->user_id;
             $billing->plan_id           =   $subscription->plan_id;
@@ -212,8 +226,7 @@ class SubscriptionController extends Controller
             $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
             $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
             $billing->prev_balance      =   0;
-            $billing->due_date          =   Carbon::parse($request->activation_date)->addMonths(1)->addDays(1)->toDateString();
-            $billing->statement_date    =   Carbon::parse($request->activation_date)->addMonths(1)->toDateString();
+            $billing->due_date          =   $due_date;;
             $billing->balance           =   Plan::find($subscription->plan_id)->price;
             $billing->status            =   'unpaid';
             $billing->reference_number  =   $subscription->subscription_id;

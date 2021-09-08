@@ -146,6 +146,34 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
+                    <label for="payment_mode">Payment Mode</label>
+                    <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
+                        <option value="" selected disabled>Select payment mode</option>
+                        <option value="cash" {{ old('payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                        <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                        <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                        <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                    </select>
+                    @error('payment_mode')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row" id="notesContainer" hidden>
+                <div class="form-group col-md-6">
+                    <label for="paymentNotes">Notes</label>
+                    <input type="text" class="form-control @error('notes') is-invalid @enderror" placeholder="Enter notes" name="notes" id="paymentNotes" value="{{ old('notes') }}">
+                    @error('notes')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
                     <label for="payment">Payment</label>
                     <input type="number" min="1" class="form-control @error('payment') is-invalid @enderror" name="payment" id="payment" placeholder="Enter payment amount" value="{{ old('payment') }}">
                     @error('payment')
@@ -188,6 +216,16 @@
 
         $('#submitPayment').click(function(){
             $('#submitPayment').attr('hidden', true);
+        });
+
+        $('#payment_mode').change(function(){
+            var val = $('#payment_mode option:selected').val();
+
+            if(val != 'cash'){
+                $('#notesContainer').removeAttr('hidden');
+            }else{
+                $('#notesContainer').attr('hidden', true);
+            }
         });
         
     });

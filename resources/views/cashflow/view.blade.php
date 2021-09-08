@@ -97,6 +97,16 @@
                         </tr>
                         
                         <tr>
+                            <td style="width: 30%;" class="text-dark">Payment Mode: </td>
+                            <td class="font-weight-bold">{{ ucfirst($cashflow->payment_mode) }}</td>
+                        </tr>
+
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Notes: </td>
+                            <td class="font-weight-bold">{{ ucfirst($cashflow->notes) }}</td>
+                        </tr>
+                        
+                        <tr>
                             <td style="width: 30%;" class="text-dark">Transaction Date: </td>
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($cashflow->date)->format('F d, Y') }}</td>
                         </tr>

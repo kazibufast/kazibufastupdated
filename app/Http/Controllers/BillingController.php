@@ -37,7 +37,8 @@ class BillingController extends Controller
     {
         $this->validate($request, [
             'payment'       =>  'required',
-            'payment_date'  =>  'required'
+            'payment_date'  =>  'required',
+            'payment_mode'  =>  'required'
         ]);
 
         $pay                        =   Billing::find($id);
@@ -53,8 +54,24 @@ class BillingController extends Controller
             $pay->status                =   'paid';
             $pay->transacted_by         =   \Auth::user()->id;
             $pay->balance               =   $balance;
+            $pay->payment_mode          =   $request->payment_mode;
+            $pay->notes                 =   $request->notes;
             $pay->save();
-    
+            
+            $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
+
+            if(intval(Carbon::parse($pay->due_date)->format('d')) >= 30){
+                if(intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
+                    $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth();
+                }
+            }
+
+            if(intval(Carbon::parse($pay->due_date)->format('d')) >= 28){
+                if(intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
+                    $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth();
+                }
+            }
+
             $billing                    =   new Billing;
             $billing->user_id           =   $subscription->user_id;
             $billing->plan_id           =   $subscription->plan_id;
@@ -62,7 +79,7 @@ class BillingController extends Controller
             $billing->amount_due        =   $total_amount_due;
             $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
             $billing->prev_balance      =   $balance;
-            $billing->due_date          =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
+            $billing->due_date          =   $due_date;
             $billing->balance           =   $total_amount_due;
             $billing->status            =   'unpaid';
             $billing->reference_number  =   $subscription->subscription_id;
@@ -86,6 +103,8 @@ class BillingController extends Controller
             $cashflow->billing_id       =   $pay->id;
             $cashflow->subscription_id  =   $subscription->id;
             $cashflow->user_id          =   $subscription->user->id;
+            $cashflow->payment_mode     =   $request->payment_mode;
+            $cashflow->notes            =   $request->notes;
             $cashflow->save();
         }
 

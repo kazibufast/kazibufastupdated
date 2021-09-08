@@ -18,9 +18,9 @@ class JobOrderController extends Controller
         }
 
         if($status == 'all'){
-            $job_orders  =   JobOrder::all();
+            $job_orders  =   JobOrder::whereHas('subscription')->get();
         }else{
-            $job_orders  =   JobOrder::where('status', $status)->get();
+            $job_orders  =   JobOrder::where('status', $status)->whereHas('subscription')->get();
         }
 
         return view('job_orders.index', compact('job_orders', 'status'));

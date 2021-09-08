@@ -125,6 +125,20 @@
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
                         </tr>
                         <tr>
+                            <td style="width: 30%;" class="text-dark">Payment Mode: </td>
+                            <td class="font-weight-bold">{{ ucfirst($billing->payment_mode) }}</td>
+                        </tr>
+                        @if($billing->notes)
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Notes: </td>
+                            <td class="font-weight-bold">{{ $billing->notes }}</td>
+                        </tr>
+                        @endif
+                        <tr>
+                            <td style="width: 30%;" class="text-dark">Payment Date: </td>
+                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->payment_date)->format('F d, Y') }}</td>
+                        </tr>
+                        <tr>
                             <td style="width: 30%;" class="text-dark">Payment Date: </td>
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->payment_date)->format('F d, Y') }}</td>
                         </tr>
