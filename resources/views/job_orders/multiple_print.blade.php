@@ -85,8 +85,10 @@
                             </tr>
                             @endif
                             <tr>
+                                <td style="width: 20%;" class="text-dark">Contact No.: </td>
+                                <td class="font-weight-bold">{{  $job_order->subscription->user->mobile_number }}</td>
                                 <td style="width: 20%;" class="text-dark">Installation Address: </td>
-                                <td class="font-weight-bold" colspan="3">{{  $job_order->subscription->installation_address }}</td>
+                                <td class="font-weight-bold">{{  $job_order->subscription->installation_address }}</td>
                             </tr>
                             <tr>
                                 <td style="width: 20%;" class="text-dark">Installed By: </td>

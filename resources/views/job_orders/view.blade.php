@@ -189,15 +189,17 @@
                             <td class="font-weight-bold">{{ $subscription->user->name }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 20%;" class="text-dark">Plan: </td>
-                            <td class="font-weight-bold">{{ $subscription->plan->name . ' ' . $subscription->plan->description }}</td>
+                            <td style="width: 20%;" class="text-dark">Contact No.: </td>
+                            <td class="font-weight-bold">{{ $subscription->user->mobile_number }}</td>
                             <td style="width: 20%;" class="text-dark">Application Date: </td>
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($job_order->transaction_date)->format('F d, Y') }}</td>
                         </tr>
                             
                         <tr>
+                            <td style="width: 20%;" class="text-dark">Plan: </td>
+                            <td class="font-weight-bold">{{ $subscription->plan->name . ' ' . $subscription->plan->description }}</td>
                             <td style="width: 20%;" class="text-dark">Connection Type: </td>
-                            <td class="font-weight-bold" colspan="3">{{ ucfirst($job_order->type) }}</td>
+                            <td class="font-weight-bold">{{ ucfirst($job_order->type) }}</td>
                         </tr>
                         @if($job_order->type == 'wired')
                         <tr>
