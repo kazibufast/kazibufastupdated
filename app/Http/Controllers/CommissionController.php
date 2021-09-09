@@ -33,7 +33,7 @@ class CommissionController extends Controller
     public function create()
     {
         $all_users      =   User::where('user_type', 'sales')->get();
-        $subscriptions  =   Subscription::all();
+        $subscriptions  =   Subscription::where('status', 'active')->get();
 
         return view('commissions.create', compact('all_users', 'subscriptions'));
     }
@@ -95,7 +95,7 @@ class CommissionController extends Controller
     public function edit($id)
     {
         $all_users      =   User::where('user_type', 'sales')->get();
-        $subscriptions  =   Subscription::all();
+        $subscriptions  =   Subscription::where('status', 'active')->get();
         $commission     =   Commission::find($id);
 
         return view('commissions.edit', compact('all_users', 'subscriptions', 'commission'));
