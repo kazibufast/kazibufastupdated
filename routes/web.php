@@ -12,6 +12,7 @@ use App\Http\Controllers\BillingController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\JobOrderController;
+use App\Http\Controllers\CommissionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -88,6 +89,15 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('update/{id}', [JobOrderController::class, 'update']);
         Route::post('update-status/{id}', [JobOrderController::class, 'updateStatus']);
         Route::post('multi-print', [JobOrderController::class, 'multiplePrint']);
+    });
+
+    Route::prefix('commissions')->group(function(){
+        Route::get('/', [CommissionController::class, 'index']);
+        Route::get('create', [CommissionController::class, 'create']);
+        Route::post('store', [CommissionController::class, 'store']);
+        Route::get('edit/{id}', [CommissionController::class, 'edit']);
+        Route::post('update/{id}', [CommissionController::class, 'update']);
+        Route::post('destroy/{id}', [CommissionController::class, 'destroy']);
     });
 
     Route::prefix('billing')->group(function(){

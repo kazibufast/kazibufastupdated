@@ -68,6 +68,13 @@
         </li>
 
         <li class="">
+          <a href="{{ url('commissions') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>Commission</span>
+          </a>
+        </li>
+
+        <li class="">
           <a href="{{ url('cashflow') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Cash Flow</span>
