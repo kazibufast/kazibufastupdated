@@ -44,7 +44,12 @@
                                         <td style="width: 30%; font-weight: bold; color: #000;">Plan</td>
                                         <td style="font-weight: bold; color: #000;">: {{ $plan }}</td>
                                     </tr>
+                                    <tr>
+                                        <td style="width: 30%; font-weight: bold; color: #000;">Application Date</td>
+                                        <td style="font-weight: bold; color: #000;">: {{ $application_date }}</td>
+                                    </tr>
                                 </table>
+                                <br>
                                 <p>Regards, <br>Admin</p>
                                 
                                 <br>

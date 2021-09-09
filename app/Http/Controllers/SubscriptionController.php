@@ -86,7 +86,7 @@ class SubscriptionController extends Controller
 
         if(env('APP_ENV') == 'production'){
             if($subscription->user->email){
-                Mail::to($subscription->user->email)->queue(new NewSubscriberMail($subscription->subscription_id, $subscription->user->name, $subscription->plan->name . ' ' . $subscription->plan->description));
+                Mail::to($subscription->user->email)->queue(new NewSubscriberMail($subscription->subscription_id, $subscription->user->name, $subscription->plan->name . ' ' . $subscription->plan->description, Carbon::parse($subscription->transaction_date)->format('F d, Y')));
             }
         }
 

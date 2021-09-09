@@ -19,12 +19,14 @@ class NewSubscriberMail extends Mailable
     protected $account_number;
     protected $account_name;
     protected $plan;
+    protected $application_date;
     
-    public function __construct($account_number, $account_name, $plan)
+    public function __construct($account_number, $account_name, $plan, $application_date)
     {
         $this->account_number   =   $account_number;
         $this->account_name     =   $account_name;
         $this->plan             =   $plan;
+        $this->application_date =   $application_date;
     }
 
     /**
@@ -38,6 +40,7 @@ class NewSubscriberMail extends Mailable
             'account_number'    =>  $this->account_number,
             'account_name'      =>  $this->account_name,
             'plan'              =>  $this->plan,
+            'application_date'  =>  $this->application_date,
         ]);
     }
 }
