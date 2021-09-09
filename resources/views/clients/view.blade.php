@@ -22,8 +22,10 @@
             <h6>{{ $user->mobile_number }}</h6> 
             <small class="text-muted p-t-30 db">Registration Date</small>
             <h6>{{ \Carbon\Carbon::parse($user->registration_date)->format('F d, Y') }}</h6> 
+            <small class="text-muted p-t-30 db">Referred By</small>
+            <h6>@if($user->referral) @if($user->referral->id == \Auth::user()->id) You @else {{ $user->referral->name }} @endif @endif</h6> 
             <small class="text-muted p-t-30 db">Added By</small>
-            <h6>{{ $user->adder->name }}</h6> 
+            <h6>@if($user->adder) @if($user->adder->id == \Auth::user()->id) You @else {{ $user->adder->name }} @endif @endif</h6> 
             @if($user->approved_by)
             <small class="text-muted p-t-30 db">Approved By</small>
             <h6>{{ $user->approver->name }}</h6>

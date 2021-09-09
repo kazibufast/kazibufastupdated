@@ -17,7 +17,7 @@ class HomeController extends Controller
             $cash_in        =   CashFlow::where('type', 'in')->sum('debit_amount');
             $cash_out       =   CashFlow::where('type', 'out')->sum('credit_amount');
         }else{
-            $clients        =   User::where('user_type', 'client')->where('added_by', \Auth::user()->id)->count();
+            $clients        =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->count();
             $subscriptions  =   Subscription::where('status', 'active')->whereHas('user')->where('referred_by', \Auth::user()->id)->count();
             $cash_in        =   0;
             $cash_out       =   0;

@@ -42,6 +42,7 @@
                         <th scope="col">Email</th>
                         <th scope="col">Mobile Number</th>
                         <th scope="col">Date Registered</th>
+                        <th scope="col">Referred By</th>
                         <th scope="col">Status</th>
                         @if(\Auth::user()->user_type == 'admin')
                         <th scope="col">Actions</th>
@@ -56,6 +57,7 @@
                         <td>{{ $client->email }}</td>
                         <td>{{ $client->mobile_number }}</td>
                         <td>{{ \Carbon\Carbon::parse($client->registration_date)->format('F d, Y') }}</td>
+                        <td>@if($client->referral) @if($client->referral->id == \Auth::user()->id) You @else {{ $client->referral->name }} @endif @endif</td>
                         <td>
                             <span class="badge badge-pill 
                                 @if($client->status == 'active') badge-success @endif

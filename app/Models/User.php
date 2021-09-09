@@ -62,4 +62,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Billing::class);
     }
+
+    public function referral()
+    {
+        return $this->belongsTo(User::class, 'referred_by', 'id');
+    }
 }

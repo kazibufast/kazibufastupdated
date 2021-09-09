@@ -97,6 +97,22 @@
                     @enderror
                 </div>
             </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="referralId">Referral</label>
+                    <select class="form-control @error('referral') is-invalid @enderror" name="referral" id="referralId">
+                        <option value="" {{ $user->referred_by == null ? 'selected' : '' }}>No referral</option>
+                        @foreach($all_users as $userd)
+                            <option value="{{ $userd->id }}" {{ old('referral', $user->referred_by) == $userd->id ? 'selected' : '' }}>{{ $userd->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('referral')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
 
             <a href="{{ url('clients') }}" class="btn btn-secondary mt-3">Cancel</a>
             <button type="submit" class="btn btn-primary mt-3">Update</button>

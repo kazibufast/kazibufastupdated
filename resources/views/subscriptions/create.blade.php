@@ -18,10 +18,10 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="clientName">Client</label>
-                    <select class="form-control @error('client') is-invalid @enderror" name="client" id="clientName">
+                    <select style="width: 100%;" class="form-control @error('client') is-invalid @enderror" name="client" id="clientName">
                         <option value="" selected disabled>Select client</option>
                         @foreach($users as $user)
-                            <option value="{{ $user->id }}" data-address="{{ $user->street }}, {{ $user->barangay }}, {{ $user->town }}, {{ $user->province }}" {{ old('client') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                            <option value="{{ $user->id }}" data-referral="{{ $user->referral ? $user->referral->id : null }}" data-address="{{ $user->street }}, {{ $user->barangay }}, {{ $user->town }}, {{ $user->province }}" {{ old('client') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                         @endforeach
                     </select>
                     @error('client')
@@ -34,7 +34,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="planName">Plan</label>
-                    <select class="form-control @error('plan') is-invalid @enderror" name="plan" id="planName">
+                    <select style="width: 100%;" class="form-control @error('plan') is-invalid @enderror" name="plan" id="planName">
                         <option value="" selected disabled>Select plan</option>
                         @foreach($plans as $plan)
                             <option value="{{ $plan->id }}" {{ old('plan') == $plan->id ? 'selected' : '' }}>{{ $plan->name }}</option>
@@ -72,7 +72,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="referralId">Referral</label>
-                    <select class="form-control @error('referral') is-invalid @enderror" name="referral" id="referralId">
+                    <select  style="width: 100%;" class="form-control @error('referral') is-invalid @enderror" name="referral" id="referralId">
                         <option value="" selected disabled>Select referral</option>
                         <option value="">No referral</option>
                         @foreach($all_users as $user)
@@ -103,8 +103,12 @@
 
         $('#clientName').change(function(){
             var address = $('#clientName option:selected').data('address');
+            var referral = $('#clientName option:selected').data('referral');
 
             $('#installationAddress').val(address);
+
+            $('#referralId').val(referral);
+            $('#referralId').trigger('change');
         });
     });    
 </script>

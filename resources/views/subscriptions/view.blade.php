@@ -63,8 +63,12 @@
                 </tr>
                 @endif
                 <tr>
+                    <td><h5>Referred By:</h5></td>
+                    <td><h5 class="font-weight-bold">@if($subscription->referral) @if($subscription->referral->id == \Auth::user()->id) You @else {{ $subscription->referral->name }} @endif @endif</h5></td>
+                </tr>
+                <tr>
                     <td><h5>Added By:</h5></td>
-                    <td><h5 class="font-weight-bold">{{ $subscription->adder->name }}</h5></td>
+                    <td><h5 class="font-weight-bold">@if($subscription->adder) @if($subscription->adder->id == \Auth::user()->id) You @else {{ $subscription->adder->name }} @endif @endif</h5></td>
                 </tr>
                 @if($subscription->referral)
                 <tr>

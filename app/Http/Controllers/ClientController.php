@@ -25,13 +25,13 @@ class ClientController extends Controller
             if(\Auth::user()->user_type == 'admin'){
                 $clients    =   User::where('user_type', 'client')->get();
             }else{
-                $clients    =   User::where('user_type', 'client')->where('added_by', \Auth::user()->id)->get();
+                $clients    =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->get();
             }
         }else{
             if(\Auth::user()->user_type == 'admin'){
                 $clients    =   User::where('user_type', 'client')->where('status', $status)->get();
             }else{
-                $clients    =   User::where('user_type', 'client')->where('added_by', \Auth::user()->id)->where('status', $status)->get();
+                $clients    =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->where('status', $status)->get();
             }
         }
 
@@ -40,14 +40,17 @@ class ClientController extends Controller
 
     public function create()
     {
-        return view('clients.create');
+        $all_users  =   User::where('user_type', 'sales')->get();
+
+        return view('clients.create', compact('all_users'));
     }
 
     public function edit($id)
     {
-        $user   =   User::find($id);
+        $user       =   User::find($id);
+        $all_users  =   User::where('user_type', 'sales')->get();
 
-        return view('clients.edit', compact('user'));
+        return view('clients.edit', compact('user', 'all_users'));
     }
 
     public function view($id)
@@ -98,6 +101,7 @@ class ClientController extends Controller
         $client->registration_date      =   $request->registration_date;
         $client->user_type              =   'client';
         $client->added_by               =   \Auth::user()->id;
+        $client->referred_by            =   $request->referral;
         $client->password               =   \Hash::make($password_random);
 
         if(\Auth::user()->user_type != 'admin'){
@@ -151,6 +155,7 @@ class ClientController extends Controller
         $client->registration_date      =   $request->registration_date;
         $client->user_type              =   'client';
         $client->added_by               =   \Auth::user()->id;
+        $client->referred_by            =   $request->referral;
         $client->password               =   \Hash::make($password_random);
         $client->save();
         

@@ -21,7 +21,7 @@
                     <select class="form-control @error('client') is-invalid @enderror" name="client" id="clientName">
                         <option value="" selected disabled>Select client</option>
                         @foreach($users as $user)
-                            <option value="{{ $user->id }}" {{ old('client', $subscription->user_id) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                            <option value="{{ $user->id }}" data-address="{{ $user->street }}, {{ $user->barangay }}, {{ $user->town }}, {{ $user->province }}" data-referral="{{ $user->referral ? $user->referral->id : null }}" {{ old('client', $subscription->user_id) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                         @endforeach
                     </select>
                     @error('client')
@@ -60,12 +60,23 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
+                    <label for="installationAddress">Address</label>
+                    <input type="text" class="form-control @error('installation_address') is-invalid @enderror" name="installation_address" id="installationAddress" placeholder="Enter installation address" value="{{ old('installation_address', $subscription->installation_address) }}">
+                    @error('installation_address')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
                     <label for="referralId">Referral</label>
                     <select class="form-control @error('referral') is-invalid @enderror" name="referral" id="referralId">
                         <option value="" selected disabled>Select referral</option>
                         <option value="">No referral</option>
-                        @foreach($all_users as $user)
-                            <option value="{{ $user->id }}" {{ old('referral', $subscription->referred_by) == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
+                        @foreach($all_users as $userd)
+                            <option value="{{ $userd->id }}" {{ old('referral', $subscription->referred_by) == $userd->id ? 'selected' : '' }}>{{ $userd->name }}</option>
                         @endforeach
                     </select>
                     @error('referral')
@@ -89,6 +100,16 @@
         $('#clientName').select2();
         $('#planName').select2();
         $('#referralId').select2();
+
+        $('#clientName').change(function(){
+            var address = $('#clientName option:selected').data('address');
+            var referral = $('#clientName option:selected').data('referral');
+
+            $('#installationAddress').val(address);
+
+            $('#referralId').val(referral);
+            $('#referralId').trigger('change');
+        });
     });    
 </script>
 @endsection
