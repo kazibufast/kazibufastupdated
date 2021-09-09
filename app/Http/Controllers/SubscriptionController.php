@@ -12,6 +12,7 @@ use App\Models\Billing;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Mail\NewAccountMail;
+use App\Mail\NewSubscriberMail;
 use Illuminate\Support\Facades\Mail;
 
 class SubscriptionController extends Controller
@@ -82,6 +83,12 @@ class SubscriptionController extends Controller
         $data->new_data     =   json_encode($subscription);
         $data->user_id      =   \Auth::user()->id;
         $data->save();
+
+        if(env('APP_ENV') == 'production'){
+            if($subscription->user->email){
+                Mail::to($subscription->user->email)->queue(new NewSubscriberMail($subscription->subscription_id, $subscription->user->name, $subscription->plan->name . ' ' . $subscription->plan->description));
+            }
+        }
 
         if(\Auth::user()->user_type == 'admin'){
             return redirect('subscriptions/view/'.$subscription->id)->withSuccess('New subscription addded successfully.');
@@ -293,5 +300,10 @@ class SubscriptionController extends Controller
         }
 
         return $subscriptions->pluck('installation_address');
+    }
+
+    public function newSubscriber()
+    {
+        return view('mail.new_subscriber');
     }
 }
