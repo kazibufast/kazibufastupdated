@@ -167,8 +167,10 @@
                             <td>
                                 @if($bill->status == 'unpaid')
                                     <a href="{{ url('billing/pay', $bill->id) }}" class="btn btn-warning btn-sm round">Pay </a>
-                                @else
+                                @elseif($bill->status == 'paid')
                                     <a href="{{ url('billing/view', $bill->id) }}" class="btn btn-success btn-sm round">View </a>
+                                @else
+                                    No payment.
                                 @endif
                             </td>
                         @endif
