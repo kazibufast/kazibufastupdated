@@ -109,6 +109,9 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('multi-print-billing', [BillingController::class, 'multiplePrintBilling']);
         Route::post('multi-print-all', [BillingController::class, 'multiplePrintAll']);
         Route::post('multi-print-billing-all', [BillingController::class, 'multiplePrintBillingAll']);
+        Route::get('monthly-dues', [BillingController::class, 'monthlyDues']);
+        Route::get('on-dues', [BillingController::class, 'onDues']);
+        Route::get('past-dues', [BillingController::class, 'pastDues']);
     });
 
     Route::prefix('cashflow')->group(function(){

@@ -1,0 +1,132 @@
+@extends('layouts.master')
+@section('title', \Carbon\Carbon::parse($month)->format('F Y').' Monthly Dues')
+
+@section('content')
+<div class="col-12">
+    <div class="QA_section">
+        <div class="white_box_tittle list_header">
+            <div class="box_left lms_block">
+                <h4>{{ \Carbon\Carbon::parse($month)->format('F Y') }} Dues ({{ number_format($billings->sum('amount_due'), 2) }})</h4>
+                <br>
+                <form action="" id="statusForm">
+                    <div class="form-group">
+                        <label for="month">Select Month</label>
+                        <input type="month" class="form-control" id="month" name="month" value="{{ $month }}">
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <form action="{{ url('billing/multi-print-billing-all') }}" method="post" style="display: none;" id="printAllForm">
+            @csrf     
+            <input type="text" name="ids" value="{{ json_encode($billings->pluck('id')) }}">
+        </form>
+
+        <form class="QA_table mb-5" method="POST" action="{{ url('billing/multi-print-billing') }}">
+            @csrf
+            <table class="table billing_table">
+                <thead>
+                    <tr>
+                        <th style="width: 10px;"><input type="checkbox" class="checkall" name="checkall"></th>
+                        <th scope="col">Account #</th>
+                        <th scope="col">Account Name</th>
+                        <th scope="col">Plan</th>
+                        <th scope="col">Due Date</th>
+                        <th scope="col">Amount Due</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($billings as $billing)
+                        <tr>
+                            <td><input type="checkbox" class="check_multiple" value="{{ $billing->id }}" name="ids[]"></td>
+                            <th scope="row"> <a href="#" class="question_content text-dark font-weight-bold"> {{ $billing->subscription->subscription_id }}</a></th>
+                            <td class="text-dark font-weight-bold">{{ $billing->subscription->user->name }}</td>
+                            <td class="text-dark font-weight-bold">{{ $billing->subscription->plan->name }}</td>
+                            <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
+                            <td class="text-dark font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
+                            <td>
+                                <span class="badge badge-pill 
+                                    @if($billing->status == 'paid') badge-success @endif
+                                    @if($billing->status == 'unpaid') badge-info @endif
+                                ">
+                                    {{ ucfirst($billing->status) }}
+                                </span>
+                            </td>
+                            <td class="text-dark">
+                                @if($billing->status == 'unpaid' )
+                                    <a href="{{ url('billing/pay', $billing->id) }}" class="btn btn-primary text-white">Pay</a>
+                                @elseif($billing->status == 'paid')
+                                    <a href="{{ url('billing/view', $billing->id) }}" class="btn btn-secondary text-white">View</a>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary" id="printSubmit" hidden><i class="fa fa-print" ></i> Print Selected Billing Statement</button>
+            <button type="button" class="btn btn-primary" id="printSubmitAll"><i class="fa fa-print" ></i> Print All Billing Statement</button>
+        </form>
+    </div>
+</div>
+
+@endsection
+
+@section('scripts')
+<script>
+    $(document).ready(function(){
+        if ($('.billing_table').length) {
+            $('.billing_table').DataTable({
+                bLengthChange: false,
+                "bDestroy": true,
+                language: {
+                    search: "<i class='ti-search'></i>",
+                    searchPlaceholder: 'Quick Search',
+                    paginate: {
+                        next: "<i class='ti-arrow-right'></i>",
+                        previous: "<i class='ti-arrow-left'></i>"
+                    }
+                },
+                columnDefs: [{
+                    visible: false
+                }],
+                responsive: true,
+                searching: true,
+                ordering: false,
+            });
+        }
+
+        $('#month').change(function(){
+            $('#statusForm').submit();
+        });
+        
+        $('.billing_table').on('click', function(){
+            var count = $('input[name="ids[]"]:checked').length;
+
+            if(count > 0){
+                $('#printSubmit').removeAttr('hidden');
+            }else{
+                $('#printSubmit').attr('hidden', true);
+            }
+        });
+
+        $('.checkall').click(function(event) {   
+            if(this.checked) {
+                // Iterate each checkbox
+                $(':checkbox').each(function() {
+                    this.checked = true;                        
+                });
+            } else {
+                $(':checkbox').each(function() {
+                    this.checked = false;                       
+                });
+            }
+        });
+
+        $('#printSubmitAll').click(function(){
+            $('#printAllForm').submit();
+        });
+    });
+</script>
+@endsection

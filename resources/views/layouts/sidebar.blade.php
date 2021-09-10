@@ -68,6 +68,27 @@
         </li>
 
         <li class="">
+          <a href="{{ url('billing/monthly-dues') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>Monthly Dues</span>
+          </a>
+        </li>
+
+        <li class="">
+          <a href="{{ url('billing/on-dues') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>On Dues</span>
+          </a>
+        </li>
+
+        <li class="">
+          <a href="{{ url('billing/past-dues') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>Past Dues</span>
+          </a>
+        </li>
+
+        <li class="">
           <a href="{{ url('commissions') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Commission</span>

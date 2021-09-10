@@ -152,4 +152,36 @@ class BillingController extends Controller
 
         return view('billing.multiple_print_billing', compact('billings'));
     }
+
+    public function monthlyDues(Request $request)
+    {
+        $month      =   Carbon::now()->format('Y-m');
+
+        if($request->has('month')){
+            $month  =   $request->month;
+        }
+
+        $from       =   Carbon::parse($month)->startOfMonth()->toDateString();
+        $to         =   Carbon::parse($month)->endOfMonth()->toDateString();
+
+        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->get();
+
+        return view('billing.monthly_dues', compact('billings', 'month'));
+    }
+
+    public function onDues()
+    {
+
+        $billings   =   Billing::where('status', 'unpaid')->where('due_date', Carbon::now()->toDateString())->orderBy('due_date', 'asc')->get();
+
+        return view('billing.on_due', compact('billings'));
+    }
+
+    public function pastDues()
+    {
+
+        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '<', Carbon::now()->toDateString())->orderBy('due_date', 'asc')->get();
+
+        return view('billing.past_dues', compact('billings'));
+    }
 }
