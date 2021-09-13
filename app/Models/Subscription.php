@@ -39,4 +39,9 @@ class Subscription extends Model
     {
         return $this->hasOne(JobOrder::class);
     }
+
+    public function approver()
+    {
+        return $this->belongsTo(User::class, 'approved_by', 'id');
+    }
 }

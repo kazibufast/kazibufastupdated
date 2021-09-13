@@ -20,4 +20,14 @@ class Billing extends Model
         return $this->belongsTo(User::class, 'transacted_by', 'id');
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo(Plan::class);
+    }
+
 }

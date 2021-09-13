@@ -20,4 +20,9 @@ class JobOrder extends Model
         return $this->belongsTo(User::class, 'activated_by', 'id');
     }
 
+    public function client()
+    {
+        return $this->belongsTo(User::class, 'client_id', 'id');
+    }
+
 }
