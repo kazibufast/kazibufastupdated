@@ -16,7 +16,6 @@ class JobOrderResource extends JsonResource
     {
         return [
             'id'                    =>  $this->id,
-            'subscription'          =>  $this->subscription ? new SubscriptionResource($this->subscription) : null,
             'client'                =>  $this->client ? new UserResource($this->client) : null,
             'transaction_date'      =>  $this->transaction_date ? \Carbon\Carbon::parse($this->transaction_date)->format('F d, Y') : null,
             'for_installation_date' =>  $this->for_installation_date ? \Carbon\Carbon::parse($this->for_installation_date)->format('F d, Y') : null,
@@ -36,7 +35,6 @@ class JobOrderResource extends JsonResource
             'status'                =>  ucfirst($this->status),
             'installed_by'          =>  $this->installed_by,
             'activator'             =>  $this->activator ? new UserResource($this->activator) : null,
-            'branch'                =>  new BranchResource($this->branch)
         ];
     }
 }

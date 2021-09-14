@@ -17,8 +17,6 @@ class BillingResource extends JsonResource
         return [
             'id'                            =>  $this->id,
             'user'                          =>  $this->user ? new UserResource($this->user) : null,
-            'plan'                          =>  $this->plan ? new PlanResource($this->plan) : null,
-            'subscription'                  =>  $this->subscription ? new SubscriptionResource($this->subscription) : null,
             'transactor'                    =>  $this->transactor ? new UserResource($this->transactor) : null,
             'reference_number'              =>  $this->reference_number,
             'transaction_number'            =>  $this->transaction_number,
@@ -40,7 +38,6 @@ class BillingResource extends JsonResource
             'balance_formatted'             =>  number_format($this->balance, 2),
             'original_amount_formatted'     =>  number_format($this->original_amount, 2),
             'prev_balance_formatted'        =>  number_format($this->prev_balance, 2),
-            'branch'                        =>  new BranchResource($this->branch)
         ];
     }
 }
