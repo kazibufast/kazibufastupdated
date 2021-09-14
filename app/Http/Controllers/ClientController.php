@@ -135,7 +135,7 @@ class ClientController extends Controller
     {
         $this->validate($request,[
             'name'              =>  'required',
-            'email'             =>  'required|email|unique:users,email,'.$id,
+            'email'             =>  'nullable|email|unique:users,email,'.$id,
             'street'            =>  'required',
             'barangay'          =>  'required',
             'mobile_number'     =>  'required|unique:users,mobile_number,'.$id,
