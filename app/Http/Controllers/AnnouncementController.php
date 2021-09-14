@@ -11,7 +11,7 @@ class AnnouncementController extends Controller
 {
     public function index()
     {
-        $announcements  =   Announcement::orderBy('created_date', 'desc')->get();
+        $announcements  =   Announcement::orderBy('created_date', 'desc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         return view('announcements.index', compact('announcements'));
     }
 
@@ -30,7 +30,7 @@ class AnnouncementController extends Controller
             'end_time'      =>  'required'
         ]); 
 
-        if(Announcement::where('status', 'active')->count() > 0){
+        if(Announcement::where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->count() > 0){
             return redirect('announcements/create')->withError('There is still an active announcement.');
         }
 
@@ -44,6 +44,7 @@ class AnnouncementController extends Controller
         $announcement->user_id          =   \Auth::user()->id;
         $announcement->created_date     =   $start_date;
         $announcement->ended_date       =   $end_date;
+        $announcement->branch_id        =   env('DEFAULT_BRANCH');
         $announcement->save();
 
         $data               =   new DataHistory;
@@ -51,6 +52,7 @@ class AnnouncementController extends Controller
         $data->description  =   'Added new announcement';
         $data->new_data     =   json_encode($announcement);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('announcements')->withSuccess('New announcement created succesfully.');
@@ -80,6 +82,7 @@ class AnnouncementController extends Controller
         $announcement->content          =   $request->content;
         $announcement->created_date     =   $start_date;
         $announcement->ended_date       =   $end_date;
+        $announcement->branch_id        =   env('DEFAULT_BRANCH');
         $announcement->save();
 
         $data               =   new DataHistory;
@@ -88,6 +91,7 @@ class AnnouncementController extends Controller
         $data->new_data     =   json_encode($announcement);
         $data->prev_data    =   json_encode($announcement1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('announcements')->withSuccess('Announcement updated succesfully.');
@@ -104,6 +108,7 @@ class AnnouncementController extends Controller
         $data->description  =   'Deleted announcement.';
         $data->prev_data    =   json_encode($announcement1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted announcement']);
@@ -123,6 +128,7 @@ class AnnouncementController extends Controller
         $data->new_data     =   json_encode($announcement);
         $data->prev_data    =   json_encode($announcement1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'ended announcement']);

@@ -24,18 +24,16 @@ class CashFlowController extends Controller
         $ending_balance     =   0;
 
         if(CashFlow::where('date', '<', $from)->count() > 0){
-            $beginning_balance  =   CashFlow::where('date', '<', $from)->sum('debit_amount') - CashFlow::where('date', '<', $from)->sum('credit_amount');
-            $ending_balance     =   $beginning_balance + (CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->sum('debit_amount') - CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->sum('credit_amount'));
+            $beginning_balance  =   CashFlow::where('date', '<', $from)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('date', '<', $from)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount');
+            $ending_balance     =   $beginning_balance + (CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount'));
 
         }else{
             if(CashFlow::where('date', '>=', $from)->count() > 0){
-                $ending_balance     =   (CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->sum('debit_amount') - CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->sum('credit_amount'));
+                $ending_balance     =   (CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount'));
             }
-
         }
-
        
-        $cashflows          =   CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->orderBy('date', 'asc')->get();
+        $cashflows          =   CashFlow::where('date', '>=', $from)->where('date', '<=', $to)->orderBy('date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('cashflow.index', compact('from', 'to', 'cashflows', 'beginning_balance', 'ending_balance'));
     }
@@ -63,6 +61,7 @@ class CashFlowController extends Controller
         $cashflow->type             =   $request->type;
         $cashflow->reference_number =   $request->reference_number;
         $cashflow->date             =   $request->date;
+        $cashflow->branch_id        =   env('DEFAULT_BRANCH');
 
         if($request->type == 'in'){
             $cashflow->debit_amount =   $request->amount;
@@ -79,6 +78,7 @@ class CashFlowController extends Controller
         $data->description  =   'Added new transaction';
         $data->new_data     =   json_encode($cashflow);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('cashflow')->withSuccess('New transaction added successfully.');
@@ -116,6 +116,7 @@ class CashFlowController extends Controller
         $cashflow->type             =   $request->type;
         $cashflow->reference_number =   $request->reference_number;
         $cashflow->date             =   $request->date;
+        $cashflow->branch_id        =   env('DEFAULT_BRANCH');
 
         if($request->type == 'in'){
             $cashflow->debit_amount =   $request->amount;
@@ -133,6 +134,7 @@ class CashFlowController extends Controller
         $data->new_data     =   json_encode($cashflow);
         $data->prev_data    =   json_encode($cashflow1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('cashflow')->withSuccess('Transaction updated successfully.');
@@ -149,6 +151,7 @@ class CashFlowController extends Controller
         $data->description  =   'Deleted cashflow ' . $cashflow1->reference_number;
         $data->prev_data    =   json_encode($cashflow1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted cashflow']);

@@ -44,6 +44,7 @@ class ProfileController extends Controller
         $data->description              =   'Updated profile.';
         $data->new_data                 =   json_encode($user);
         $data->user_id                  =   \Auth::user()->id;
+        $data->branch_id                =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('profile')->withSuccess('Profile updated successfully.');
@@ -72,6 +73,7 @@ class ProfileController extends Controller
         $data->description  =   'Updated password.';
         $data->new_data     =   json_encode($user);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('profile/settings')->withSuccess('Password updated successfully.');

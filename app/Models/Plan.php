@@ -14,4 +14,9 @@ class Plan extends Model
     {
         return $this->belongsTo(User::class, 'added_by', 'id');
     }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 }

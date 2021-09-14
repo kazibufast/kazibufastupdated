@@ -21,9 +21,9 @@ class AppController extends Controller
 {
     public function getAnnouncement()
     {
-        $announcement   =   Announcement::where('status', 'active')->first();
+        $announcement   =   Announcement::where('status', 'active')->get();
         return response()->json([
-            'announcement'  =>  $announcement ? new AnnouncementResource($announcement) : null
+            'announcements'  =>  $announcement ? AnnouncementResource::collection($announcement) : null
         ], 200);
     }
 

@@ -24,14 +24,14 @@ class BillingController extends Controller
             $from   =   $request->from;    
             $to     =   $request->to;    
         }
-        $billings   =   Billing::where('status', $status)->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->get();
+        $billings   =   Billing::where('status', $status)->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.index', compact('billings', 'status', 'from', 'to'));
     }
 
     public function payView($id)
     {
-        $billing    =   Billing::find($id);
+        $billing        =   Billing::find($id);
         $subscription   =   Subscription::find($billing->subscription_id);
 
         return view('billing.pay', compact('billing', 'subscription'));
@@ -60,6 +60,7 @@ class BillingController extends Controller
             $pay->balance               =   $balance;
             $pay->payment_mode          =   $request->payment_mode;
             $pay->notes                 =   $request->notes;
+            $pay->branch_id             =   env('DEFAULT_BRANCH');
             $pay->save();
             
             $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
@@ -87,6 +88,7 @@ class BillingController extends Controller
             $billing->balance           =   $total_amount_due;
             $billing->status            =   'unpaid';
             $billing->reference_number  =   $subscription->subscription_id;
+            $billing->branch_id         =   env('DEFAULT_BRANCH');
             $billing->save();
     
             $data               =   new DataHistory;
@@ -95,6 +97,7 @@ class BillingController extends Controller
             $data->new_data     =   json_encode($pay);
             $data->prev_data    =   json_encode($pay1);
             $data->user_id      =   \Auth::user()->id;
+            $data->branch_id    =   env('DEFAULT_BRANCH');
             $data->save();
     
             $cashflow                   =   new CashFlow;
@@ -109,6 +112,7 @@ class BillingController extends Controller
             $cashflow->user_id          =   $subscription->user->id;
             $cashflow->payment_mode     =   $request->payment_mode;
             $cashflow->notes            =   $request->notes;
+            $cashflow->branch_id        =   env('DEFAULT_BRANCH');
             $cashflow->save();
         }
 
@@ -125,14 +129,14 @@ class BillingController extends Controller
 
     public function multiplePrint(Request $request)
     {
-        $billings =   Billing::whereIn('id', $request->ids)->get();
+        $billings =   Billing::whereIn('id', $request->ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.multiple_print', compact('billings'));
     }
 
     public function multiplePrintBilling(Request $request)
     {
-        $billings =   Billing::whereIn('id', $request->ids)->get();
+        $billings =   Billing::whereIn('id', $request->ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.multiple_print_billing', compact('billings'));
     }
@@ -140,7 +144,7 @@ class BillingController extends Controller
     public function multiplePrintAll(Request $request)
     {
         $ids        =   json_decode($request->ids);
-        $billings   =   Billing::whereIn('id', $ids)->get();
+        $billings   =   Billing::whereIn('id', $ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.multiple_print', compact('billings'));
     }
@@ -148,7 +152,7 @@ class BillingController extends Controller
     public function multiplePrintBillingAll(Request $request)
     {
         $ids        =   json_decode($request->ids);
-        $billings   =   Billing::whereIn('id', $ids)->get();
+        $billings   =   Billing::whereIn('id', $ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.multiple_print_billing', compact('billings'));
     }
@@ -164,7 +168,7 @@ class BillingController extends Controller
         $from       =   Carbon::parse($month)->startOfMonth()->toDateString();
         $to         =   Carbon::parse($month)->endOfMonth()->toDateString();
 
-        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->get();
+        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.monthly_dues', compact('billings', 'month'));
     }
@@ -172,7 +176,7 @@ class BillingController extends Controller
     public function onDues()
     {
 
-        $billings   =   Billing::where('status', 'unpaid')->where('due_date', Carbon::now()->toDateString())->orderBy('due_date', 'asc')->get();
+        $billings   =   Billing::where('status', 'unpaid')->where('due_date', Carbon::now()->toDateString())->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.on_due', compact('billings'));
     }
@@ -180,7 +184,7 @@ class BillingController extends Controller
     public function pastDues()
     {
 
-        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '<', Carbon::now()->toDateString())->orderBy('due_date', 'asc')->get();
+        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '<', Carbon::now()->toDateString())->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.past_dues', compact('billings'));
     }

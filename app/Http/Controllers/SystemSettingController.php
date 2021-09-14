@@ -31,6 +31,7 @@ class SystemSettingController extends Controller
         $data->new_data     =   json_encode($setting);
         $data->prev_data    =   json_encode($setting1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
         
         return redirect('system-settings')->withSuccess('System settings update successfully.');

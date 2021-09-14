@@ -10,7 +10,7 @@ class PlanController extends Controller
 {
     public function index()
     {
-        $plans  =   Plan::all();
+        $plans  =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('plans.index', compact('plans'));
     }
@@ -33,6 +33,7 @@ class PlanController extends Controller
         $plan->description  =   $request->description;
         $plan->price        =   $request->price;
         $plan->added_by     =   \Auth::user()->id;
+        $plan->branch_id    =   env('DEFAULT_BRANCH');
         $plan->save();
 
         $data               =   new DataHistory;
@@ -40,6 +41,7 @@ class PlanController extends Controller
         $data->description  =   'Added new plan ' . $plan->name;
         $data->new_data     =   json_encode($plan);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('plans')->withSuccess('New plan added successfully.');
@@ -65,6 +67,7 @@ class PlanController extends Controller
         $plan->name         =   $request->name;
         $plan->description  =   $request->description;
         $plan->price        =   $request->price;
+        $plan->branch_id    =   env('DEFAULT_BRANCH');
         $plan->save();
 
         $data               =   new DataHistory;
@@ -73,6 +76,7 @@ class PlanController extends Controller
         $data->new_data     =   json_encode($plan);
         $data->prev_data    =   json_encode($plan1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('plans')->withSuccess('Plan updated successfully.');
@@ -89,6 +93,7 @@ class PlanController extends Controller
         $data->description  =   'Deleted plan ' . $plan1->name;
         $data->prev_data    =   json_encode($plan1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted client']);

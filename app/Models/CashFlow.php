@@ -25,4 +25,9 @@ class CashFlow extends Model
         return $this->belongsTo(Billing::class);
     }
 
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
+
 }

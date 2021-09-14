@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class SystemSetting extends Model
 {
     use HasFactory;
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 }

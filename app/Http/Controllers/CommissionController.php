@@ -22,9 +22,9 @@ class CommissionController extends Controller
         }
 
         if($status == 'all'){
-            $commissions    =   Commission::all();
+            $commissions    =   Commission::where('branch_id', env('DEFAULT_BRANCH'))->get();
         }else{
-            $commissions    =   Commission::where('status', $status)->get();
+            $commissions    =   Commission::where('status', $status)->where('branch_id', env('DEFAULT_BRANCH'))->get();
         }
 
         return view('commissions.index', compact('commissions', 'status'));
@@ -33,7 +33,7 @@ class CommissionController extends Controller
     public function create()
     {
         $all_users      =   User::where('user_type', 'sales')->get();
-        $subscriptions  =   Subscription::where('status', 'active')->get();
+        $subscriptions  =   Subscription::where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('commissions.create', compact('all_users', 'subscriptions'));
     }
@@ -48,7 +48,7 @@ class CommissionController extends Controller
             'status'        =>  'required'
         ]);
 
-        $check  =   Commission::where('user_id', $request->agent)->where('subscription_id', $request->subscription)->first();
+        $check  =   Commission::where('user_id', $request->agent)->where('branch_id', env('DEFAULT_BRANCH'))->where('subscription_id', $request->subscription)->first();
 
         if($check){
             return redirect('commissions/create')->withError('Oops! This subscription already have commission entry.');
@@ -61,6 +61,7 @@ class CommissionController extends Controller
         $commission->type               =   $request->type;
         $commission->added_by           =   \Auth::user()->id;
         $commission->amount             =   $request->amount;
+        $commission->branch_id          =   env('DEFAULT_BRANCH');
 
         if($commission->status == 'paid'){
             $commission->payment_date   =   $request->payment_date;
@@ -79,6 +80,7 @@ class CommissionController extends Controller
             $cashflow->commission_id    =   $commission->id;
             $cashflow->subscription_id  =   $commission->subscription_id;
             $cashflow->user_id          =   $commission->user_id;
+            $cashflow->branch_id        =   env('DEFAULT_BRANCH');
             $cashflow->save();
         }
 
@@ -87,6 +89,7 @@ class CommissionController extends Controller
         $data->description  =   'Added new commission';
         $data->new_data     =   json_encode($commission);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('commissions')->withSuccess('New commission added successfully.');
@@ -95,7 +98,7 @@ class CommissionController extends Controller
     public function edit($id)
     {
         $all_users      =   User::where('user_type', 'sales')->get();
-        $subscriptions  =   Subscription::where('status', 'active')->get();
+        $subscriptions  =   Subscription::where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         $commission     =   Commission::find($id);
 
         return view('commissions.edit', compact('all_users', 'subscriptions', 'commission'));
@@ -119,6 +122,7 @@ class CommissionController extends Controller
         $commission->type               =   $request->type;
         $commission->added_by           =   \Auth::user()->id;
         $commission->amount             =   $request->amount;
+        $commission->branch_id          =   env('DEFAULT_BRANCH');
 
         if($commission->status == 'paid'){
             $commission->payment_date   =   $request->payment_date;
@@ -137,6 +141,7 @@ class CommissionController extends Controller
                 $cashflow->commission_id    =   $commission->id;
                 $cashflow->subscription_id  =   $commission->subscription_id;
                 $cashflow->user_id          =   $commission->user_id;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
                 $cashflow->save();
             }else{
                 $cashflow                   =   new CashFlow;
@@ -149,6 +154,7 @@ class CommissionController extends Controller
                 $cashflow->commission_id    =   $commission->id;
                 $cashflow->subscription_id  =   $commission->subscription_id;
                 $cashflow->user_id          =   $commission->user_id;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
                 $cashflow->save();
             }
         }else{
@@ -165,6 +171,7 @@ class CommissionController extends Controller
         $data->new_data     =   json_encode($commission);
         $data->prev_data    =   json_encode($commission1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('commissions')->withSuccess('Commission updated successfully.');
@@ -185,6 +192,7 @@ class CommissionController extends Controller
         $data->description  =   'Deleted commission';
         $data->prev_data    =   json_encode($commission1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted commission']);

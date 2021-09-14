@@ -18,9 +18,9 @@ class JobOrderController extends Controller
         }
 
         if($status == 'all'){
-            $job_orders  =   JobOrder::whereHas('subscription')->get();
+            $job_orders  =   JobOrder::whereHas('subscription')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         }else{
-            $job_orders  =   JobOrder::where('status', $status)->whereHas('subscription')->get();
+            $job_orders  =   JobOrder::where('status', $status)->whereHas('subscription')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         }
 
         return view('job_orders.index', compact('job_orders', 'status'));
@@ -28,7 +28,7 @@ class JobOrderController extends Controller
 
     public function chooseSubscription()
     {
-        $subscriptions  =   Subscription::where('status', 'pending')->get();
+        $subscriptions  =   Subscription::where('status', 'pending')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('job_orders.choose_subscription', compact('subscriptions'));
     }
@@ -47,7 +47,7 @@ class JobOrderController extends Controller
             'type'              =>  'required'
         ]);
 
-        if(!JobOrder::where('subscription_id', $id)->first()){
+        if(!JobOrder::where('subscription_id', $id)->where('branch_id', env('DEFAULT_BRANCH'))->first()){
             $subscription                   =   Subscription::find($id);
             $job_order                      =   new JobOrder;
             $job_order->subscription_id     =   $subscription->id;
@@ -68,6 +68,7 @@ class JobOrderController extends Controller
            
             $job_order->remarks             =   $request->remarks;
             $job_order->transaction_date    =   $request->transaction_date;
+            $job_order->branch_id           =   env('DEFAULT_BRANCH');
             $job_order->save();
     
             $data               =   new DataHistory;
@@ -75,6 +76,7 @@ class JobOrderController extends Controller
             $data->description  =   'Added new job order';
             $data->new_data     =   json_encode($job_order);
             $data->user_id      =   \Auth::user()->id;
+            $data->branch_id    =   env('DEFAULT_BRANCH');
             $data->save();
         }
 
@@ -121,6 +123,7 @@ class JobOrderController extends Controller
         
         $job_order->remarks             =   $request->remarks;
         $job_order->transaction_date    =   $request->transaction_date;
+        $job_order->branch_id           =   env('DEFAULT_BRANCH');
         $job_order->save();
 
         $data               =   new DataHistory;
@@ -129,6 +132,7 @@ class JobOrderController extends Controller
         $data->new_data     =   json_encode($job_order);
         $data->prev_data    =   json_encode($job_order1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order updated successfully.');
@@ -177,6 +181,7 @@ class JobOrderController extends Controller
         $data->new_data     =   json_encode($job_order);
         $data->prev_data    =   json_encode($job_order1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         $data               =   new DataHistory;
@@ -185,6 +190,7 @@ class JobOrderController extends Controller
         $data->new_data     =   json_encode($subscription);
         $data->prev_data    =   json_encode($subscription1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('job-orders/view/'.$job_order->id)->withSuccess('Job Order status updated successfully.');
@@ -202,6 +208,7 @@ class JobOrderController extends Controller
         $data->description  =   'Deleted job_order ' . $job_orderd->id;
         $data->prev_data    =   json_encode($job_orderd);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted job order']);
@@ -209,7 +216,7 @@ class JobOrderController extends Controller
 
     public function multiplePrint(Request $request)
     {
-        $job_orders =   JobOrder::whereIn('id', $request->ids)->get();
+        $job_orders =   JobOrder::whereIn('id', $request->ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('job_orders.multiple_print', compact('job_orders'));
     }

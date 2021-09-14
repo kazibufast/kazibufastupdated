@@ -44,4 +44,9 @@ class Subscription extends Model
     {
         return $this->belongsTo(User::class, 'approved_by', 'id');
     }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 }

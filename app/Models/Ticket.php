@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Ticket extends Model
 {
     use HasFactory, SoftDeletes;
+    
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 }

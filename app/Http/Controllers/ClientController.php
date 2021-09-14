@@ -23,15 +23,15 @@ class ClientController extends Controller
 
         if($status == 'all'){
             if(\Auth::user()->user_type == 'admin'){
-                $clients    =   User::where('user_type', 'client')->get();
+                $clients    =   User::where('user_type', 'client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }else{
-                $clients    =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->get();
+                $clients    =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }
         }else{
             if(\Auth::user()->user_type == 'admin'){
-                $clients    =   User::where('user_type', 'client')->where('status', $status)->get();
+                $clients    =   User::where('user_type', 'client')->where('status', $status)->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }else{
-                $clients    =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->where('status', $status)->get();
+                $clients    =   User::where('user_type', 'client')->where('referred_by', \Auth::user()->id)->where('status', $status)->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }
         }
 
@@ -71,6 +71,7 @@ class ClientController extends Controller
         $data->description  =   'Deleted client ' . $client->name;
         $data->prev_data    =   json_encode($client);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted client']);
@@ -103,6 +104,7 @@ class ClientController extends Controller
         $client->added_by               =   \Auth::user()->id;
         $client->referred_by            =   $request->referral;
         $client->password               =   \Hash::make($password_random);
+        $client->branch_id              =   env('DEFAULT_BRANCH');
 
         if(\Auth::user()->user_type != 'admin'){
             $client->status                 =   'for-approval';  
@@ -117,6 +119,7 @@ class ClientController extends Controller
         $data->description  =   'Added new ' . $client->user_type;
         $data->new_data     =   json_encode($client);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         if(env('APP_ENV') == 'production'){
@@ -157,12 +160,14 @@ class ClientController extends Controller
         $client->added_by               =   \Auth::user()->id;
         $client->referred_by            =   $request->referral;
         $client->password               =   \Hash::make($password_random);
+        $client->branch_id              =   env('DEFAULT_BRANCH');
         $client->save();
         
         $data->type                     =   'client';
         $data->description              =   'Updated client.';
         $data->new_data                 =   json_encode($client);
         $data->user_id                  =   \Auth::user()->id;
+        $data->branch_id                =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('clients')->withSuccess('Client updated successfully.');
@@ -182,6 +187,7 @@ class ClientController extends Controller
         $data->new_data     =   json_encode($user);
         $data->prev_data    =   json_encode($client);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         if(env('APP_ENV') == 'production'){
@@ -208,6 +214,7 @@ class ClientController extends Controller
         $data->new_data     =   json_encode($user);
         $data->prev_data    =   json_encode($client);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
         
         return response()->json(['message' => 'approved client']);

@@ -30,4 +30,8 @@ class Billing extends Model
         return $this->belongsTo(Plan::class);
     }
 
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 }

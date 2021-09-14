@@ -27,15 +27,15 @@ class SubscriptionController extends Controller
 
         if($status == 'all'){
             if(\Auth::user()->user_type == 'admin'){
-                $subscriptions  =   Subscription::whereHas('user')->get();
+                $subscriptions  =   Subscription::whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }else{
-                $subscriptions  =   Subscription::whereHas('user')->where('referred_by', \Auth::user()->id)->get();
+                $subscriptions  =   Subscription::whereHas('user')->where('referred_by', \Auth::user()->id)->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }
         }else{
             if(\Auth::user()->user_type == 'admin'){
-                $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->get();
+                $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }else{
-                $subscriptions  =   Subscription::where('status', $status)->where('referred_by', \Auth::user()->id)->whereHas('user')->get();
+                $subscriptions  =   Subscription::where('status', $status)->where('referred_by', \Auth::user()->id)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->get();
             }
         }
 
@@ -44,8 +44,8 @@ class SubscriptionController extends Controller
 
     public function create()
     {
-        $users              =   User::where('user_type', 'client')->where('status', 'active')->get();
-        $plans              =   Plan::all();
+        $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
         $subscription_id    =   Carbon::now()->format('Y').rand(000000, 999999);
         $all_users          =   User::where('user_type', 'sales')->get();
 
@@ -75,6 +75,7 @@ class SubscriptionController extends Controller
         $subscription->referred_by          =   $request->referral;
         $subscription->installation_address =   $request->installation_address;
         $subscription->subscription_id      =   $request->subscription_id;
+        $subscription->branch_id            =   env('DEFAULT_BRANCH');
         $subscription->save();
 
         $data               =   new DataHistory;
@@ -82,6 +83,7 @@ class SubscriptionController extends Controller
         $data->description  =   'Added new subscription';
         $data->new_data     =   json_encode($subscription);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         if(env('APP_ENV') == 'production'){
@@ -133,6 +135,7 @@ class SubscriptionController extends Controller
         $data->description  =   'Deleted subscription ' . $subscriptiond->subscription_id;
         $data->prev_data    =   json_encode($subscriptiond);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'deleted subscription']);
@@ -152,6 +155,7 @@ class SubscriptionController extends Controller
         $data->description  =   'Approved subscription ' . $subscriptiond->subscription_id;
         $data->prev_data    =   json_encode($subscriptiond);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return response()->json(['message' => 'approved subscription']);
@@ -159,8 +163,8 @@ class SubscriptionController extends Controller
 
     public function edit($id)
     {
-        $users              =   User::where('user_type', 'client')->where('status', 'active')->get();
-        $plans              =   Plan::all();
+        $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
         $subscription       =   Subscription::find($id);
         $all_users          =   User::where('user_type', 'sales')->get();
 
@@ -183,6 +187,7 @@ class SubscriptionController extends Controller
         $subscription->transaction_date     =   $request->transaction_date;
         $subscription->referred_by          =   $request->referral;
         $subscription->installation_address =   $request->installation_address;
+        $subscription->branch_id            =   env('DEFAULT_BRANCH');
         $subscription->save();
 
         $data               =   new DataHistory;
@@ -191,6 +196,7 @@ class SubscriptionController extends Controller
         $data->new_data     =   json_encode($subscription);
         $data->prev_data    =   json_encode($subscription1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Subscription updated successfully.');
@@ -245,6 +251,7 @@ class SubscriptionController extends Controller
             $billing->balance           =   Plan::find($subscription->plan_id)->price;
             $billing->status            =   'unpaid';
             $billing->reference_number  =   $subscription->subscription_id;
+            $billing->branch_id         =   env('DEFAULT_BRANCH');
             $billing->save();
 
             // if(env('APP_ENV') == 'production'){
@@ -277,6 +284,7 @@ class SubscriptionController extends Controller
             $data->new_data     =   json_encode($job_order);
             $data->prev_data    =   json_encode($job_order1);
             $data->user_id      =   \Auth::user()->id;
+            $data->branch_id    =   env('DEFAULT_BRANCH');
             $data->save();
         }
         $data               =   new DataHistory;
@@ -285,6 +293,7 @@ class SubscriptionController extends Controller
         $data->new_data     =   json_encode($subscription);
         $data->prev_data    =   json_encode($subscription1);
         $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
         return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Subscription status updated successfully.');

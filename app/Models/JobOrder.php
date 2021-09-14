@@ -25,4 +25,9 @@ class JobOrder extends Model
         return $this->belongsTo(User::class, 'client_id', 'id');
     }
 
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
+
 }

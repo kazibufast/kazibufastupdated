@@ -67,4 +67,9 @@ class User extends Authenticatable
     {
         return $this->belongsTo(User::class, 'referred_by', 'id');
     }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class);
+    }
 }
