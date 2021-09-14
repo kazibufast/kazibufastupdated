@@ -21,7 +21,8 @@ class AnnouncementResource extends JsonResource
             'user'          =>  new UserResource($this->user),
             'status'        =>  ucfirst($this->status),
             'created_date'  =>  $this->created_date ? \Carbon\Carbon::parse($this->created_date)->format('F d, Y H:i A') : null,
-            'ended_date'    =>  $this->ended_date ? \Carbon\Carbon::parse($this->ended_date)->format('F d, Y H:i A') : null
+            'ended_date'    =>  $this->ended_date ? \Carbon\Carbon::parse($this->ended_date)->format('F d, Y H:i A') : null,
+            'branch'        =>  new BranchResource($this->branch)
         ];
     }
 }

@@ -32,7 +32,8 @@ class UserResource extends JsonResource
             'added_by'          =>  $this->adder ? new UserResource($this->adder) : null,
             'referred_by'       =>  $this->referral ? new UserResource($this->referral) : null,
             'approved_by'       =>  $this->approver ? new UserResource($this->approver) : null,
-            'approved_date'     =>  $this->approval_date ? \Carbon\Carbon::parse($this->approval_date)->format('F d, Y') : null
+            'approved_date'     =>  $this->approval_date ? \Carbon\Carbon::parse($this->approval_date)->format('F d, Y') : null,
+            'branch'            =>  new BranchResource($this->branch)
         ];
     }
 }

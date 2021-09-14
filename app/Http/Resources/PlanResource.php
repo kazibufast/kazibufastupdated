@@ -21,7 +21,8 @@ class PlanResource extends JsonResource
             'price'             =>  $this->price,
             'price_formatted'   =>  number_format($this->price, 2),
             'added_by'          =>  $this->adder ? new UserResource($this->adder) : null,
-            'status'            =>  $this->status
+            'status'            =>  $this->status,
+            'branch'            =>  new BranchResource($this->branch)
         ];
     }
 }

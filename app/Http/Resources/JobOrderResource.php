@@ -35,7 +35,8 @@ class JobOrderResource extends JsonResource
             'remarks'               =>  $this->remarks,
             'status'                =>  ucfirst($this->status),
             'installed_by'          =>  $this->installed_by,
-            'activator'             =>  $this->activator ? new UserResource($this->activator) : null
+            'activator'             =>  $this->activator ? new UserResource($this->activator) : null,
+            'branch'                =>  new BranchResource($this->branch)
         ];
     }
 }
