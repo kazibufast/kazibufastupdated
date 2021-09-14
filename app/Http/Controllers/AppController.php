@@ -29,7 +29,7 @@ class AppController extends Controller
 
     public function getSubscription($id)
     {
-        $subscription   =   Subscription::find($id);
+        $subscription   =   Subscription::where('subscription_id', $id)->first();
 
         if($subscription){
             return response()->json([
