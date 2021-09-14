@@ -16,7 +16,7 @@ class BranchResource extends JsonResource
     {
         return [
             'id'            =>  $this->id,
-            'name'          =>  $this-name,
+            'name'          =>  $this->name,
             'branch_name'   =>  'KazibuFast Networks - ' . $this->name
         ];
     }
