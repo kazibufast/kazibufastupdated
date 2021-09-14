@@ -27,9 +27,15 @@ class AppController extends Controller
         ], 200);
     }
 
-    public function getSubscription($id)
+    public function getSubscription($id = null)
     {
-        $subscription   =   Subscription::where('subscription_id', $id)->first();
+        if($id){
+            $subscription   =   Subscription::where('subscription_id', $id)->first();
+        }else{
+            return response()->json([
+                'message'   =>  'Subscription not found.'
+            ], 400);
+        }
 
         if($subscription){
             return response()->json([
