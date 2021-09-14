@@ -21,5 +21,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::prefix('app')->group(function(){
     Route::get('get-announcement', [AppController::class, 'getAnnouncement']);
-    Route::get('get-subscription/{id}', [AppController::class, 'getSubscription']);
+    Route::post('get-subscription', [AppController::class, 'getSubscription']);
 });
