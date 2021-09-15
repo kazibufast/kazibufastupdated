@@ -151,6 +151,10 @@
                             <td class="font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
                         </tr>
                         <tr>
+                            <td style="width: 30%;" class="text-dark">Discount: </td>
+                            <td class="font-weight-bold">{{ number_format($billing->discount, 2) }}</td>
+                        </tr>
+                        <tr>
                             <td style="width: 30%;" class="text-dark">Paid Amount: </td>
                             <td class="font-weight-bold">{{ number_format($billing->amount_paid, 2) }}</td>
                         </tr>

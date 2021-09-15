@@ -147,6 +147,7 @@
                     <th>Payment Date</th>
                     <th>Amount Due</th>
                     <th>Amount Paid</th>
+                    <th>Discount</th>
                     <th>Balance</th>
                     @if($subscription->status == 'active')
                         <th>Actions</th>
@@ -161,6 +162,7 @@
                         <td>{{ $bill->payment_date ? \Carbon\Carbon::parse($bill->payment_date)->format('F d, Y') : '' }}</td>
                         <td>{{ number_format($bill->amount_due, 2) }}</td>
                         <td>{{ $bill->amount_paid ? number_format($bill->amount_paid, 2) : '' }}</td>
+                        <td>{{ $bill->status == 'paid' ? number_format($bill->discount, 2) : '' }}</td>
                         <td>{{ number_format($bill->balance, 2) }}</td>
 
                         @if($subscription->status == 'active')

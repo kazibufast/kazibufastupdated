@@ -42,7 +42,8 @@ class BillingController extends Controller
         $this->validate($request, [
             'payment'       =>  'required',
             'payment_date'  =>  'required',
-            'payment_mode'  =>  'required'
+            'payment_mode'  =>  'required',
+            'discount'      =>  'required'
         ]);
 
         $pay                        =   Billing::find($id);
@@ -50,10 +51,11 @@ class BillingController extends Controller
             $pay1                       =   $pay;
             $subscription               =   Subscription::find($pay->subscription_id);
     
-            $balance                    =   $pay->amount_due - $request->payment;
+            $balance                    =   $pay->amount_due - ($request->payment + $request->discount);
             $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
     
             $pay->amount_paid           =   $request->payment;
+            $pay->discount              =   $request->discount;
             $pay->payment_date          =   $request->payment_date;
             $pay->status                =   'paid';
             $pay->transacted_by         =   \Auth::user()->id;

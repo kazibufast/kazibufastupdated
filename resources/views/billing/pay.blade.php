@@ -147,7 +147,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="payment_mode">Payment Mode</label>
-                    <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
+                    <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode" required>
                         <option value="" selected disabled>Select payment mode</option>
                         <option value="cash" {{ old('payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
                         <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
@@ -166,6 +166,17 @@
                     <label for="paymentNotes">Notes</label>
                     <input type="text" class="form-control @error('notes') is-invalid @enderror" placeholder="Enter notes" name="notes" id="paymentNotes" value="{{ old('notes') }}">
                     @error('notes')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="discount">Discount</label>
+                    <input type="number" min="1" class="form-control @error('discount') is-invalid @enderror" name="discount" id="discount" placeholder="Enter discount amount" value="{{ old('discount') }}">
+                    @error('discount')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
@@ -195,13 +206,42 @@
 @section('scripts')
 <script>
     $(document).ready(function(){
-        var amount_due = {!! $billing->amount_due !!};
+        var amount_due  =   {!! $billing->amount_due !!};
+        var payment     =   0;
+        var discount    =   0;
 
         $('#payment').on('keyup keydown', function(){
-            var payment = $(this).val();
-            var balance = amount_due - payment;
+            payment = $(this).val();
 
             if(payment.length < 1){
+                payment = 0;
+            }
+
+            var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+
+            if(payment.length < 1 && discount.length < 1){
+                balance = amount_due;
+            }
+
+            if(balance < 0){
+                $('#submitPayment').attr('disabled', true);
+            }else{
+                $('#submitPayment').removeAttr('disabled');
+            }
+
+            $('#balance').text(balance);
+        });
+
+        $('#discount').on('keyup keydown', function(){
+            discount = $(this).val();
+
+            if(discount.length < 1){
+                discount = 0;
+            }
+
+            var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+
+            if(payment.length < 1 && discount.length < 1){
                 balance = amount_due;
             }
 
