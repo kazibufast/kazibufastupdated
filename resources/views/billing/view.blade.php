@@ -139,10 +139,6 @@
                             <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->payment_date)->format('F d, Y') }}</td>
                         </tr>
                         <tr>
-                            <td style="width: 30%;" class="text-dark">Payment Date: </td>
-                            <td class="font-weight-bold">{{ \Carbon\Carbon::parse($billing->payment_date)->format('F d, Y') }}</td>
-                        </tr>
-                        <tr>
                             <td style="width: 30%;" class="text-dark">Previous Balance: </td>
                             <td class="font-weight-bold">{{ number_format($billing->prev_balance, 2) }}</td>
                         </tr>
