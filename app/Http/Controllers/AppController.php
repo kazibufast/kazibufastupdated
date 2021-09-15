@@ -51,7 +51,7 @@ class AppController extends Controller
 
         if($subscription){
             $billing    =   Billing::where('subscription_id', $subscription->id)->where('status', 'unpaid')->first();
-            $billings   =   Billing::where('subscription_id', $subscription->id)->where('status', 'paid')->get();
+            $billings   =   Billing::where('subscription_id', $subscription->id)->where('status', '!=', 'unpaid')->get();
         }
 
         if($subscription){
