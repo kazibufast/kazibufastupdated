@@ -47,15 +47,18 @@ class AppController extends Controller
     {
         $subscription   =   Subscription::find($id);
         $billing        =   null;
+        $billings       =   null;
 
         if($subscription){
             $billing    =   Billing::where('subscription_id', $subscription->id)->where('status', 'unpaid')->first();
+            $billings   =   Billing::where('subscription_id', $subscription->id)->where('status', 'paid')->get();
         }
 
         if($subscription){
             return response()->json([
                 'subscription'      =>  new SubscriptionResource($subscription),
                 'current_billing'   =>  $billing ? new BillingResource($billing) : null,
+                'billings'          =>  $billings ? BillingResource::collection($billings) : null,
                 'message'           =>  'Subscription found.'
             ], 200);
         }
