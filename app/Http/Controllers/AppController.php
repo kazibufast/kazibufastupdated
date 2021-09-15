@@ -42,4 +42,26 @@ class AppController extends Controller
             'message'   =>  'Subscription not found.'
         ], 400);
     }
+
+    public function getSubscriptionDetails($id)
+    {
+        $subscription   =   Subscription::find($id);
+        $billing        =   null;
+
+        if($subscription){
+            $billing    =   Billing::where('subscription_id', $subscription->id)->where('status', 'unpaid')->first();
+        }
+
+        if($subscription){
+            return response()->json([
+                'subscription'      =>  new SubscriptionResource($subscription),
+                'current_billing'   =>  $billing ? new BillingResource($billing) : null,
+                'message'           =>  'Subscription found.'
+            ], 200);
+        }
+
+        return response()->json([
+            'message'   =>  'Subscription not found.'
+        ], 400);
+    }
 }
