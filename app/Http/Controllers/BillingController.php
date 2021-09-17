@@ -43,7 +43,7 @@ class BillingController extends Controller
             'payment'       =>  'required',
             'payment_date'  =>  'required',
             'payment_mode'  =>  'required',
-            'discount'      =>  'required'
+            'discount'      =>  'required|min:0'
         ]);
 
         $pay                        =   Billing::find($id);

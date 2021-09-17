@@ -86,7 +86,7 @@
         <div class="white_box_tittle list_header">
             <h4>Billing </h4>
         </div>
-        <form action="{{ url('billing/submit-payment', $billing->id) }}" method="POST" class="mt-3 mb-5">
+        <form action="{{ url('billing/submit-payment', $billing->id) }}" method="POST" id="paymentForm" class="mt-3 mb-5">
             @csrf
 
             <div class="form-row">
@@ -175,7 +175,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="discount">Discount</label>
-                    <input type="number" min="1" class="form-control @error('discount') is-invalid @enderror" name="discount" id="discount" placeholder="Enter discount amount" value="{{ old('discount') }}">
+                    <input type="number" min="0" class="form-control @error('discount') is-invalid @enderror" name="discount" id="discount" placeholder="Enter discount amount" value="{{ old('discount', 0) }}">
                     @error('discount')
                     <div class="invalid-feedback">
                         {{ $message }}
@@ -255,7 +255,10 @@
         });
 
         $('#submitPayment').click(function(){
-            $('#submitPayment').attr('hidden', true);
+            var form = $(this).parents("form:first");
+            form.submit(function () {
+                $('#submitPayment').attr('hidden', true);
+            });
         });
 
         $('#payment_mode').change(function(){
