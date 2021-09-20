@@ -70,11 +70,24 @@
                         @enderror
                     </div>
                 </div>
+
                 <div class="form-row">
                     <div class="form-group col-md-6">
                         <label for="ipAddress">IP Address</label>
-                        <input type="text" class="form-control @error('ip_address') is-invalid @enderror" placeholder="Enter IP address" name="ip_address" id="ipAddress" value="{{ old('ip_address') }}">
-                        @error('ip_address')
+                        <input type="text" class="form-control @error('ip_address_wireless') is-invalid @enderror" placeholder="Enter IP address" name="ip_address_wireless" id="ipAddress" value="{{ old('ip_address_wireless') }}">
+                        @error('ip_address_wireless')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="macAddres">MAC Address</label>
+                        <input type="text" class="form-control @error('mac_address_wireless') is-invalid @enderror" placeholder="Enter MAC address" name="mac_address_wireless" id="macAddres" value="{{ old('mac_address_wireless') }}">
+                        @error('mac_address_wireless')
                         <div class="invalid-feedback">
                             {{ $message }}
                         </div>
@@ -96,6 +109,28 @@
             </div>
 
             <div id="wiredForm" @if(!old('type')) hidden @endif @if(old('type') == 'wireless') hidden @endif>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="ipAddress">IP Address</label>
+                        <input type="text" class="form-control @error('ip_address') is-invalid @enderror" placeholder="Enter IP address" name="ip_address" id="ipAddress" value="{{ old('ip_address') }}">
+                        @error('ip_address')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="macAddres">MAC Address</label>
+                        <input type="text" class="form-control @error('mac_address') is-invalid @enderror" placeholder="Enter MAC address" name="mac_address" id="macAddres" value="{{ old('mac_address') }}">
+                        @error('mac_address')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
+                </div>
                 <div class="form-row">
                     <div class="form-group col-md-6">
                         <label for="lcpNo">LCP No.</label>

@@ -28,7 +28,7 @@ class JobOrderController extends Controller
 
     public function chooseSubscription()
     {
-        $subscriptions  =   Subscription::where('status', 'pending')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $subscriptions  =   Subscription::where('status', 'pending')->whereDoesntHave('job_order')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('job_orders.choose_subscription', compact('subscriptions'));
     }
@@ -60,9 +60,12 @@ class JobOrderController extends Controller
                 $job_order->port_no         =   $request->port_no;
                 $job_order->span_no         =   $request->span_no;
                 $job_order->olt_queue       =   $request->olt_queue;
+                $job_order->ip_address      =   $request->ip_address;
+                $job_order->mac_address     =   $request->mac_address;
             }else{
                 $job_order->device_use      =   $request->device_use;
-                $job_order->ip_address      =   $request->ip_address;
+                $job_order->ip_address      =   $request->ip_address_wireless;
+                $job_order->mac_address     =   $request->mac_address_wireless;
                 $job_order->pppoe_name      =   $request->pppoe_name;
             }
            
@@ -115,9 +118,12 @@ class JobOrderController extends Controller
             $job_order->port_no         =   $request->port_no;
             $job_order->span_no         =   $request->span_no;
             $job_order->olt_queue       =   $request->olt_queue;
+            $job_order->ip_address      =   $request->ip_address;
+            $job_order->mac_address     =   $request->mac_address;
         }else{
             $job_order->device_use      =   $request->device_use;
-            $job_order->ip_address      =   $request->ip_address;
+            $job_order->ip_address      =   $request->ip_address_wireless;
+            $job_order->mac_address     =   $request->mac_address_wireless;
             $job_order->pppoe_name      =   $request->pppoe_name;
         }
         

@@ -52,16 +52,19 @@
                                 
                             <tr>
                                 <td style="width: 20%;" class="text-dark">Connection Type: </td>
-                                <td class="font-weight-bold">{{ ucfirst($job_order->type) }}</td>
+                                <td class="font-weight-bold" @if($job_order->type == 'wireless') colspan="3" @endif>{{ ucfirst($job_order->type) }}</td>
                                 @if($job_order->type == 'wired')
                                 <td style="width: 20%;" class="text-dark">LCP NO: </td>
                                 <td class="font-weight-bold">{{ $job_order->lcp_no }}</td>
-                                @else
-                                <td style="width: 20%;" class="text-dark">Device Use: </td>
-                                <td class="font-weight-bold">{{ $job_order->device_use }}</td>
                                 @endif
                             </tr>
                             @if($job_order->type == 'wired')
+                            <tr>
+                                <td style="width: 20%;" class="text-dark">IP Address: </td>
+                                <td class="font-weight-bold">{{ $job_order->ip_address }}</td>
+                                <td style="width: 20%;" class="text-dark">MAC Address: </td>
+                                <td class="font-weight-bold" colspan="3">{{ $job_order->mac_address }}</td>
+                            </tr>
                             <tr>
                                 <td style="width: 20%;" class="text-dark">NAP NO: </td>
                                 <td class="font-weight-bold">{{ $job_order->nap_no }}</td>
@@ -80,6 +83,12 @@
                             <tr>
                                 <td style="width: 20%;" class="text-dark">IP Address: </td>
                                 <td class="font-weight-bold">{{ $job_order->ip_address }}</td>
+                                <td style="width: 20%;" class="text-dark">MAC Address: </td>
+                                <td class="font-weight-bold" colspan="3">{{ $job_order->mac_address }}</td>
+                            </tr>
+                            <tr>
+                                <td style="width: 20%;" class="text-dark">Device Use: </td>
+                                <td class="font-weight-bold">{{ $job_order->device_use }}</td>
                                 <td style="width: 20%;" class="text-dark">PPPoE Name: </td>
                                 <td class="font-weight-bold" colspan="3">{{ $job_order->pppoe_name }}</td>
                             </tr>
