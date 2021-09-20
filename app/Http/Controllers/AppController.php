@@ -10,12 +10,16 @@ use App\Models\User;
 use App\Models\DataHistory;
 use App\Models\Plan;
 use App\Models\Announcement;
+use App\Models\Ticket;
+use App\Models\TicketMessage;
 use Carbon\Carbon;
 use App\Http\Resources\AnnouncementResource;
 use App\Http\Resources\BillingResource;
 use App\Http\Resources\PlanResource;
 use App\Http\Resources\SubscriptionResource;
 use App\Http\Resources\UserResource;
+use App\Mail\SendReportProblemMail;
+use Illuminate\Support\Facades\Mail;;
 
 class AppController extends Controller
 {
@@ -66,5 +70,66 @@ class AppController extends Controller
         return response()->json([
             'message'   =>  'Subscription not found.'
         ], 400);
+    }
+
+    public function reportAProblem(Request $request)
+    {
+        $this->validate($request, [
+            'subject'           =>  'required',
+            'body'              =>  'required',
+            'subscription_id'   =>  'required',
+            'email'             =>  'required',
+            'mobile_number'     =>  'required'
+        ]);
+
+        $subscription   =   Subscription::where('subscription_id', $request->subscription_id)->first();
+
+        if($subscription){
+            $ticket                 =   new Ticket;
+            $ticket->ticket_number  =   Carbon::now()->format('ymdhis');
+            $ticket->subject        =   $request->subject;
+            $ticket->body           =   $request->body;
+            $ticket->user_id        =   $subscription->user_id;
+            $ticket->open_date      =   Carbon::now()->toDateString();     
+            $ticket->from_email     =   $request->email;       
+            $ticket->mobile_number  =   $request->mobile_number;   
+            $ticket->branch_id      =   env('DEFAULT_BRANCH');  
+            $ticket->responded_by   =   0;  
+            $ticket->save();
+
+            $message                =   new TicketMessage;
+            $message->ticket_id     =   $ticket->id;
+            $message->user_id       =   $ticket->user_id;
+            $message->message       =   $ticket->body;
+            $message->save();
+
+            if(!$subscription->user->email){
+                $user           =   $subscription->user;
+                $user->email    =   $request->email;
+                $user->save();
+            }
+
+            Mail::to('christianflugod@gmail.com')
+                ->queue(new SendReportProblemMail(
+                            $ticket->from_email, 
+                            $ticket->mobile_number, 
+                            $ticket->subject, 
+                            $ticket->body,
+                            $ticket->ticket_number,
+                            Carbon::parse($ticket->open_date)->format('F d, Y'),
+                            $subscription->subscription_id,
+                            $subscription->plan->name . ' - ' . $subscription->plan->description,
+                            $subscription->user->name
+                        ));
+        }
+
+        return response()->json([
+            'message'   =>  'Subscription not found.'
+        ], 400);
+    }
+
+    public function getReportAProblem()
+    {
+        return view('mail.send_report_problem');
     }
 }

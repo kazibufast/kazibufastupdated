@@ -23,4 +23,6 @@ Route::prefix('app')->group(function(){
     Route::get('get-announcement', [AppController::class, 'getAnnouncement']);
     Route::post('get-subscription', [AppController::class, 'getSubscription']);
     Route::get('get-subscription-details/{id}', [AppController::class, 'getSubscriptionDetails']);
+    Route::post('report-a-problem', [AppController::class, 'reportAProblem']);
+    Route::get('get-report-a-problem', [AppController::class, 'getReportAProblem']);
 });
