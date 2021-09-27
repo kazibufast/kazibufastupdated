@@ -121,6 +121,11 @@ class AppController extends Controller
                             $subscription->plan->name . ' - ' . $subscription->plan->description,
                             $subscription->user->name
                         ));
+
+            return response()->json([
+                'code'      =>  1,
+                'message'   =>  'Report sent successfully.'
+            ]);
         }
 
         return response()->json([
