@@ -109,7 +109,7 @@ class AppController extends Controller
                 $user->save();
             }
 
-            Mail::to('christianflugod@gmail.com')
+            Mail::to('kazibufast@gmail.com')
                 ->queue(new SendReportProblemMail(
                             $ticket->from_email, 
                             $ticket->mobile_number, 
