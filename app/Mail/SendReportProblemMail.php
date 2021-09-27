@@ -18,7 +18,7 @@ class SendReportProblemMail extends Mailable
      */
     protected $email;
     protected $mobile_number;
-    protected $subject;
+    public  $subject;
     protected $body;
     protected $ticket_number;
     protected $date;
