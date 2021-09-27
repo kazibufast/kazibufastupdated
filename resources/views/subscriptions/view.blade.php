@@ -171,8 +171,14 @@
                                     <a href="{{ url('billing/pay', $bill->id) }}" class="btn btn-warning btn-sm round">Pay </a>
                                 @elseif($bill->status == 'paid')
                                     <a href="{{ url('billing/view', $bill->id) }}" class="btn btn-success btn-sm round">View </a>
+                                    @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
+                                    <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
+                                    @endif
                                 @else
                                     No payment.
+                                    @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
+                                    <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
+                                    @endif
                                 @endif
                             </td>
                         @endif

@@ -103,8 +103,10 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
     Route::prefix('billing')->group(function(){
         Route::get('/', [BillingController::class, 'index']);
         Route::get('view/{id}', [BillingController::class, 'view']);
+        Route::get('edit/{id}', [BillingController::class, 'edit']);
         Route::get('pay/{id}', [BillingController::class, 'payView']);
         Route::post('submit-payment/{id}', [BillingController::class, 'submitPayment']);
+        Route::post('submit-update-payment/{id}', [BillingController::class, 'submitUpdatePayment']);
         Route::post('multi-print', [BillingController::class, 'multiplePrint']);
         Route::post('multi-print-billing', [BillingController::class, 'multiplePrintBilling']);
         Route::post('multi-print-all', [BillingController::class, 'multiplePrintAll']);

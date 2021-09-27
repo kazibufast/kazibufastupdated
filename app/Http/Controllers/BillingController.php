@@ -190,4 +190,102 @@ class BillingController extends Controller
 
         return view('billing.past_dues', compact('billings'));
     }
+
+    public function edit($id)
+    {
+        $billing        =   Billing::find($id);
+        $subscription   =   Subscription::find($billing->subscription_id);
+
+        return view('billing.edit', compact('billing', 'subscription'));
+    }
+
+    public function submitUpdatePayment(Request $request, $id)
+    {
+        $this->validate($request, [
+            'payment'       =>  'required',
+            'payment_date'  =>  'required',
+            'payment_mode'  =>  'required',
+            'discount'      =>  'required|min:0'
+        ]);
+
+        $pay                        =   Billing::find($id);
+        $pay1                       =   $pay;
+        $subscription               =   Subscription::find($pay->subscription_id);
+
+        $cashflow                   =   CashFlow::where('billing_id', $pay->id)->first();
+
+        if($cashflow){
+            $cashflow->delete();
+        }
+
+        $next_bill                  =   Billing::where('subscription_id', $subscription->id)->where('id', '>', $pay->id)->delete();
+
+        $balance                    =   $pay->amount_due - ($request->payment + $request->discount);
+        $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
+
+        $pay->amount_paid           =   $request->payment;
+        $pay->discount              =   $request->discount;
+        $pay->payment_date          =   $request->payment_date;
+        $pay->status                =   'paid';
+        $pay->transacted_by         =   \Auth::user()->id;
+        $pay->balance               =   $balance;
+        $pay->payment_mode          =   $request->payment_mode;
+        $pay->notes                 =   $request->notes;
+        $pay->branch_id             =   env('DEFAULT_BRANCH');
+        $pay->save();
+        
+        $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
+
+        if(intval(Carbon::parse($pay->due_date)->format('d')) >= 30){
+            if(intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
+                $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth();
+            }
+        }
+
+        if(intval(Carbon::parse($pay->due_date)->format('d')) >= 28){
+            if(intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
+                $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth();
+            }
+        }
+
+        $billing                    =   new Billing;
+        $billing->user_id           =   $subscription->user_id;
+        $billing->plan_id           =   $subscription->plan_id;
+        $billing->subscription_id   =   $subscription->id;
+        $billing->amount_due        =   $total_amount_due;
+        $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
+        $billing->prev_balance      =   $balance;
+        $billing->due_date          =   $due_date;
+        $billing->balance           =   $total_amount_due;
+        $billing->status            =   'unpaid';
+        $billing->reference_number  =   $subscription->subscription_id;
+        $billing->branch_id         =   env('DEFAULT_BRANCH');
+        $billing->save();
+
+        $data               =   new DataHistory;
+        $data->type         =   'payment';
+        $data->description  =   'Billing update payment';
+        $data->new_data     =   json_encode($pay);
+        $data->prev_data    =   json_encode($pay1);
+        $data->user_id      =   \Auth::user()->id;
+        $data->branch_id    =   env('DEFAULT_BRANCH');
+        $data->save();
+
+        $cashflow                   =   new CashFlow;
+        $cashflow->transacted_by    =   \Auth::user()->id;
+        $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+        $cashflow->type             =   'in';
+        $cashflow->reference_number =   strtoupper(Str::random(10));
+        $cashflow->date             =   $request->payment_date;
+        $cashflow->debit_amount     =   $request->payment;
+        $cashflow->billing_id       =   $pay->id;
+        $cashflow->subscription_id  =   $subscription->id;
+        $cashflow->user_id          =   $subscription->user->id;
+        $cashflow->payment_mode     =   $request->payment_mode;
+        $cashflow->notes            =   $request->notes;
+        $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+        $cashflow->save();
+
+        return redirect('billing/view/'.$pay->id)->withSuccess('Billing paid successfully.');
+    }
 }
