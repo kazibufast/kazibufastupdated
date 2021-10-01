@@ -18,9 +18,9 @@ class JobOrderController extends Controller
         }
 
         if($status == 'all'){
-            $job_orders  =   JobOrder::whereHas('subscription')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+            $job_orders  =   JobOrder::whereHas('subscription')->whereHas('client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         }else{
-            $job_orders  =   JobOrder::where('status', $status)->whereHas('subscription')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+            $job_orders  =   JobOrder::where('status', $status)->whereHas('client')->whereHas('subscription')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         }
 
         return view('job_orders.index', compact('job_orders', 'status'));
