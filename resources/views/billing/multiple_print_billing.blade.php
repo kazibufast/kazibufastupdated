@@ -17,43 +17,43 @@
         <div class="card-body">
             <div class="printableArea" style="background: #fff;">
                 @foreach($billings as $billing)
-                    <div style="width: 100%;">
-                        <table style="width: 100%; margin-top: 120px;">
+                    <div style="width: 100%; height: 760px;">
+                        <table style="width: 100%; margin-top: 20px;">
                             <tr>
                                 <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
-                                    <img src="{{ asset('img/kazibu.png') }}" style="height: 120px; width: 120px; text-align: center;" alt="">
+                                    <img src="{{ asset('img/kazibu.png') }}" style="height: 60px; width: 60px; text-align: center;" alt="">
                                 </td>
                                 <td style="padding-left: 10px;">
-                                    <h3 style="margin-top: -40px; font-weight: bold;">KAZIBUFAST NETWORKS</h3>
-                                    <h5 style="margin-top: -10px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
-                                    <h5 style="margin-top: -10px;">Contact No: 09505358971</h5>
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST NETWORKS</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
                                 </td>
                             </tr>
                             <tr>
-                                <td colspan="2" style="text-align: center; padding-top: 50px;">
-                                    <h4 class="font-weight-bold">STATEMENT OF ACCOUNT</h4>
+                                <td colspan="2" style="text-align: center; ">
+                                    <h4 class="font-weight-bold" style="margin-top: -30px;">STATEMENT OF ACCOUNT</h4>
                                 </td>
                             </tr>
                         </table>
                         <div class="p-5">
-                        <table style="width: 100%; margin-top: 50px;">
+                        <table style="width: 100%; margin-top: -50px;">
                             <tr>
                                 <td style="width: 49%;">
                                     <table class="table" >
                                         <tr style="border-bottom: 1px solid black;">
-                                            <td style="padding: 8px; width: 100%; font-weight: bold; font-size: 16px;" colspan="2">BILL TO</td>
+                                            <td style="padding: 2px; width: 100%; font-weight: bold; font-size: 14px;" colspan="2">BILL TO</td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 30%; padding: 8px;">NAME</td>
-                                            <td style="padding: 8px;">{{ strtoupper($billing->subscription->user->name) }}</td>
+                                            <td style="width: 30%; padding: 2px; font-size: 12px;">NAME</td>
+                                            <td style="padding: 2px; font-size: 12px;">{{ strtoupper($billing->subscription->user->name) }}</td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 30%; padding: 8px;">ADRESS</td>
-                                            <td stlye="padding: 8px;">{{ strtoupper($billing->subscription->user->street . ', ' . $billing->subscription->user->barangay . ', ' . $billing->subscription->user->town . ', ' . $billing->subscription->user->province) }}</td>
+                                            <td style="width: 30%; padding: 2px; font-size: 12px;">ADRESS</td>
+                                            <td style="padding: 2px; font-size: 12px;">{{ strtoupper($billing->subscription->user->street . ', ' . $billing->subscription->user->barangay . ', ' . $billing->subscription->user->town . ', ' . $billing->subscription->user->province) }}</td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 30%; padding: 8px;">CONTACT #</td>
-                                            <td style="padding: 8px;">{{ strtoupper($billing->subscription->user->mobile_number) }}</td>
+                                            <td style="width: 30%; padding: 2px; font-size: 12px;">CONTACT #</td>
+                                            <td style="padding: 2px; font-size: 12px;">{{ strtoupper($billing->subscription->user->mobile_number) }}</td>
                                         </tr>
                                     </table>
                                 </td>
@@ -61,63 +61,63 @@
                                 <td style="width: 49%;">
                                     <table class="table table-bordered" >
                                         <tr>
-                                            <td style="width: 50%; padding: 8px;">BILL DATE</td>
-                                            <td style="padding: 8px;" class="text-right">{{ Carbon\Carbon::now()->format('F d, Y') }}</td>
+                                            <td style="width: 50%; padding: 2px; font-size: 12px;">BILL DATE</td>
+                                            <td style="padding: 2px; font-size: 12px;" class="text-right">{{ Carbon\Carbon::now()->format('F d, Y') }}</td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 50%; padding: 8px;">ACCOUNT NUMBER</td>
-                                            <td style="padding: 8px;" class="text-right">{{ strtoupper($billing->subscription->subscription_id) }}</td>
+                                            <td style="width: 50%; padding: 2px; font-size: 12px;">ACCOUNT NUMBER</td>
+                                            <td style="padding: 2px; font-size: 12px;" class="text-right">{{ strtoupper($billing->subscription->subscription_id) }}</td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 50%; padding: 8px;">PAYMENT DUE DATE</td>
-                                            <td stlye="padding: 8px;" class="text-right">{{ Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
+                                            <td style="width: 50%; padding: 2px; font-size: 12px;">PAYMENT DUE DATE</td>
+                                            <td style="padding: 2px; font-size: 12px;" class="text-right">{{ Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
                                         </tr>
                                         <tr>
-                                            <td style="width: 50%; padding: 8px; ">TOTAL AMOUNT DUE</td>
-                                            <td style="padding: 8px; " class="text-right">Php {{ number_format($billing->amount_due, 2) }}</td>
+                                            <td style="width: 50%; padding: 2px;  font-size: 12px;">TOTAL AMOUNT DUE</td>
+                                            <td style="padding: 2px;  font-size: 12px;" class="text-right">Php {{ number_format($billing->amount_due, 2) }}</td>
                                         </tr>
                                     </table>
                                 </td>
                             </tr>
                         </table>
-                        <table style="width: 100%; margin-top: 30px;">
+                        <table style="width: 100%; margin-top: -15px;">
                             <td style="width: 50%;">
                                 <table class="table" >
                                     <tr style="border-bottom: 1px solid black;">
-                                        <td style="padding: 8px; width: 100%; font-weight: bold; font-size: 16px;" colspan="2">BILLING SUMMARY</td>
+                                        <td style="padding: 8px; width: 100%; font-weight: bold; font-size: 14px;" colspan="2">BILLING SUMMARY</td>
                                     </tr>
                                     <tr>
-                                        <td style="width: 40%; padding: 8px;">PREVIOUS BALANCE</td>
-                                        <td style="padding: 8px;" class="text-right">Php {{ number_format($billing->prev_balance, 2) }}</td>
+                                        <td style="width: 40%; padding: 8px; font-size: 12px;">PREVIOUS BALANCE</td>
+                                        <td style="padding: 8px;font-size: 12px;" class="text-right">Php {{ number_format($billing->prev_balance, 2) }}</td>
                                     </tr>
                                     <tr>
-                                        <td style="width: 40%; padding: 8px;">CURRENT CHARGES</td>
-                                        <td stlye="padding: 8px;" class="text-right">Php {{ number_format($billing->original_amount, 2) }}</td>
+                                        <td style="width: 40%; padding: 8px;font-size: 12px;">CURRENT CHARGES</td>
+                                        <td style="padding: 8px;font-size: 12px;" class="text-right">Php {{ number_format($billing->original_amount, 2) }}</td>
                                     </tr>
                                     <tr style="border-top: 2px solid black;">
-                                        <td style="width: 40%; padding: 8px; font-size: 18px;" class="font-weight-bold">TOTAL AMOUNT DUE</td>
-                                        <td style="padding: 8px; font-size: 18px;" class="text-right font-weight-bold">Php {{ number_format($billing->amount_due, 2) }}</td>
+                                        <td style="width: 40%; padding: 8px; font-size: 14px;" class="font-weight-bold">TOTAL AMOUNT DUE</td>
+                                        <td style="padding: 8px; font-size: 14px;" class="text-right font-weight-bold">Php {{ number_format($billing->amount_due, 2) }}</td>
                                     </tr>
                                 </table>
                             </td>
                             <td style="width: 40%;">
                             </td>
                         </table>
-                        <i><p style="text-align: center; color: black; font-size: 16px; amrgin-top: 20px;">Your account balance is Php {{ number_format($billing->amount_due, 2) }}. Please make your payment to cover the balance by the due date.</p></i>
-                        <table style="width: 100%; margin-top: 50px; margin-bottom: 300px;">
+                        <i><p style="text-align: center; color: black; font-size: 11px; margin-top: -10px;">Your account balance is Php {{ number_format($billing->amount_due, 2) }}. Please make your payment to cover the balance by the due date.</p></i>
+                        <table style="width: 100%; margin-top: -10px;">
                             <td style="width: 60%;">
                                 <table class="table" >
                                     <tr>
-                                        <td style="padding: 8px; width: 100%; font-weight: bold; font-size: 16px;" colspan="2">Payment Options</td>
+                                        <td style="padding: 2px; width: 100%; font-weight: bold; font-size: 14px;" colspan="2">Payment Options</td>
                                     </tr>
                                     <tr>
-                                        <td>GCash</td>
-                                        <td>0950 535 8971</td>
+                                        <td style="font-size: 12px; padding:2px;">GCash</td>
+                                        <td style="font-size: 12px; padding:2px;">0950 535 8971</td>
                                     </tr>
                                    
                                     <tr>
-                                        <td>Metrobank</td>
-                                        <td>
+                                        <td style="font-size: 12px; padding:2px;">Metrobank</td>
+                                        <td style="font-size: 12px; padding:2px;">
                                             Acct # 717 3 717 601824
                                             <br> 
                                             Acct Name: Braiel Tapdasan
@@ -125,8 +125,8 @@
                                     </tr>
 
                                     <tr>
-                                        <td>Office Address</td>
-                                        <td>Max Building, Pooc Oriental, Tubigon, Bohol</td>
+                                        <td style="font-size: 12px; padding:2px;">Office Address</td>
+                                        <td style="font-size: 12px; padding:2px;">Max Building, Pooc Oriental, Tubigon, Bohol</td>
                                     </tr>
                                    
                                 </table>
@@ -134,13 +134,13 @@
                             <td style="width: 30%;">
                                 <table class="table" >
                                     <tr>
-                                        <td style="padding: 8px; width: 100%; font-weight: bold; font-size: 16px;"></td>
+                                        <td style="padding: 8px; width: 100%; font-weight: bold; font-size: 14px;"></td>
                                     </tr>
                                     <tr>
-                                        <td class="font-weight-bold">Billing Questions?</td>
+                                        <td class="font-weight-bold" style="font-size: 12px; padding:2px;">Billing Questions?</td>
                                     </tr>
                                     <tr>
-                                        <td>
+                                        <td style="font-size: 12px; padding:2px;">
                                             Email us at kazibufast@gmail.com
                                             <br>or message us on facebook.com/kazibufast
                                             <br>or contact us at +63 930 540 1449
