@@ -113,6 +113,13 @@
         </li>
 
         <li class="">
+          <a href="{{ url('tickets') }}" aria-expanded="false">
+            <img src="{{ asset('img/2.svg') }}" alt="">
+            <span>Tickets <span class="badge badge-pill badge-danger">{{ \App\Models\Ticket::where('is_read_by_staff', 0)->count() }}</span></span>
+          </a>
+        </li>
+
+        <li class="">
           <a href="{{ url('announcements') }}" aria-expanded="false">
             <img src="{{ asset('img/2.svg') }}" alt="">
             <span>Announcements</span>

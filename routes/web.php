@@ -13,6 +13,7 @@ use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\JobOrderController;
 use App\Http\Controllers\CommissionController;
+use App\Http\Controllers\TicketController;
 
 /*
 |--------------------------------------------------------------------------
@@ -98,6 +99,11 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('edit/{id}', [CommissionController::class, 'edit']);
         Route::post('update/{id}', [CommissionController::class, 'update']);
         Route::post('destroy/{id}', [CommissionController::class, 'destroy']);
+    });
+
+    Route::prefix('tickets')->group(function(){
+        Route::get('/', [TicketController::class, 'index']);
+        Route::get('view/{id}', [TicketController::class, 'view']);
     });
 
     Route::prefix('billing')->group(function(){

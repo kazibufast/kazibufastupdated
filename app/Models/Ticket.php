@@ -14,4 +14,9 @@ class Ticket extends Model
     {
         return $this->belongsTo(Branch::class);
     }
+
+    public function subscription()
+    {
+        return $this->belongsTo(Subscription::class);
+    }
 }

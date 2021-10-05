@@ -85,16 +85,17 @@ class AppController extends Controller
         $subscription   =   Subscription::where('subscription_id', $request->subscription_id)->first();
 
         if($subscription){
-            $ticket                 =   new Ticket;
-            $ticket->ticket_number  =   Carbon::now()->format('ymdhis');
-            $ticket->subject        =   $request->subject;
-            $ticket->body           =   $request->body;
-            $ticket->user_id        =   $subscription->user_id;
-            $ticket->open_date      =   Carbon::now()->toDateString();     
-            $ticket->from_email     =   $request->email;       
-            $ticket->mobile_number  =   $request->mobile_number;   
-            $ticket->branch_id      =   env('DEFAULT_BRANCH');  
-            $ticket->responded_by   =   0;  
+            $ticket                     =   new Ticket;
+            $ticket->ticket_number      =   Carbon::now()->format('ymdhis');
+            $ticket->subject            =   $request->subject;
+            $ticket->subscription_id    =   $subscription->id;
+            $ticket->body               =   $request->body;
+            $ticket->user_id            =   $subscription->user_id;
+            $ticket->open_date          =   Carbon::now()->toDateString();     
+            $ticket->from_email         =   $request->email;       
+            $ticket->mobile_number      =   $request->mobile_number;   
+            $ticket->branch_id          =   env('DEFAULT_BRANCH');  
+            $ticket->responded_by       =   0;  
             $ticket->save();
 
             $message                =   new TicketMessage;
