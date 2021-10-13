@@ -86,6 +86,44 @@
 
             <hr>
             <hr>
+            @if($subscription->status == 'active')
+            <h4>Update Fees Details</h4>
+            <form class="mt-4" action="{{ url('subscriptions/update-installation-details', $subscription->id) }}" method="post">
+                @csrf
+                <div class="form-row">
+                    <div class="form-group col-12">
+                        <label for="id">Installation Fee</label>
+                        <input type="number" min="0" name="installation_fee" placeholder="Enter installation fee" value="{{ $subscription->installation_fee }}" class="form-control" required>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="installation_fee_payment_mode">Payment Mode for Installation Fee</label>
+                        <select class="form-control @error('installation_fee_payment_mode') is-invalid @enderror" name="installation_fee_payment_mode" id="installation_fee_payment_mode">
+                            <option value="" selected disabled>Select payment mode</option>
+                            <option value="cash" {{ old('installation_fee_payment_mode', $subscription->installation_fee_payment_mode) == 'cash' ? 'selected' : '' }}>Cash</option>
+                            <option value="gcash" {{ old('installation_fee_payment_mode', $subscription->installation_fee_payment_mode) == 'gcash' ? 'selected' : '' }}>GCash</option>
+                            <option value="paymaya" {{ old('installation_fee_payment_mode', $subscription->installation_fee_payment_mode) == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                            <option value="bank_transfer" {{ old('installation_fee_payment_mode', $subscription->installation_fee_payment_mode) == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="id">Other Fees</label>
+                        <input type="number" min="0" name="other_fee" placeholder="Enter other fees" value="{{ $subscription->other_fee }}" class="form-control" required>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="other_fee_payment_mode">Payment Mode for Other Fees</label>
+                        <select class="form-control @error('other_fee_payment_mode') is-invalid @enderror" name="other_fee_payment_mode" id="other_fee_payment_mode">
+                            <option value="" selected disabled>Select payment mode</option>
+                            <option value="cash" {{ old('other_fee_payment_mode', $subscription->other_fee_payment_mode) == 'cash' ? 'selected' : '' }}>Cash</option>
+                            <option value="gcash" {{ old('other_fee_payment_mode', $subscription->other_fee_payment_mode) == 'gcash' ? 'selected' : '' }}>GCash</option>
+                            <option value="paymaya" {{ old('other_fee_payment_mode', $subscription->other_fee_payment_mode) == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                            <option value="bank_transfer" {{ old('other_fee_payment_mode', $subscription->other_fee_payment_mode) == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Update</button>
+            </form>
+            <hr>
+            @endif
             <h4>Update Subscription Status</h4>
             <form class="mt-4" action="{{ url('subscriptions/update-status', $subscription->id) }}" method="post">
                 @csrf
@@ -106,6 +144,34 @@
                     <div class="form-group col-12">
                         <label for="id">Activation Date</label>
                         <input type="date" name="activation_date" class="form-control">
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="id">Installation Fee</label>
+                        <input type="number" min="0" name="installation_fee" placeholder="Enter installation fee" class="form-control">
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="installation_fee_payment_mode">Payment Mode for Installation Fee</label>
+                        <select class="form-control @error('installation_fee_payment_mode') is-invalid @enderror" name="installation_fee_payment_mode" id="installation_fee_payment_mode">
+                            <option value="" selected disabled>Select payment mode</option>
+                            <option value="cash" {{ old('installation_fee_payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                            <option value="gcash" {{ old('installation_fee_payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                            <option value="paymaya" {{ old('installation_fee_payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                            <option value="bank_transfer" {{ old('installation_fee_payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="id">Other Fees</label>
+                        <input type="number" min="0" name="other_fee" placeholder="Enter other fees" class="form-control">
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="other_fee_payment_mode">Payment Mode for Other Fees</label>
+                        <select class="form-control @error('other_fee_payment_mode') is-invalid @enderror" name="other_fee_payment_mode" id="other_fee_payment_mode">
+                            <option value="" selected disabled>Select payment mode</option>
+                            <option value="cash" {{ old('other_fee_payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                            <option value="gcash" {{ old('other_fee_payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                            <option value="paymaya" {{ old('other_fee_payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                            <option value="bank_transfer" {{ old('other_fee_payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                        </select>
                     </div>
                 </div>
                 @endif

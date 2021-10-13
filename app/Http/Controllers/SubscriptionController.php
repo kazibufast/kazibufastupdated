@@ -9,6 +9,7 @@ use App\Models\Subscription;
 use App\Models\JobOrder;
 use App\Models\Plan;
 use App\Models\Billing;
+use App\Models\CashFlow;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Mail\NewAccountMail;
@@ -222,6 +223,42 @@ class SubscriptionController extends Controller
             $subscription->status       =   $request->status;
             $subscription->start_date   =   $request->activation_date;
 
+            if($request->installation_fee){
+                $subscription->installation_fee                 =   $request->installation_fee;
+                $subscription->installation_fee_payment_mode    =   $request->installation_fee_payment_mode;
+
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Installation fee for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $request->activation_date;
+                $cashflow->debit_amount     =   $request->installation_fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->installation_fee_payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+            }
+
+            if($request->other_fee){
+                $subscription->other_fee                 =   $request->other_fee;
+                $subscription->other_fee_payment_mode    =   $request->other_fee_payment_mode;
+
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Other fees for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $request->activation_date;
+                $cashflow->debit_amount     =   $request->other_fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->other_fee_payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+            }
+
             if($subscription->job_order){
                 $job_order->activation_date =   $request->activation_date;
                 $job_order->activated_by    =   \Auth::user()->id;
@@ -315,5 +352,82 @@ class SubscriptionController extends Controller
     public function newSubscriber()
     {
         return view('mail.new_subscriber');
+    }
+
+    public function updateInstallationDetails(Request $request, $id)
+    {
+        $subscription   =   Subscription::find($id);
+
+        if($request->installation_fee){
+            $subscription->installation_fee                 =   $request->installation_fee;
+            $subscription->installation_fee_payment_mode    =   $request->installation_fee_payment_mode;
+
+            $cashflow   =   CashFlow::where('subscription_id', $id)->where('details', 'like', '%' . 'Installation fee' . '%')->first();
+
+            if($cashflow){
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Installation fee for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $subscription->start_date;
+                $cashflow->debit_amount     =   $request->installation_fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->installation_fee_payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+            }else{
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Installation fee for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $subscription->start_date;
+                $cashflow->debit_amount     =   $request->installation_fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->installation_fee_payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+            }
+            
+            $cashflow->save();
+        }
+
+        if($request->other_fee){
+            $subscription->other_fee                 =   $request->other_fee;
+            $subscription->other_fee_payment_mode    =   $request->other_fee_payment_mode;
+
+            $cashflow   =   CashFlow::where('subscription_id', $id)->where('details', 'like', '%' . 'Other fees' . '%')->first();
+
+            if($cashflow){
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Other fees for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $subscription->start_date;
+                $cashflow->debit_amount     =   $request->other_fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->other_fee_payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+            }else{
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Other fees for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $subscription->start_date;
+                $cashflow->debit_amount     =   $request->other_fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->other_fee_payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+            }
+            
+            $cashflow->save();
+        }
+
+        $subscription->save();
+
+        return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Fees details updated successfully.');
     }
 }

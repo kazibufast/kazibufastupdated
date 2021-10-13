@@ -47,6 +47,24 @@
 
             <div class="form-row">
                 <div class="form-group col-md-6">
+                    <label for="payment_mode">Payment Mode</label>
+                    <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode" required>
+                        <option value="" selected disabled>Select payment mode</option>
+                        <option value="cash" {{ old('payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                        <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                        <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                        <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                    </select>
+                    @error('payment_mode')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
                     <label for="transactionType">Transaction Type</label>
                     <select name="type" id="transaction" class="form-control @error('type') is-invalid @enderror">
                         <option value="" selected disabled>Select transaction type</option>

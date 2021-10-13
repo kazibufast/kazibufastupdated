@@ -52,7 +52,8 @@ class CashFlowController extends Controller
             'details'           =>  'required',
             'date'              =>  'required',
             'type'              =>  'required',
-            'amount'            =>  'required|min:.01'
+            'amount'            =>  'required|min:.01',
+            'payment_mode'      =>  'required'
         ]);
 
         $cashflow                   =   new CashFlow;
@@ -61,6 +62,7 @@ class CashFlowController extends Controller
         $cashflow->type             =   $request->type;
         $cashflow->reference_number =   $request->reference_number;
         $cashflow->date             =   $request->date;
+        $cashflow->payment_mode     =   $request->payment_mode;
         $cashflow->branch_id        =   env('DEFAULT_BRANCH');
 
         if($request->type == 'in'){
@@ -107,7 +109,8 @@ class CashFlowController extends Controller
             'details'           =>  'required',
             'date'              =>  'required',
             'type'              =>  'required',
-            'amount'            =>  'required|min:.01'
+            'amount'            =>  'required|min:.01', 
+            'payment_mode'      =>  'required'
         ]);
 
         $cashflow                   =   CashFlow::find($id);
@@ -116,6 +119,7 @@ class CashFlowController extends Controller
         $cashflow->type             =   $request->type;
         $cashflow->reference_number =   $request->reference_number;
         $cashflow->date             =   $request->date;
+        $cashflow->payment_mode     =   $request->payment_mode;
         $cashflow->branch_id        =   env('DEFAULT_BRANCH');
 
         if($request->type == 'in'){
