@@ -288,4 +288,12 @@ class BillingController extends Controller
 
         return redirect('billing/view/'.$pay->id)->withSuccess('Billing paid successfully.');
     }
+
+    public function billingStatement($id)
+    {
+        $billing    =   Billing::find($id);
+        $subscription   =   $billing->subscription;
+
+        return view('billing.public_billing_statement', compact('billing', 'subscription'));
+    }
 }

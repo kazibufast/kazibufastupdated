@@ -151,4 +151,6 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
     });
 });
 
+Route::get('billing-statement/{id}', [BillingController::class, 'billingStatement']);
+
 require __DIR__.'/auth.php';
