@@ -291,7 +291,8 @@ class BillingController extends Controller
 
     public function billingStatement($id)
     {
-        $billing    =   Billing::find($id);
+        $id             =   decrypt($id);
+        $billing        =   Billing::find($id);
         $subscription   =   $billing->subscription;
 
         return view('billing.public_billing_statement', compact('billing', 'subscription'));

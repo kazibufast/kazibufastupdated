@@ -28,15 +28,15 @@ class SubscriptionController extends Controller
 
         if($status == 'all'){
             if(\Auth::user()->user_type == 'admin'){
-                $subscriptions  =   Subscription::whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+                $subscriptions  =   Subscription::whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
             }else{
-                $subscriptions  =   Subscription::whereHas('user')->where('referred_by', \Auth::user()->id)->where('branch_id', env('DEFAULT_BRANCH'))->get();
+                $subscriptions  =   Subscription::whereHas('user')->where('referred_by', \Auth::user()->id)->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
             }
         }else{
             if(\Auth::user()->user_type == 'admin'){
-                $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+                $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
             }else{
-                $subscriptions  =   Subscription::where('status', $status)->where('referred_by', \Auth::user()->id)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+                $subscriptions  =   Subscription::where('status', $status)->where('referred_by', \Auth::user()->id)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
             }
         }
 

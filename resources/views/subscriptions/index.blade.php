@@ -123,6 +123,7 @@
                 }],
                 responsive: true,
                 searching: true,
+                ordering: false,
             });
         }
 
