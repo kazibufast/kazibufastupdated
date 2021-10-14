@@ -91,9 +91,16 @@
                             <img src="{{ asset('img/kazibu.png') }}" style="height: 100px; width: 100px; text-align: center;" alt="">
                         </td>
                         <td style="padding-left: 10px;">
+                            @if(env('DEFAULT_BRANCH') == 1)
                             <h3 style="margin-top: -40px; font-weight: bold;">KAZIBUFAST NETWORKS</h3>
                             <h5 style="margin-top: -10px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
                             <h5 style="margin-top: -10px;">Contact No: 09505358971</h5>
+                            @endif
+                            @if(env('DEFAULT_BRANCH') == 2)
+                            <h3 style="margin-top: -40px; font-weight: bold;">KAZIBUFAST NETWORKS SAN MIGUEL</h3>
+                            <h5 style="margin-top: -10px;">Address: Purok 6 Mahayag, San Miguel, Bohol</h5>
+                            <h5 style="margin-top: -10px;">Contact No: 09505358971</h5>
+                            @endif
                         </td>
                     </tr>
                     <tr>

@@ -24,9 +24,16 @@
                                     <img src="{{ asset('img/kazibu.png') }}" style="height: 60px; width: 60px; text-align: center;" alt="">
                                 </td>
                                 <td style="padding-left: 10px;">
+                                    @if(env('DEFAULT_BRANCH') == 1)
                                     <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST NETWORKS</h3>
                                     <h5 style="margin-top: -10px; font-size: 14px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
                                     <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 2)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST NETWORKS SAN MIGUEL</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Purok 6 Mahayag, San Miguel, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
@@ -124,10 +131,18 @@
                                         </td>
                                     </tr>
 
+                                    @if(env('DEFAULT BRANCH') == 1)
                                     <tr>
                                         <td style="font-size: 12px; padding:2px;">Office Address</td>
                                         <td style="font-size: 12px; padding:2px;">Max Building, Pooc Oriental, Tubigon, Bohol</td>
                                     </tr>
+                                    @endif
+                                    @if(env('DEFAULT BRANCH') == 2)
+                                    <tr>
+                                        <td style="font-size: 12px; padding:2px;">Office Address</td>
+                                        <td style="font-size: 12px; padding:2px;">Purok 6 Mahayag, San Miguel, Bohol</td>
+                                    </tr>
+                                    @endif
                                    
                                 </table>
                             </td>
