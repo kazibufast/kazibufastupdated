@@ -8,8 +8,22 @@
             <div class="box_left lms_block">
                 <h4>Tickets</h4>
             </div> 
+            <div class="box_right d-flex lms_block">
+                <div class="add_button ml-10">
+                    <a href="{{ url('tickets/create') }}" class="btn_1">Add Ticket</a>
+                </div>
+            </div> 
         </div>
 
+
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Oops!</strong> {{ session('error') }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>  
+        @endif
 
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">

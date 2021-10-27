@@ -105,6 +105,8 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
     Route::prefix('tickets')->group(function(){
         Route::get('/', [TicketController::class, 'index']);
         Route::get('view/{id}', [TicketController::class, 'view']);
+        Route::get('create', [TicketController::class, 'create']);
+        Route::post('store', [TicketController::class, 'store']);
     });
 
     Route::prefix('billing')->group(function(){
