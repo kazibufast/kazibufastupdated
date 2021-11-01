@@ -138,25 +138,25 @@ class BillingController extends Controller
 
     public function multiplePrintBilling(Request $request)
     {
-        $billings =   Billing::whereIn('id', $request->ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
-
-        return view('billing.multiple_print_billing', compact('billings'));
+        $billings   =   Billing::whereIn('id', $request->ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $counter    =   0;
+        return view('billing.multiple_print_billing', compact('billings', 'counter'));
     }
 
     public function multiplePrintAll(Request $request)
     {
         $ids        =   json_decode($request->ids);
         $billings   =   Billing::whereIn('id', $ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
-
-        return view('billing.multiple_print', compact('billings'));
+        $counter    =   0;
+        return view('billing.multiple_print', compact('billings', 'counter'));
     }
 
     public function multiplePrintBillingAll(Request $request)
     {
         $ids        =   json_decode($request->ids);
         $billings   =   Billing::whereIn('id', $ids)->where('branch_id', env('DEFAULT_BRANCH'))->get();
-
-        return view('billing.multiple_print_billing', compact('billings'));
+        $counter    =   0;
+        return view('billing.multiple_print_billing', compact('billings', 'counter'));
     }
 
     public function monthlyDues(Request $request)

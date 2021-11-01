@@ -1,6 +1,14 @@
 @extends('layouts.master')
 @section('title', 'Billing Multiple Print')
 
+@section('styles')
+<style>
+    @media print {
+  .footer {page-break-after: always;}
+}
+</style>
+@endsection
+
 @section('content')
 <div class="col-4">
     <div class="QA_section card mb-4">
@@ -16,9 +24,15 @@
     <div class="QA_section card">
         <div class="card-body">
             <div class="printableArea" style="background: #fff;">
+
                 @foreach($billings as $billing)
-                    <div style="width: 100%; height: 760px;">
-                        <table style="width: 100%; margin-top: 20px;">
+                    @php
+                        $counter++;
+                    @endphp
+
+                    
+                    <div style="width: 100%; height: 600px; @if($counter == 2) page-break-after: always; @endif">
+                        <table style="width: 100%; margin-top: 80px;">
                             <tr>
                                 <td style="text-align: right; padding-bottom: 50px; width: 40%; padding-right: 10px;">
                                     <img src="{{ asset('img/kazibu.png') }}" style="height: 60px; width: 60px; text-align: center;" alt="">
@@ -200,6 +214,12 @@
                             </table> -->
                         </div>
                     </div>
+
+                    @if($counter == 2)
+                        @php
+                            $counter = 0;
+                        @endphp
+                    @endif
                     @endforeach
                 </div>
             </div>
