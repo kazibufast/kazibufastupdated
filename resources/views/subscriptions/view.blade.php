@@ -181,7 +181,7 @@
                         <input type="date" name="end_date" class="form-control">
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary mt-3">Update</button>
+                <button type="submit" id="activateSub" class="btn btn-primary mt-3">Update</button>
             </form>
         </div>
     </div>
@@ -279,6 +279,13 @@
                 $('#activeForm').attr('hidden', true);
                 $('#activeForm input').removeAttr('required');
             }
+        });
+
+        $('#activateSub').click(function(){
+            var form = $(this).parents("form:first");
+            form.submit(function () {
+                $('#activateSub').attr('hidden', true);
+            });
         });
         
     });
