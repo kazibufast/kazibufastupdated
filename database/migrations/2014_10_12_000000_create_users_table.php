@@ -26,7 +26,7 @@ class CreateUsersTable extends Migration
             $table->string('email')->nullable()->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('status')->default(1);
+            $table->string('status')->default('active');
             $table->string('user_type')->default('client');
             $table->date('registration_date');
             $table->bigInteger('added_by')->nullable();
