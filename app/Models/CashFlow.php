@@ -12,7 +12,7 @@ class CashFlow extends Model
     
     public function transactor()
     {
-        return $this->belongsTo(User::class, 'transacted_by', 'id');
+        return $this->belongsTo(User::class, 'transacted_by', 'id')->withTrashed();
     }
     
     public function subscription()

@@ -12,7 +12,7 @@ class Commission extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function subscription()
@@ -22,7 +22,7 @@ class Commission extends Model
 
     public function adder()
     {
-        return $this->belongsTo(User::class, 'added_by', 'id');
+        return $this->belongsTo(User::class, 'added_by', 'id')->withTrashed();
     }
 
     public function branch()

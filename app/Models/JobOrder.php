@@ -17,12 +17,12 @@ class JobOrder extends Model
 
     public function activator()
     {
-        return $this->belongsTo(User::class, 'activated_by', 'id');
+        return $this->belongsTo(User::class, 'activated_by', 'id')->withTrashed();
     }
 
     public function client()
     {
-        return $this->belongsTo(User::class, 'client_id', 'id');
+        return $this->belongsTo(User::class, 'client_id', 'id')->withTrashed();
     }
 
     public function branch()

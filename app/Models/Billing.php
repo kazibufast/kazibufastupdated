@@ -17,12 +17,12 @@ class Billing extends Model
 
     public function transactor()
     {
-        return $this->belongsTo(User::class, 'transacted_by', 'id');
+        return $this->belongsTo(User::class, 'transacted_by', 'id')->withTrashed();
     }
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function plan()
