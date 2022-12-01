@@ -125,7 +125,9 @@ class SubscriptionController extends Controller
     {
         $subscription   =   Subscription::find($id);
         $subscriptiond  =   $subscription;
-        $subscriptiond->job_order->delete();
+        if($subscription->job_order){
+            $subscriptiond->job_order->delete();
+        }
         $subscription->delete();
 
         if(Billing::where('subscription_id')->get()){

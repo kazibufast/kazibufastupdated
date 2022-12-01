@@ -52,8 +52,8 @@
                     @foreach($tickets as $ticket)
                         <tr class="@if($ticket->is_read_by_staff == 0) bg-primary @endif">
                             <td class="@if($ticket->is_read_by_staff == 0) text-white @endif">{{ $ticket->ticket_number }}</td>
-                            <td class="@if($ticket->is_read_by_staff == 0) text-white @endif"><a class="@if($ticket->is_read_by_staff == 0) text-white @endif" href="{{ url('subscriptions/view', $ticket->subscription->id) }}">{{ $ticket->subscription->subscription_id }}</a></td>
-                            <td class="@if($ticket->is_read_by_staff == 0) text-white @endif">@if($ticket->subscription->user)<a  class="@if($ticket->is_read_by_staff == 0) text-white @endif" href="{{ url('clients/view', $ticket->subscription->user->id) }}">{{ $ticket->subscription->user->name }}</a>@endif</td>
+                            <td class="@if($ticket->is_read_by_staff == 0) text-white @endif"><a class="@if($ticket->is_read_by_staff == 0) text-white @endif" @if($ticket->subscription) href="{{ url('subscriptions/view', $ticket->subscription->id) }}" @endif>{{ $ticket->subscription->subscription_id }}</a></td>
+                            <td class="@if($ticket->is_read_by_staff == 0) text-white @endif">@if($ticket->subscription) @if($ticket->subscription->user)<a  class="@if($ticket->is_read_by_staff == 0) text-white @endif" href="{{ url('clients/view', $ticket->subscription->user->id) }}">{{ $ticket->subscription->user->name }}</a>@endif @endif</td>
                             <td class="@if($ticket->is_read_by_staff == 0) text-white @endif">{{ \Carbon\Carbon::parse($ticket->created_at)->format('F d, Y H:i A') }}</td>
                             <td class="@if($ticket->is_read_by_staff == 0) text-white @endif">{{ $ticket->subject }}</td>
                             <td><a href="{{ url('tickets/view', $ticket->id) }}" class="btn btn-primary text-white">View</a></td>

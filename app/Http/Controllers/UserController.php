@@ -79,6 +79,7 @@ class UserController extends Controller
         $user->password             =   \Hash::make($password_random);
         $user->status               =   'active';
         $user->user_type            =   $request->user_type;
+        $user->branch_id            =   env('DEFAULT_BRANCH');
         $user->save();
         
         $data               =   new DataHistory;
@@ -121,6 +122,7 @@ class UserController extends Controller
         $user->added_by               =   \Auth::user()->id;
         $user->password               =   \Hash::make($password_random);
         $user->user_type              =   $request->user_type;
+        $user->branch_id              =   env('DEFAULT_BRANCH');
         $user->save();
         
         $data->type                     =   'user';
