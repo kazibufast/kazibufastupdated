@@ -14,6 +14,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\JobOrderController;
 use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\TextBlastController;
 
 /*
 |--------------------------------------------------------------------------
@@ -54,6 +55,14 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
     Route::prefix('system-settings')->group(function(){
         Route::get('/', [SystemSettingController::class, 'index']);
         Route::post('update', [SystemSettingController::class, 'update']);
+    });
+
+    Route::prefix('text-blasts')->group(function () {
+        Route::get('/', [TextBlastController::class, 'index']);
+        Route::get('create', [TextBlastController::class, 'create']);
+        Route::post('store', [TextBlastController::class, 'store']);
+        Route::post('destroy/{id}', [TextBlastController::class, 'destroy']);
+        Route::post('resend/{id}', [TextBlastController::class, 'resend']);
     });
 
     Route::prefix('plans')->group(function(){

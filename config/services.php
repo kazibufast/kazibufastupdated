@@ -29,5 +29,11 @@ return [
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
+    'movider' => [
+        'api_key' => env('MOVIDER_API_KEY'),
+        'api_secret' => env('MOVIDER_API_SECRET'),
+        'from' => env('MOVIDER_FROM'),
+        'enable' => (bool) env('MOVIDER_ENABLE', false),
+    ],
 
 ];
