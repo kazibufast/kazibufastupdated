@@ -40,6 +40,7 @@
                         <th scope="col">Date</th>
                         <th scope="col">Title</th>
                         <th scope="col">Message</th>
+                        <th scope="col">Barangay</th>
                         <th scope="col">Sent</th>
                         @if(\Auth::user()->user_type == 'admin')
                         <th scope="col">Actions</th>
@@ -52,6 +53,7 @@
                         <td>{{ \Carbon\Carbon::parse($text->created_at)->format('F d, Y H:i A') }}</td>
                         <td>{{ $text->title }}</td>
                         <td>{{ $text->message }}</td>
+                        <td>{{ $text->barangay }}</td>
                         <td>{{ $text->messages->count() }} message(s)</td>
                         @if(\Auth::user()->user_type == 'admin')
                         <td>

@@ -42,8 +42,9 @@ class PastDueNotification extends Command
      */
     public function handle()
     {
-        $billing_dues   =   Billing::whereHas('subscription')
-            ->where('status', 'unpaid')
+        $billing_dues   =   Billing::whereHas('subscription', function ($query) {
+            return $query->where('status', 'active');
+        })->where('status', 'unpaid')
             ->where('due_date', Carbon::now()->subDays(40)->toDateString())
             ->get();
 

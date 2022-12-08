@@ -43,8 +43,10 @@ class BeforeDueNotification extends Command
     public function handle()
     {
         $setting    =   SystemSetting::find(1);
-        $billings   =   Billing::whereHas('subscription')
-            ->where('status', 'unpaid')
+        $billings   =
+        Billing::whereHas('subscription', function ($query) {
+            return $query->where('status', 'active');
+        })->where('status', 'unpaid')
             ->where('due_date', Carbon::now()->addDays($setting->due_date_notification)->toDateString())
             ->get();
 

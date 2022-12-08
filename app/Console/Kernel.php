@@ -51,6 +51,12 @@ class Kernel extends ConsoleKernel
                 ->withoutOverlapping()
                 ->appendOutputTo($filePath);
 
+            $schedule->command('sms:before_due')
+                ->dailyAt('1:00')
+                ->runInBackground()
+                ->withoutOverlapping()
+                ->appendOutputTo($filePath);
+
         }
     }
 

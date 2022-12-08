@@ -30,6 +30,23 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
+                    <label for="barangay">Barangay</label>
+                    <select name="barangay" id="barangay" class="form-control @error('title') is-invalid @enderror" required>
+                        <option value="" selected disabled>Select barangay</option>
+                        <option value="all" {{ old('barangay') == 'all' ? 'selected' : '' }}>All</option>
+                        @foreach($barangays as $barangay)
+                        <option value="{{ $barangay }}" {{ old('barangay') == 'all' ? 'selected' : '' }}>{{ $barangay }}</option>
+                        @endforeach
+                    </select>
+                    @error('barangay')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
                     <label for="message">Message</label>
                     <textarea name="message" id="message" class="form-control @error('message') is-invalid @enderror" rows="5" placeholder="Enter message content" required>{{ old('message') }}</textarea>
                     @error('message')

@@ -14,6 +14,7 @@ class TextBlast extends Model
         'title',
         'message',
         'branch_id',
+        'barangay',
         'added_by'
     ];
 

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 class SmsService
 {
-    public function messages(int $mobile_number, string $message)
+    public function messages(int $mobile_number,  $message)
     {
         if (config('services.movider.enable') != true) {
             return;
