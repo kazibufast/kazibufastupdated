@@ -46,6 +46,7 @@ class PastDueNotification extends Command
             return $query->where('status', 'active');
         })->where('status', 'unpaid')
             ->where('due_date', Carbon::now()->subDays(40)->toDateString())
+            ->where('branch_id', env('DEFAULT_BRANCH'))
             ->get();
 
         foreach ($billing_dues as $past) {

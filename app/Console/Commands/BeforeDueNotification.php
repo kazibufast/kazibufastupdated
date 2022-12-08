@@ -48,6 +48,7 @@ class BeforeDueNotification extends Command
             return $query->where('status', 'active');
         })->where('status', 'unpaid')
             ->where('due_date', Carbon::now()->addDays($setting->due_date_notification)->toDateString())
+            ->where('branch_id', env('DEFAULT_BRANCH'))
             ->get();
 
 

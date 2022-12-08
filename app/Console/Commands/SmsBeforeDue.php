@@ -46,6 +46,7 @@ class SmsBeforeDue extends Command
         })
             ->where('status', 'unpaid')
             ->where('due_date', Carbon::now()->addDays(5)->toDateString())
+            ->where('branch_id', env('DEFAULT_BRANCH'))
             ->get();
 
 
