@@ -65,7 +65,7 @@ class TextBlastController extends Controller
                         $branchAddress = env('BRANCH_ADDRESS');
                         $branchAssistance = env('BRANCH_ASSISTANCE');
 
-                        $message = "Hi $name! You might have missed your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                        $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
                         SendSmsJob::dispatch($mobileNumber, $message);
                     }
                 }
@@ -134,7 +134,7 @@ class TextBlastController extends Controller
                         $branchAddress = env('BRANCH_ADDRESS');
                         $branchAssistance = env('BRANCH_ASSISTANCE');
 
-                        $message = "Hi $name! You might have missed your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                        $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
                         SendSmsJob::dispatch($mobileNumber, $message);
                     }
                 }
