@@ -118,13 +118,14 @@
         <span>Tickets <span class="badge badge-pill badge-danger">{{ \App\Models\Ticket::where('is_read_by_staff', 0)->count() }}</span></span>
       </a>
     </li>
-
+    @if(env('TEXTBLAST_ENABLED'))
     <li class="">
       <a href="{{ url('text-blasts') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>Text Blast</span>
       </a>
     </li>
+    @endif
 
     <li class="">
       <a href="{{ url('announcements') }}" aria-expanded="false">
