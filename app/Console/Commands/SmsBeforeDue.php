@@ -45,8 +45,7 @@ class SmsBeforeDue extends Command
             return $query->where('status', 'active');
         })
             ->where('status', 'unpaid')
-            ->where('due_date', Carbon::now()->addDays(5)->toDateString())
-            ->where('branch_id', env('DEFAULT_BRANCH'))
+        ->where('due_date', Carbon::now()->addDays(5)->toDateString())
             ->get();
 
 
@@ -60,10 +59,54 @@ class SmsBeforeDue extends Command
                             $amountDue = number_format($billing->amount_due, 2);
                             $dueDate = Carbon::parse($billing->due_date)->format('F d, Y');
                             $accountNo = $billing->subscription->subscription_id;
-                            $branchGcashName = env('BRANCH_GCASH_NAME');
-                            $branchGcash = env('BRANCH_GCASH');
-                            $branchAddress = env('BRANCH_ADDRESS');
-                            $branchAssistance = env('BRANCH_ASSISTANCE');
+
+                            switch ($billing->branch_id) {
+                                case 1:
+                                    // TUBIGON
+                                    $branchGcashName = "BRAIEL TAPDASAN";
+                                    $branchGcash = "09505358971";
+                                    $branchAddress = "Brgy. Potohan(corner Cecile Enterprises), Tubigon";
+                                    $branchAssistance = "09505358971 or 09305401449";
+                                    break;
+                                case 2:
+                                    // SAN MIGUEL
+                                    $branchGcashName = "BRAIEL TAPDASAN";
+                                    $branchGcash = "09505358971";
+                                    $branchAddress = "Poblacion, San Miguel, Bohol";
+                                    $branchAssistance = "09469336004/09505358971";
+                                    break;
+                                case 3:
+                                    // TALIBON
+                                    $branchGcashName = "GREG NIÑO ALADEN AUZA";
+                                    $branchGcash = "09670140740";
+                                    $branchAddress = "Brgy. San Jose, Talibon, Bohol across Caltex Gas Station";
+                                    $branchAssistance = "09691112050/09636551918-Field";
+                                    break;
+                                case 4:
+                                    // GETAFE
+                                    $branchGcashName = "JUREM MASAS";
+                                    $branchGcash = "09260886074";
+                                    $branchAddress = "Poblacion(beside FCB), Getafe, Bohol";
+                                    $branchAssistance = "09204839944/09190793568";
+                                    break;
+                                case 5:
+                                    // CATIGBIAN
+                                    $branchGcashName = "BRAIEL TAPDASAN";
+                                    $branchGcash = "09505358971";
+                                    $branchAddress = "Brgy. Potohan(corner Cecile Enterprises), Tubigon";
+                                    $branchAssistance = "09505358971 or 09305401449";
+                                    break;
+                                case 6:
+                                    // CPG
+                                    $branchGcashName = "VIA OCON";
+                                    $branchGcash = "09550661490";
+                                    $branchAddress = "Brgy. San Jose Pres. CPG. Bohol";
+                                    $branchAssistance = "09691112050/09636551918";
+                                    break;
+                                default:
+                                    break;
+                            }
+                            
 
                             $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
                             SendSmsJob::dispatch($mobileNumber, $message);
