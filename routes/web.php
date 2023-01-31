@@ -13,6 +13,7 @@ use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\JobOrderController;
 use App\Http\Controllers\CommissionController;
+use App\Http\Controllers\SalesReportController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\TextBlastController;
 
@@ -142,6 +143,11 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('update/{id}', [CashFlowController::class, 'update']);
         Route::post('destroy/{id}', [CashFlowController::class, 'destroy']);
         Route::get('view/{id}', [CashFlowController::class, 'view']);
+    });
+
+    Route::prefix('reports')->group(function(){
+        Route::get('/', [SalesReportController::class, 'index']);
+        Route::post('/export', [SalesReportController::class, 'exportSalesReports']);
     });
     
     Route::prefix('announcements')->group(function(){
