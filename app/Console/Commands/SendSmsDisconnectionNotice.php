@@ -40,12 +40,12 @@ class SendSmsDisconnectionNotice extends Command
      */
     public function handle()
     {
-        $billings   =   Billing::whereHas('subscription', function ($query) {
+        $billings = Billing::whereHas('subscription', function ($query) {
             return $query->where('status', 'active');
         })
-            ->where('status', 'unpaid')
-        ->where('due_date', Carbon::now()->addDays(7)->toDateString())
-            ->get();
+        ->where('status', 'unpaid')
+        ->whereDate('due_date', Carbon::now()->subDays(7)->toDateString())
+        ->get();    
 
         foreach ($billings as $billing) {
             if ($billing->subscription) {
@@ -105,8 +105,7 @@ class SendSmsDisconnectionNotice extends Command
                                     break;
                             }
                             
-
-                            $message = "Hi $name! We want to remind you that $amountDue sum is due for the payment since $dueDate for Account $accountNo. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                            $message = "Hi $name! Please be advised that your account has been temporary suspended due to unpaid balance. Please settle immediately to continue your internet service. If payment has been made ,kindly inform us. Thank you.";
                             SendSmsJob::dispatch($mobileNumber, $message);
                         }
                     }

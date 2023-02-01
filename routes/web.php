@@ -28,7 +28,6 @@ use App\Http\Controllers\TextBlastController;
 */
 Route::prefix('/')->middleware(['auth'])->group(function(){
     Route::get('/', [HomeController::class, 'index']);
-
     Route::prefix('clients')->group(function(){
         Route::get('/', [ClientController::class, 'index']);
         Route::get('create', [ClientController::class, 'create']);
