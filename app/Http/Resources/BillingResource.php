@@ -39,7 +39,8 @@ class BillingResource extends JsonResource
             'balance_formatted'             =>  number_format($this->balance, 2),
             'original_amount_formatted'     =>  number_format($this->original_amount, 2),
             'prev_balance_formatted'        =>  number_format($this->prev_balance, 2),
-            'discount_formatted'            =>  number_format($this->discount, 2)
+            'discount_formatted'            =>  number_format($this->discount, 2),
+            'penalty_formatted'             =>  number_format($this->discount, 2)
         ];
     }
 }

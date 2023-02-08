@@ -43,10 +43,11 @@ class BillingController extends Controller
             'payment'       =>  'required',
             'payment_date'  =>  'required',
             'payment_mode'  =>  'required',
-            'discount'      =>  'required|min:0'
+            'discount'      =>  'required|min:0',
+            'penalty'       =>  'required|min:0'
         ]);
 
-        $pay                        =   Billing::find($id);
+        $pay                            =   Billing::find($id);
         if($pay->status == 'unpaid'){
             $pay1                       =   $pay;
             $subscription               =   Subscription::find($pay->subscription_id);
@@ -116,6 +117,23 @@ class BillingController extends Controller
             $cashflow->notes            =   $request->notes;
             $cashflow->branch_id        =   env('DEFAULT_BRANCH');
             $cashflow->save();
+
+            if ($request->penalty > 0.00) {
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $request->payment_date;
+                $cashflow->debit_amount     =   $request->penalty;
+                $cashflow->billing_id       =   $pay->id;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->payment_mode;
+                $cashflow->notes            =   $request->notes;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+            }
         }
 
         return redirect('billing/view/'.$pay->id)->withSuccess('Billing paid successfully.');
