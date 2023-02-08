@@ -4,6 +4,7 @@ namespace App\Exports;
 
 use App\Models\CashFlow;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromView;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithStyles;
@@ -31,12 +32,34 @@ class SalesReportExport implements FromView, ShouldAutoSize, WithStyles
                             ->where('branch_id', env('DEFAULT_BRANCH'))
                             ->orderBy('date', 'asc')
                             ->get();
-        
+
+        $adminIncomeBalance = DB::table('cash_flows')
+                            ->select('cash_flows.*', 'users.name')
+                            ->where('cash_flows.type', $this->reportsType)
+                            ->where('cash_flows.date', '>=', $this->from)
+                            ->where('cash_flows.date', '<=', $this->to)
+                            ->where('cash_flows.transacted_by', '1')
+                            ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
+                            ->orderBy('cash_flows.date', 'asc')
+                            ->sum('cash_flows.debit_amount');
+
+        $partnerIncomeBalance = DB::table('cash_flows')
+                            ->select('cash_flows.*', 'users.name')
+                            ->where('cash_flows.type', $this->reportsType)
+                            ->where('cash_flows.date', '>=', $this->from)
+                            ->where('cash_flows.date', '<=', $this->to)
+                            ->where('cash_flows.transacted_by','!=', '1')
+                            ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
+                            ->orderBy('cash_flows.date', 'asc')
+                            ->sum('cash_flows.debit_amount');
+
         return view('sales_reports.export_reports', [
             'reports' => $reports,
             'reportsType' => $this->reportsType,
             'from' => $this->from,
             'to' => $this->to,
+            'adminIncomeBalance' => $adminIncomeBalance,
+            'partnerIncomeBalance' => $partnerIncomeBalance,
         ]);
     }
 
