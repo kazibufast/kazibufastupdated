@@ -102,6 +102,13 @@
       </a>
     </li>
 
+    <li class="">
+      <a href="{{ url('reports') }}" aria-expanded="false">
+        <img src="{{ asset('img/2.svg') }}" alt="">
+        <span>Reports</span>
+      </a>
+    </li>
+
     <hr>
     @endif
 
