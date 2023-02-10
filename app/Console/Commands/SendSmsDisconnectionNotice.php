@@ -45,6 +45,7 @@ class SendSmsDisconnectionNotice extends Command
         })
         ->where('status', 'unpaid')
         ->whereDate('due_date', Carbon::now()->subDays(7)->toDateString())
+        ->where('branch_id', env('DEFAULT_BRANCH'))
         ->get();    
 
         foreach ($billings as $billing) {
