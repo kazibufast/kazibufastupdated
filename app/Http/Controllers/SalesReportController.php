@@ -19,7 +19,7 @@ class SalesReportController extends Controller
         }
 
         $reportsType =   'in';
-        $from         =   Carbon::now()->startOfYear()->toDateString();
+        $from         =   Carbon::now()->startOfMonth()->toDateString();
         $to           =   Carbon::now()->endOfMonth()->toDateString();
 
         if($request->has('reports_type') && $request->has('from') && $request->has('to')){
@@ -49,7 +49,7 @@ class SalesReportController extends Controller
         $reportsType  =   'in';
         $month        = '';
         $year         = '';
-        $from         =   Carbon::now()->startOfYear()->toDateString();
+        $from         =   Carbon::now()->startOfMonth()->toDateString();
         $to           =   Carbon::now()->endOfMonth()->toDateString();
 
         if($request->has('reports_type') && $request->has('from') && $request->has('to')){

@@ -33,33 +33,33 @@ class SalesReportExport implements FromView, ShouldAutoSize, WithStyles
                             ->orderBy('date', 'asc')
                             ->get();
 
-        $adminIncomeBalance = DB::table('cash_flows')
-                            ->select('cash_flows.*', 'users.name')
-                            ->where('cash_flows.type', $this->reportsType)
-                            ->where('cash_flows.date', '>=', $this->from)
-                            ->where('cash_flows.date', '<=', $this->to)
-                            ->where('cash_flows.transacted_by', '1')
-                            ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
-                            ->orderBy('cash_flows.date', 'asc')
-                            ->sum('cash_flows.debit_amount');
+        // $adminIncomeBalance = DB::table('cash_flows')
+        //                     ->select('cash_flows.*', 'users.name')
+        //                     ->where('cash_flows.type', $this->reportsType)
+        //                     ->where('cash_flows.date', '>=', $this->from)
+        //                     ->where('cash_flows.date', '<=', $this->to)
+        //                     ->where('cash_flows.transacted_by', '1')
+        //                     ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
+        //                     ->orderBy('cash_flows.date', 'asc')
+        //                     ->sum('cash_flows.debit_amount');
 
-        $partnerIncomeBalance = DB::table('cash_flows')
-                            ->select('cash_flows.*', 'users.name')
-                            ->where('cash_flows.type', $this->reportsType)
-                            ->where('cash_flows.date', '>=', $this->from)
-                            ->where('cash_flows.date', '<=', $this->to)
-                            ->where('cash_flows.transacted_by','!=', '1')
-                            ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
-                            ->orderBy('cash_flows.date', 'asc')
-                            ->sum('cash_flows.debit_amount');
+        // $partnerIncomeBalance = DB::table('cash_flows')
+        //                     ->select('cash_flows.*', 'users.name')
+        //                     ->where('cash_flows.type', $this->reportsType)
+        //                     ->where('cash_flows.date', '>=', $this->from)
+        //                     ->where('cash_flows.date', '<=', $this->to)
+        //                     ->where('cash_flows.transacted_by','!=', '1')
+        //                     ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
+        //                     ->orderBy('cash_flows.date', 'asc')
+        //                     ->sum('cash_flows.debit_amount');
 
-        return view('sales_reports.export_reports', [
+        return view('sales_reports.export', [
             'reports' => $reports,
             'reportsType' => $this->reportsType,
             'from' => $this->from,
             'to' => $this->to,
-            'adminIncomeBalance' => $adminIncomeBalance,
-            'partnerIncomeBalance' => $partnerIncomeBalance,
+            // 'adminIncomeBalance' => $adminIncomeBalance,
+            // 'partnerIncomeBalance' => $partnerIncomeBalance,
         ]);
     }
 

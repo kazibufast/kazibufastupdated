@@ -14,7 +14,7 @@
                         <select name="reports_type" id="reports_type" class="form-control">
                             <option value="in" {{ $reportsType == 'in' ? 'selected' : '' }}>Income</option>
                             <option value="out" {{ $reportsType == 'out' ? 'selected' : '' }}>Expenses</option>
-                            <option value="profit sharing" {{ $reportsType == 'profit sharing' ? 'selected' : '' }}>Profit Sharing</option>
+                            {{-- <option value="profit sharing" {{ $reportsType == 'profit sharing' ? 'selected' : '' }}>Profit Sharing</option> --}}
                         </select>
                     </div>
                     <div class="form-group col-md-3">
