@@ -44,9 +44,10 @@ class SmsBeforeDue extends Command
         $billings   =   Billing::whereHas('subscription', function ($query) {
             return $query->where('status', 'active');
         })
-            ->where('status', 'unpaid')
+        ->where('status', 'unpaid')
+        ->where('branch_id', env('DEFAULT_BRANCH'))
         ->where('due_date', Carbon::now()->addDays(5)->toDateString())
-            ->get();
+        ->get();
 
 
         foreach ($billings as $billing) {
