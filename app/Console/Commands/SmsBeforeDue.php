@@ -88,7 +88,7 @@ class SmsBeforeDue extends Command
                                     $branchGcashName = "JUREM MASAS";
                                     $branchGcash = "09260886074";
                                     $branchAddress = "Poblacion(beside FCB), Getafe, Bohol";
-                                    $branchAssistance = "09204839944/09190793568";
+                                    $branchAssistance = "09204839944";
                                     break;
                                 case 5:
                                     // CATIGBIAN
