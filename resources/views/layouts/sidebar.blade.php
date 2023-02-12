@@ -84,7 +84,7 @@
     <li class="">
       <a href="{{ url('billing/past-dues') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Past Dues</span>
+        <span>For Disconnection</span>
       </a>
     </li>
 
