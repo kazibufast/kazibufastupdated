@@ -58,7 +58,7 @@ class Kernel extends ConsoleKernel
                 ->appendOutputTo($filePath);
 
             $schedule->command('sms:disconnection_notice')
-                ->dailyAt('2:00')
+                ->dailyAt('1:00')
                 ->runInBackground()
                 ->withoutOverlapping()
                 ->appendOutputTo($filePath);
