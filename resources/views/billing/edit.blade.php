@@ -161,7 +161,7 @@
                     @enderror
                 </div>
             </div>
-            <div class="form-row" id="notesContainer" hidden>
+            <div class="form-row" id="notesContainer" {{ ($billing->payment_mode !== 'cash' ? '' : 'hidden') }}>
                 <div class="form-group col-md-6">
                     <label for="paymentNotes">Notes</label>
                     <input type="text" class="form-control @error('notes') is-invalid @enderror" placeholder="Enter notes" name="notes" id="paymentNotes" value="{{ old('notes', $billing->notes) }}">
@@ -185,6 +185,17 @@
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
+                    <label for="penalty">Penalty</label>
+                    <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty', $billing->penalty) }}">
+                    @error('penalty')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
                     <label for="payment">Payment</label>
                     <input type="number" min="1" class="form-control @error('payment') is-invalid @enderror" name="payment" id="payment" placeholder="Enter payment amount" value="{{ old('payment', $billing->amount_paid) }}">
                     @error('payment')
@@ -196,7 +207,7 @@
             </div>
             <h4>Balance: <span id="balance">{{ $billing->amount_due - ($billing->discount + $billing->amount_paid) }}</span></h4>
 
-            <button type="submit" id="submitPayment" class="btn btn-primary mt-3">Submit Payment</button>
+            <button type="submit" id="submitPayment" class="btn btn-primary mt-3">Update Payment</button>
         </form>
     </div>
 </div>
