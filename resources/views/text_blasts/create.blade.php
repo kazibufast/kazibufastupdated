@@ -123,8 +123,8 @@
                 if (branchName === 'All') {
                     // If "All" is selected, hide the barangay select element
                     $('#barangay').prop('disabled', true);
-                    $('#barangay').select2('close');
-                    $('#barangay').select2('data', null);
+                    // $('#barangay').select2('close');
+                    // $('#barangay').select2('data', null);
                 } else {
                     // If a branch name is selected, make an AJAX request to fetch the corresponding barangays
                     $.ajax({
