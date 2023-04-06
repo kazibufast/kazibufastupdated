@@ -2,25 +2,26 @@
 @section('title', 'Create New Message')
 
 @section('content')
-<div class="col-12">
-    <div class="QA_section">
-        <div class="white_box_tittle list_header">
-            <h4>New Message Form</h4>
-        </div>
-        <div style="margin-bottom: 15px;">
-            <span style="color: red; font-weight: 700; font-size: 11px;">NOTE: Messages are auto-generated based on your selected title</span>
-        </div>
-        @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show col-md-6" role="alert">
-            <strong>Oops!</strong> {{ session('error') }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        @endif
-        <form method="POST" action="{{ url('text-blasts/store') }}" class="mb-5">
-            @csrf
-            {{-- <div class="form-row">
+    <div class="col-12">
+        <div class="QA_section">
+            <div class="white_box_tittle list_header">
+                <h4>New Message Form</h4>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <span style="color: red; font-weight: 700; font-size: 11px;">NOTE: Messages are auto-generated based on your
+                    selected title</span>
+            </div>
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show col-md-6" role="alert">
+                    <strong>Oops!</strong> {{ session('error') }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            @endif
+            <form method="POST" action="{{ url('text-blasts/store') }}" class="mb-5">
+                @csrf
+                {{-- <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="title">Title</label>
                     <input type="text" class="form-control @error('title') is-invalid @enderror" name="title" id="title" value="{{ old('title') }}" placeholder="Enter message title" required>
@@ -31,58 +32,66 @@
                     @enderror
                 </div>
             </div> --}}
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="title">Title</label>
-                    <select name="title" id="title" class="form-control @error('title') is-invalid @enderror" required>
-                        <option value="" selected disabled>Select Title</option>
-                        <option value="Fiber Break Advisory" {{ old('title') == 'Fiber Break Advisory' ? 'selected' : '' }}>Fiber Break Advisory</option>
-                        <option value="High Power Loss Advisory" {{ old('title') == 'High Power Loss Advisory' ? 'selected' : '' }}>High Power Loss Advisory</option>
-                        <option value="Server Maintenance" {{ old('title') == 'Server Maintenance' ? 'selected' : '' }}>Server Maintenance</option>
-                        <option value="Disconnection Notice" {{ old('title') == 'Disconnection Notice' ? 'selected' : '' }}>Disconnection Notice</option>
-                    </select>
-                    @error('title')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="title">Title</label>
+                        <select name="title" id="title" class="form-control @error('title') is-invalid @enderror"
+                            required>
+                            <option value="" selected disabled>Select Title</option>
+                            <option value="Fiber Break Advisory"
+                                {{ old('title') == 'Fiber Break Advisory' ? 'selected' : '' }}>Fiber Break Advisory</option>
+                            <option value="High Power Loss Advisory"
+                                {{ old('title') == 'High Power Loss Advisory' ? 'selected' : '' }}>High Power Loss Advisory
+                            </option>
+                            <option value="Server Maintenance" {{ old('title') == 'Server Maintenance' ? 'selected' : '' }}>
+                                Server Maintenance</option>
+                            <option value="Disconnection Notice"
+                                {{ old('title') == 'Disconnection Notice' ? 'selected' : '' }}>Disconnection Notice</option>
+                        </select>
+
+                        @error('title')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="branch">Branch</label>
-                    <select name="branch" id="branch" class="form-control @error('branch') is-invalid @enderror" required>
-                        <option value="" selected disabled>Select Branch</option>
-                        <option value="all" {{ old('branch') == 'all' ? 'selected' : '' }}>All</option>
-                        @foreach($branches as $branch)
-                            <option value="{{ $branch->id }}" {{ old('branch') == $branch->id ? 'selected' : '' }}>{{ $branch->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('branch')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="branch">Branch</label>
+                        <select name="branch" id="branch"
+                            class="form-control select2 @error('branch') is-invalid @enderror" required>
+                            <option value="" selected disabled>Select Branch</option>
+                            <option value="All" {{ old('branch') == 'All' ? 'selected' : '' }}>All</option>
+                            @foreach ($branches as $branch)
+                                <option value="{{ $branch->id }}" {{ old('branch') == $branch->id ? 'selected' : '' }}>
+                                    {{ $branch->name }}</option>
+                            @endforeach
+                        </select>
+
+                        @error('branch')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="barangay">Barangay</label>
-                    <select name="barangay" id="barangay" class="form-control @error('title') is-invalid @enderror" required>
-                        <option value="" selected disabled>Select barangay</option>
-                        <option value="all" {{ old('barangay') == 'all' ? 'selected' : '' }}>All</option>
-                        @foreach($barangays as $barangay)
-                            <option value="{{ $barangay }}" {{ old('barangay') == $barangay ? 'selected' : '' }}>{{ $barangay }}</option>
-                        @endforeach
-                    </select>
-                    @error('barangay')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="barangay">Barangay</label>
+                        <select name="barangay" id="barangay"
+                            class="form-control select2 @error('barangay') is-invalid @enderror" required>
+                            <option value="" selected disabled>Select barangay</option>
+                        </select>
+
+                        @error('barangay')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div>
-            {{-- <div class="form-row">
+                {{-- <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="message">Message</label>
                     <textarea name="message" id="message" class="form-control @error('message') is-invalid @enderror" rows="5" placeholder="Enter message content" required>{{ old('message') }}</textarea>
@@ -94,15 +103,58 @@
                 </div>
             </div> --}}
 
-            <a href="{{ url('text-blasts') }}" class="btn btn-secondary mt-3">Cancel</a>
-            <button type="submit" class="btn btn-primary mt-3">Save and Send</button>
-        </form>
+                <a href="{{ url('text-blasts') }}" class="btn btn-secondary mt-3">Cancel</a>
+                <button type="submit" class="btn btn-primary mt-3">Save and Send</button>
+            </form>
+        </div>
     </div>
-</div>
 @endsection
 
 @section('scripts')
-<script>
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2 for branch select element
+            $('#branch').select2();
+            // Bind an event listener to the branch select element
+            $('#branch').on('select2:select', function(e) {
+                var branchName = e.params.data.text;
+                var branchId = e.params.data.id;
+                // Make an AJAX request to fetch the barangays for the selected branch
+                if (branchName === 'All') {
+                    // If "All" is selected, hide the barangay select element
+                    $('#barangay').prop('disabled', true);
+                    // $('#barangay').select2('close');
+                    // $('#barangay').select2('data', null);
+                } else {
+                    // If a branch name is selected, make an AJAX request to fetch the corresponding barangays
+                    $.ajax({
+                        type: "GET",
+                        url: "/text-blasts/get-barangays/"+ branchId,
+                        success: function(response) {
+                            var barangays = response.barangays;
+                            // Map the barangays array to an array of barangay names
+                            var barangayNames = $.map(barangays, function (barangay) {
+                                 return barangay.barangay;
+                            });
 
-</script>
+                            // Prepend an "All" option to the list of barangays if there are barangays
+                            if (barangayNames.length > 0) {
+                                barangayNames.unshift("All");
+                            }
+
+                            // Populate the select2 dropdown with the barangay names
+                            $('#barangay').empty();
+                            $.each(barangayNames, function (index, value) {
+                                $('#barangay').append('<option value="' + value + '">' + value + '</option>');
+                            });
+
+                            // Refresh the select2 dropdown
+                            $('#barangay').prop('disabled', false);
+                            $('#barangay').trigger('change');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
 @endsection

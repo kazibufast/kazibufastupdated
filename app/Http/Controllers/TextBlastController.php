@@ -13,6 +13,7 @@ use App\Models\Billing;
 use App\Models\Branch;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use MyCLabs\Enum\Enum;
 
 class TextBlastController extends Controller
@@ -25,19 +26,17 @@ class TextBlastController extends Controller
 
     public function create()
     {
-        // $branches = DB::table('branches')->select('name')->orderBy('name', 'asc')->pluck('name');
         $branches = Branch::orderBy('name', 'asc')->get();
-        $barangays = DB::table('users')->select('barangay')->whereNotNull('barangay')->groupBy('barangay')->orderBy('barangay', 'asc')->pluck('barangay');
-        // $barangays = DB::table('users')->select('barangay')->whereNotNull('barangay')->where('branch_id', env('DEFAULT_BRANCH'))->groupBy('barangay')->pluck('barangay');
-        return view('text_blasts.create', compact('branches','barangays'));
+
+        return view('text_blasts.create', compact('branches'));
     }
 
     public function store(Request $request)
     {
         $this->validate($request, [
-            'title' =>  'required',
-            'branch' =>  'required',
-            'barangay' =>  'required',
+            'title' =>  'required|string',
+            'branch' =>  'required|string',
+            'barangay' =>  'nullable|string',
         ]);
 
         $message = "";
@@ -55,13 +54,13 @@ class TextBlastController extends Controller
             $textBlast->added_by = auth()->user()->id;
             $textBlast->save();
 
-            if ($request->branch == 'all') {
+            if ($request->branch == 'All') {
                 $users = User::whereHas('subscriptions', function ($query) {
                     return $query->where('status', 'active');
                 })->get();
             } else {
 
-                if ($request->barangay == 'all') {
+                if ($request->barangay == 'All') {
                     $users = User::whereHas('subscriptions', function ($query) {
                         return $query->where('status', 'active');
                     })->where('branch_id', $request->branch)->get();
@@ -100,13 +99,13 @@ class TextBlastController extends Controller
             $textBlast->added_by = auth()->user()->id;
             $textBlast->save();
 
-            if ($request->branch == 'all') {
+            if ($request->branch == 'All') {
                 $users = User::whereHas('subscriptions', function ($query) {
                     return $query->where('status', 'active');
                 })->get();
             } else {
 
-                if ($request->barangay == 'all') {
+                if ($request->barangay == 'All') {
                     $users = User::whereHas('subscriptions', function ($query) {
                         return $query->where('status', 'active');
                     })->where('branch_id', $request->branch)->get();
@@ -145,13 +144,13 @@ class TextBlastController extends Controller
             $textBlast->added_by = auth()->user()->id;
             $textBlast->save();
 
-            if ($request->branch == 'all') {
+            if ($request->branch == 'All') {
                 $users = User::whereHas('subscriptions', function ($query) {
                     return $query->where('status', 'active');
                 })->get();
             } else {
 
-                if ($request->barangay == 'all') {
+                if ($request->barangay == 'All') {
                     $users = User::whereHas('subscriptions', function ($query) {
                         return $query->where('status', 'active');
                     })->where('branch_id', $request->branch)->get();
@@ -184,13 +183,13 @@ class TextBlastController extends Controller
                 return $query->where('status', 'active');
             })
             ->whereHas('user', function ($query) use ($request) {
-                $query->when($request->barangay !== 'all', function($a) use ($request) {
+                $query->when($request->barangay !== 'All', function($a) use ($request) {
                     return $a->where('barangay', $request->barangay);
                 });
             })
             ->where('status', 'unpaid')
             ->whereDate('due_date', '<', Carbon::now()->subDays(7)->toDateString())
-            ->when($request->branch !== 'all', function ($query) use ($request) {
+            ->when($request->branch !== 'All', function ($query) use ($request) {
                 return $query->where('branch_id', $request->branch);
             })
             ->get();   
@@ -353,7 +352,7 @@ class TextBlastController extends Controller
             $users = User::whereHas('subscriptions', function ($query) {
                 return $query->where('status', 'active');
             })->where('branch_id', env('DEFAULT_BRANCH'))->get();
-            if ($textBlast->barangay == 'all') {
+            if ($textBlast->barangay == 'All') {
                 $users = User::whereHas('subscriptions', function ($query) {
                     return $query->where('status', 'active');
                 })->where('branch_id', env('DEFAULT_BRANCH'))->get();
@@ -377,5 +376,27 @@ class TextBlastController extends Controller
 
 
         return response()->json(['message' => 'deleted sms']);
+    }
+
+    public function getBarangays($branchId)
+    {
+        if (!$branchId) {
+
+            abort(404);
+
+        } else {
+            // $barangays = User::where('branch_id', $branchId)
+            //                 ->whereNotNull('barangay')
+            //                 ->get('');
+            $barangays = DB::table('users')
+                            ->select('barangay')
+                            ->where('branch_id', $branchId)
+                            ->whereNotNull('barangay')
+                            ->groupBy('barangay')
+                            ->get();
+
+            return ['barangays' => $barangays->toArray()];
+            // return response()->json($barangays);
+        }
     }
 }

@@ -63,6 +63,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::post('store', [TextBlastController::class, 'store']);
         Route::post('destroy/{id}', [TextBlastController::class, 'destroy']);
         Route::post('resend/{id}', [TextBlastController::class, 'resend']);
+        Route::get('/get-barangays/{id?}', [TextBlastController::class, 'getBarangays']);
     });
 
     Route::prefix('plans')->group(function(){
