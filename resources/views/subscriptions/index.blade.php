@@ -86,7 +86,7 @@
                                         @if($subscription->status == 'for-approval')
                                         <a class="dropdown-item btnApprove" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Approve Subscription</a>
                                         @endif
-                                        @if($subscription->has_payment == 0)
+                                        @if($subscription->has_payment == 0 && auth()->user()->user_type == "admin" && env("DEFAULT_BRANCH") == 1)
                                             <a class="dropdown-item btnDelete" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
                                         @endif
                                     </div>
