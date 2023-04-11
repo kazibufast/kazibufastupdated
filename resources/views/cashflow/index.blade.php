@@ -77,8 +77,10 @@
                                     </button>
                                     <div class="dropdown-menu">
                                         <a class="dropdown-item" href="{{ url('cashflow/view', $cashflow->id) }}">View</a>
-                                        <a class="dropdown-item" href="{{ url('cashflow/edit', $cashflow->id) }}">Edit</a>
-                                        <a class="dropdown-item btnDelete" data-id="{{ $cashflow->id }}" data-name="{{ $cashflow->details }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
+                                        @if (env("DEFAULT_BRANCH") == 1 && auth()->user()->user_type == "admin")
+                                            <a class="dropdown-item" href="{{ url('cashflow/edit', $cashflow->id) }}">Edit</a>
+                                            <a class="dropdown-item btnDelete" data-id="{{ $cashflow->id }}" data-name="{{ $cashflow->details }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
