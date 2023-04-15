@@ -246,7 +246,7 @@
                                     <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
                                     @endif
                                 @endif
-                                <button class="btn btn-secondary btn-sm round" id="demo" onclick="copyToClipboard(document.getElementById('demo').getAttribute('data-url'))" data-url="{{ url('billing-statement', encrypt($bill->id)) }}">Get Link</button>
+                                <button class="btn btn-secondary btn-sm round" id="demo{{ $bill->id }}" onclick="copyToClipboard(document.getElementById('demo{{ $bill->id }}').getAttribute('data-url'))" data-url="{{ url('billing-statement', encrypt($bill->id)) }}">Get Link</button>
                             </td>
                         @endif
                     </tr>

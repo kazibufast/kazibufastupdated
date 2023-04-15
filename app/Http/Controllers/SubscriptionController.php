@@ -117,7 +117,7 @@ class SubscriptionController extends Controller
             $prev_bal           =   $next ? $next->prev_balance : 0;
             $total_due          =   $next ? $next->amount_due : 0;
         }
-
+        
         return view('subscriptions.view', compact('subscription', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due'));
     }
 
