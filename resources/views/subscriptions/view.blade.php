@@ -223,7 +223,8 @@
             <tbody>
                 @foreach($subscription->billing as $k => $bill)
                     <tr>
-                        <td>{{ ++$k }}</td>
+                        {{-- <td>{{ ++$k }}</td> --}}
+                        <td>{{ $bill->id }}</td>
                         <td>{{ \Carbon\Carbon::parse($bill->due_date)->format('F d, Y') }}</td>
                         <td>{{ $bill->payment_date ? \Carbon\Carbon::parse($bill->payment_date)->format('F d, Y') : '' }}</td>
                         <td>{{ number_format($bill->amount_due, 2) }}</td>
@@ -246,7 +247,7 @@
                                     <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
                                     @endif
                                 @endif
-                                <button class="btn btn-secondary btn-sm round" id="demo" onclick="copyToClipboard(document.getElementById('demo').getAttribute('data-url'))" data-url="{{ url('billing-statement', encrypt($bill->id)) }}">Get Link</button>
+                                <button class="btn btn-secondary btn-sm round" id="demo{{ $bill->id }}" onclick="copyToClipboard(document.getElementById('demo{{ $bill->id }}').getAttribute('data-url'))" data-url="{{ url('billing-statement', encrypt($bill->id)) }}">Get Link</button>
                             </td>
                         @endif
                     </tr>
