@@ -223,8 +223,7 @@
             <tbody>
                 @foreach($subscription->billing as $k => $bill)
                     <tr>
-                        {{-- <td>{{ ++$k }}</td> --}}
-                        <td>{{ $bill->id }}</td>
+                        <td>{{ ++$k }}</td>
                         <td>{{ \Carbon\Carbon::parse($bill->due_date)->format('F d, Y') }}</td>
                         <td>{{ $bill->payment_date ? \Carbon\Carbon::parse($bill->payment_date)->format('F d, Y') : '' }}</td>
                         <td>{{ number_format($bill->amount_due, 2) }}</td>
