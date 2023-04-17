@@ -186,7 +186,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="penalty">Penalty</label>
-                    <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty', 0) }}">
+                    <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty',(today()->diffInDays($billing->due_date) >= 8 && strtotime($billing->due_date) <= strtotime('today') ? '100' : '0')) }}" readonly>
                     @error('penalty')
                     <div class="invalid-feedback">
                         {{ $message }}
@@ -205,7 +205,7 @@
                     @enderror
                 </div>
             </div>
-            <h4>Balance: <span id="balance">{{ $billing->amount_due }}</span></h4>
+            <h4>Balance: <span id="balance">{{ (today()->diffInDays($billing->due_date) >= 8  && strtotime($billing->due_date) <= strtotime('today') ? $billing->amount_due + 100 : $billing->amount_due) }}</span></h4>
 
             <button type="submit" id="submitPayment" class="btn btn-primary mt-3">Submit Payment</button>
         </form>
@@ -220,6 +220,7 @@
         var amount_due  =   {!! $billing->amount_due !!};
         var payment     =   0;
         var discount    =   0;
+        var penalty     =   $("#penalty").val();
 
         $('#payment').on('keyup keydown', function(){
             payment = $(this).val();
@@ -228,7 +229,7 @@
                 payment = 0;
             }
 
-            var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+            var balance = (parseFloat(amount_due) + parseFloat(penalty)) - (parseFloat(payment) + parseFloat(discount));
 
             if(payment.length < 1 && discount.length < 1){
                 balance = amount_due;
@@ -250,7 +251,7 @@
                 discount = 0;
             }
 
-            var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+            var balance = (parseFloat(amount_due) + parseFloat(penalty)) - (parseFloat(payment) + parseFloat(discount));
 
             if(payment.length < 1 && discount.length < 1){
                 balance = amount_due;

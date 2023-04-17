@@ -48,16 +48,38 @@ class BillingController extends Controller
         ]);
 
         $pay                            =   Billing::find($id);
+        
         if($pay->status == 'unpaid'){
             $pay1                       =   $pay;
             $subscription               =   Subscription::find($pay->subscription_id);
-    
-            $balance                    =   $pay->amount_due - ($request->payment + $request->discount);
+
+            if ($request->penalty > 0.00 && $pay->is_penalty_paid == false) {
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $request->payment_date;
+                $cashflow->debit_amount     =   $request->penalty;
+                $cashflow->billing_id       =   $pay->id;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->payment_mode;
+                $cashflow->notes            =   $request->notes;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+            }
+
+            $partial_balance            =   $request->payment - $request->penalty;
+            $balance                    =   $pay->amount_due - ($partial_balance + $request->discount);
             $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
     
             $pay->amount_paid           =   $request->payment;
             $pay->discount              =   $request->discount;
             $pay->penalty               =   $request->penalty;
+            if ($request->payment >= 100 && $request->penalty > 0.00 && $pay->is_penalty_paid == false) {
+                $pay->is_penalty_paid   = 1;
+            }
             $pay->payment_date          =   $request->payment_date;
             $pay->status                =   'paid';
             $pay->transacted_by         =   \Auth::user()->id;
@@ -110,7 +132,7 @@ class BillingController extends Controller
             $cashflow->type             =   'in';
             $cashflow->reference_number =   strtoupper(Str::random(10));
             $cashflow->date             =   $request->payment_date;
-            $cashflow->debit_amount     =   $request->payment;
+            $cashflow->debit_amount     =   $partial_balance;
             $cashflow->billing_id       =   $pay->id;
             $cashflow->subscription_id  =   $subscription->id;
             $cashflow->user_id          =   $subscription->user->id;
@@ -118,23 +140,6 @@ class BillingController extends Controller
             $cashflow->notes            =   $request->notes;
             $cashflow->branch_id        =   env('DEFAULT_BRANCH');
             $cashflow->save();
-
-            if ($request->penalty > 0.00) {
-                $cashflow                   =   new CashFlow;
-                $cashflow->transacted_by    =   \Auth::user()->id;
-                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
-                $cashflow->type             =   'in';
-                $cashflow->reference_number =   strtoupper(Str::random(10));
-                $cashflow->date             =   $request->payment_date;
-                $cashflow->debit_amount     =   $request->penalty;
-                $cashflow->billing_id       =   $pay->id;
-                $cashflow->subscription_id  =   $subscription->id;
-                $cashflow->user_id          =   $subscription->user->id;
-                $cashflow->payment_mode     =   $request->payment_mode;
-                $cashflow->notes            =   $request->notes;
-                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
-                $cashflow->save();
-            }
         }
 
         return redirect('billing/view/'.$pay->id)->withSuccess('Billing paid successfully.');
