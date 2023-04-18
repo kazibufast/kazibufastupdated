@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Jobs\SendSmsJob;
+use App\Models\Billing;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
