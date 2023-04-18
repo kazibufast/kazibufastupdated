@@ -40,14 +40,15 @@ class SendSmsOnDueDate extends Command
      */
     public function handle()
     {
-        $billings   =   Billing::whereHas('subscription', function ($query) {
+        $billings = Billing::whereHas('subscription', function ($query) {
             return $query->where('status', 'active');
         })
         ->where('status', 'unpaid')
         ->where('branch_id', env('DEFAULT_BRANCH'))
-        ->where('due_date', Carbon::now()->addDays(5)->toDateString())
+        ->where('due_date', Carbon::now()->toDateString())
         ->get();
 
+        info($billings);
 
         foreach ($billings as $billing) {
             if ($billing->subscription) {
