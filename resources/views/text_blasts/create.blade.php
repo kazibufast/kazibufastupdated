@@ -38,6 +38,7 @@
                         <select name="title" id="title" class="form-control @error('title') is-invalid @enderror" required>
                             <option value="" selected disabled>Select Title</option>
                             <option value="Fiber Break Advisory" {{ old('title') == 'Fiber Break Advisory' ? 'selected' : '' }}>Fiber Break Advisory</option>
+                            <option value="High Latency Main ISP Advisory" {{ old('title') == 'High Latency Main ISP Advisory' ? 'selected' : '' }}>High Latency Main ISP Advisory</option>
                             <option value="High Power Loss Advisory" {{ old('title') == 'High Power Loss Advisory' ? 'selected' : '' }}>High Power Loss Advisory</option>
                             <option value="Server Maintenance" {{ old('title') == 'Server Maintenance' ? 'selected' : '' }}> Server Maintenance</option>
                             <option value="Disconnection Notice" {{ old('title') == 'Disconnection Notice' ? 'selected' : '' }}>Disconnection Notice</option>
@@ -157,13 +158,16 @@
                 // Set the text in the textarea based on the selected value
                 if (title === 'Fiber Break Advisory') {
                     $('#message').prop('disabled', false);
-                    $('#message').val("A fiber break occurs in your area. Sorry for the inconvenience it may cause.\nWe will do our best to restore your internet as soon as possible. High latency main ISP advisory: Our system detected a high latency with our main ISP, in this case some have experience intermittent or no internet connection. We are currently using our back up ISP.");
+                    $('#message').val("A fiber break occurs in your area. Sorry for the inconvenience it may cause.\nWe will do our best to restore your internet as soon as possible.");
+                } else if (title === 'High Latency Main ISP Advisory') {
+                    $('#message').prop('disabled', false);
+                    $('#message').val('High latency main ISP advisory:\nOur system detected a high latency with our main ISP, in this case some have experience intermittent or no internet connection. We are currently using our back up ISP.');
                 } else if (title === 'High Power Loss Advisory') {
                     $('#message').prop('disabled', false);
                     $('#message').val('Our system detected a high loss of power optical in your area, in this case some have experience intermittent or no internet connection. Our field tech will conduct line checking.');
                 } else if (title === 'Server Maintenance') {
                     $('#message').prop('disabled', false);
-                    $('#message').val('We are conducting a server maintenance update. With this update you might experience intermittent or no internet connection. We are working our best to provide our valued clients a more seamless internet experience. Thank you!');
+                    $('#message').val('We are conducting a server maintenance update at "Date and Time". With this update you might experience intermittent or no internet connection. We are working our best to provide our valued clients a more seamless internet experience. Thank you!');
                 } else if (title == "Disconnection Notice") {
                     $('#message').prop('disabled', true);
                     $('#message').val('');

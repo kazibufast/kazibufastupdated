@@ -41,7 +41,7 @@ class TextBlastController extends Controller
 
         $message = "";
 
-        if (in_array($request->title, [TextBlastTitleType::FiberBreakAdvisory, TextBlastTitleType::HighPowerLossAdvisory, TextBlastTitleType::ServerMaintenance])) {
+        if (in_array($request->title, [TextBlastTitleType::FiberBreakAdvisory, TextBlastTitleType::HighLatencyMainISPAdvisory, TextBlastTitleType::HighPowerLossAdvisory, TextBlastTitleType::ServerMaintenance])) {
             $textBlast = new TextBlast;
             $textBlast->title = $request->title;
             $textBlast->message = $request->message;
