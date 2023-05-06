@@ -91,18 +91,17 @@
                         @enderror
                     </div>
                 </div>
-                {{-- <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="message">Message</label>
-                    <textarea name="message" id="message" class="form-control @error('message') is-invalid @enderror" rows="5" placeholder="Enter message content" required>{{ old('message') }}</textarea>
-                    @error('message')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="message">Message</label>
+                        <textarea name="message" id="message" class="form-control @error('message') is-invalid @enderror" rows="5" placeholder="Enter message content" required>{{ old('message') }}</textarea>
+                        @error('message')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div> --}}
-
                 <a href="{{ url('text-blasts') }}" class="btn btn-secondary mt-3">Cancel</a>
                 <button type="submit" class="btn btn-primary mt-3">Save and Send</button>
             </form>
