@@ -7,10 +7,10 @@
             <div class="white_box_tittle list_header">
                 <h4>New Message Form</h4>
             </div>
-            <div style="margin-bottom: 15px;">
+            {{-- <div style="margin-bottom: 15px;">
                 <span style="color: red; font-weight: 700; font-size: 11px;">NOTE: Messages are auto-generated based on your
                     selected title</span>
-            </div>
+            </div> --}}
             @if (session('error'))
                 <div class="alert alert-danger alert-dismissible fade show col-md-6" role="alert">
                     <strong>Oops!</strong> {{ session('error') }}
@@ -35,18 +35,13 @@
                 <div class="form-row">
                     <div class="form-group col-md-6">
                         <label for="title">Title</label>
-                        <select name="title" id="title" class="form-control @error('title') is-invalid @enderror"
-                            required>
+                        <select name="title" id="title" class="form-control @error('title') is-invalid @enderror" required>
                             <option value="" selected disabled>Select Title</option>
-                            <option value="Fiber Break Advisory"
-                                {{ old('title') == 'Fiber Break Advisory' ? 'selected' : '' }}>Fiber Break Advisory</option>
-                            <option value="High Power Loss Advisory"
-                                {{ old('title') == 'High Power Loss Advisory' ? 'selected' : '' }}>High Power Loss Advisory
-                            </option>
-                            <option value="Server Maintenance" {{ old('title') == 'Server Maintenance' ? 'selected' : '' }}>
-                                Server Maintenance</option>
-                            <option value="Disconnection Notice"
-                                {{ old('title') == 'Disconnection Notice' ? 'selected' : '' }}>Disconnection Notice</option>
+                            <option value="Fiber Break Advisory" {{ old('title') == 'Fiber Break Advisory' ? 'selected' : '' }}>Fiber Break Advisory</option>
+                            <option value="High Power Loss Advisory" {{ old('title') == 'High Power Loss Advisory' ? 'selected' : '' }}>High Power Loss Advisory</option>
+                            <option value="Server Maintenance" {{ old('title') == 'Server Maintenance' ? 'selected' : '' }}> Server Maintenance</option>
+                            <option value="Disconnection Notice" {{ old('title') == 'Disconnection Notice' ? 'selected' : '' }}>Disconnection Notice</option>
+                            <option value="Others" {{ old('title') == 'Others' ? 'selected' : '' }}>Others</option>
                         </select>
 
                         @error('title')
@@ -91,17 +86,17 @@
                         @enderror
                     </div>
                 </div>
-                {{-- <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="message">Message</label>
-                    <textarea name="message" id="message" class="form-control @error('message') is-invalid @enderror" rows="5" placeholder="Enter message content" required>{{ old('message') }}</textarea>
-                    @error('message')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="message">Message</label>
+                        <textarea name="message" id="message" class="form-control @error('message') is-invalid @enderror" rows="5" placeholder="Enter message content" required>{{ old('message') }}</textarea>
+                        @error('message')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
                 </div>
-            </div> --}}
 
                 <a href="{{ url('text-blasts') }}" class="btn btn-secondary mt-3">Cancel</a>
                 <button type="submit" class="btn btn-primary mt-3">Save and Send</button>
@@ -153,6 +148,28 @@
                             $('#barangay').trigger('change');
                         }
                     });
+                }
+            });
+
+            $('#title').change(function() {
+                // Get the selected value
+                var title = $(this).val();
+                // Set the text in the textarea based on the selected value
+                if (title === 'Fiber Break Advisory') {
+                    $('#message').prop('disabled', false);
+                    $('#message').val("A fiber break occurs in your area. Sorry for the inconvenience it may cause.\nWe will do our best to restore your internet as soon as possible. High latency main ISP advisory: Our system detected a high latency with our main ISP, in this case some have experience intermittent or no internet connection. We are currently using our back up ISP.");
+                } else if (title === 'High Power Loss Advisory') {
+                    $('#message').prop('disabled', false);
+                    $('#message').val('Our system detected a high loss of power optical in your area, in this case some have experience intermittent or no internet connection. Our field tech will conduct line checking.');
+                } else if (title === 'Server Maintenance') {
+                    $('#message').prop('disabled', false);
+                    $('#message').val('We are conducting a server maintenance update. With this update you might experience intermittent or no internet connection. We are working our best to provide our valued clients a more seamless internet experience. Thank you!');
+                } else if (title == "Disconnection Notice") {
+                    $('#message').prop('disabled', true);
+                    $('#message').val('');
+                } else {
+                    $('#message').prop('disabled', false);
+                    $('#message').val('');
                 }
             });
         });
