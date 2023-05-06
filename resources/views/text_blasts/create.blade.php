@@ -161,7 +161,7 @@
                     $('#message').val("A fiber break occurs in your area. Sorry for the inconvenience it may cause.\nWe will do our best to restore your internet as soon as possible.");
                 } else if (title === 'High Latency Main ISP Advisory') {
                     $('#message').prop('disabled', false);
-                    $('#message').val('High latency main ISP advisory:\nOur system detected a high latency with our main ISP, in this case some have experience intermittent or no internet connection. We are currently using our back up ISP.');
+                    $('#message').val('Our system detected a high latency with our main ISP, in this case some have experience intermittent or no internet connection. We are currently using our back up ISP.');
                 } else if (title === 'High Power Loss Advisory') {
                     $('#message').prop('disabled', false);
                     $('#message').val('Our system detected a high loss of power optical in your area, in this case some have experience intermittent or no internet connection. Our field tech will conduct line checking.');
