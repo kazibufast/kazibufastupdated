@@ -118,6 +118,20 @@ class SmsBeforeDue extends Command
                                     $branchAddress = "Poblacion Sur, Carmen, Bohol";
                                     $branchAssistance = "09104626865";
                                     break;
+                                case 9:
+                                    // Trinidad
+                                    $branchGcashName = "Remberto Austria";
+                                    $branchGcash = "09277305060";
+                                    $branchAddress = "Sitio Tawid, Poblacion, Trinidad, Bohol";
+                                    $branchAssistance = "09194384068";
+                                    break;
+                                case 10:
+                                    // Dauis
+                                    $branchGcashName = "Mechelle Aparece";
+                                    $branchGcash = "09097492028";
+                                    $branchAddress = "Songculan, Dauis, Bohol";
+                                    $branchAssistance = "09097492028";
+                                    break;
                                 default:
                                     break;
                             }
