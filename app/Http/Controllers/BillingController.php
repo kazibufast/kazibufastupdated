@@ -71,7 +71,7 @@ class BillingController extends Controller
             }
 
             $partial_balance            =   $request->payment - $request->penalty;
-            $balance                    =   $pay->amount_due - ($partial_balance - $request->discount);
+            $balance                    =   $pay->amount_due - ($partial_balance + $request->discount);
             $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
     
             $pay->amount_paid           =   $request->payment;
