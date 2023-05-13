@@ -90,12 +90,12 @@ class BillingController extends Controller
             $pay->save();
 
 
-            $nextBillingAmountDue = 0;
-            $exceedPaidAmount = 0;
+            // $nextBillingAmountDue = 0;
+            // $exceedPaidAmount = 0;
 
-            if ($request->penalty > 0.00) {
-                $nextBillingAmountDue = 
-            }
+            // if ($request->penalty > 0.00) {
+            //     $nextBillingAmountDue = 
+            // }
             
             $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
 
