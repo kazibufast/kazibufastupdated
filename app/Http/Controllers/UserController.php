@@ -15,7 +15,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users    =   User::where('user_type', '!=','client')->get();
+        $users    =   User::where('user_type', '!=','client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('users.index', compact('users'));
     }

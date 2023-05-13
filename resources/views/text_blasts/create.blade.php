@@ -98,7 +98,6 @@
                         @enderror
                     </div>
                 </div>
-
                 <a href="{{ url('text-blasts') }}" class="btn btn-secondary mt-3">Cancel</a>
                 <button type="submit" class="btn btn-primary mt-3">Save and Send</button>
             </form>
@@ -130,7 +129,7 @@
                             var barangays = response.barangays;
                             // Map the barangays array to an array of barangay names
                             var barangayNames = $.map(barangays, function (barangay) {
-                                 return barangay.barangay;
+                                return barangay.barangay;
                             });
 
                             // Prepend an "All" option to the list of barangays if there are barangays

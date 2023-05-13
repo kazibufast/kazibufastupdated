@@ -71,7 +71,7 @@ class BillingController extends Controller
             }
 
             $partial_balance            =   $request->payment - $request->penalty;
-            $balance                    =   $pay->amount_due - ($partial_balance + $request->discount);
+            $balance                    =   $pay->amount_due - ($partial_balance - $request->discount);
             $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
     
             $pay->amount_paid           =   $request->payment;
@@ -88,6 +88,14 @@ class BillingController extends Controller
             $pay->notes                 =   $request->notes;
             $pay->branch_id             =   env('DEFAULT_BRANCH');
             $pay->save();
+
+
+            // $nextBillingAmountDue = 0;
+            // $exceedPaidAmount = 0;
+
+            // if ($request->penalty > 0.00) {
+            //     $nextBillingAmountDue = 
+            // }
             
             $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
 
