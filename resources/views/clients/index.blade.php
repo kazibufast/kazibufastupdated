@@ -10,9 +10,10 @@
                 <br>
                 <form action="" id="statusForm">
                     <select name="status" id="status" class="form-control">
-                        <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
                         <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
-                        <option value="for-approval" {{ $status == 'for-approval' ? 'selected' : '' }}>For Approval</option>
+                        {{-- <option value="for-approval" {{ $status == 'for-approval' ? 'selected' : '' }}>For Approval</option> --}}
+                        <option value="inactive" {{ $status == 'inactive' ? 'selected' : '' }}>Inactive</option>
+                        <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
                     </select>
                 </form>
             </div>
@@ -62,6 +63,7 @@
                             <span class="badge badge-pill 
                                 @if($client->status == 'active') badge-success @endif
                                 @if($client->status == 'for-approval') badge-info @endif
+                                @if($client->status == 'inactive') badge-danger @endif
                             ">
                                 {{ ucfirst($client->status) }}
                             </span>
@@ -75,7 +77,7 @@
                                 <div class="dropdown-menu">
                                     <a class="dropdown-item" href="{{ url('clients/view', $client->id) }}">View</a>
                                     <a class="dropdown-item" href="{{ url('clients/edit', $client->id) }}">Edit</a>
-                                        <a class="dropdown-item btnApproval" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Approve Client</a>
+                                        {{-- <a class="dropdown-item btnApproval" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Approve Client</a> --}}
                                     <a class="dropdown-item btnResetPassword" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Reset Password</a>
                                     <a class="dropdown-item btnDelete" data-id="{{ $client->id }}" data-name="{{ $client->name }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
                                 </div>

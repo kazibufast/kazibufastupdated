@@ -45,7 +45,8 @@ class SubscriptionController extends Controller
 
     public function create()
     {
-        $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        // $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $users              =   User::where('user_type', 'client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
         $subscription_id    =   Carbon::now()->format('Y').rand(000000, 999999);
         $all_users          =   User::where('user_type', 'sales')->get();
@@ -167,7 +168,8 @@ class SubscriptionController extends Controller
 
     public function edit($id)
     {
-        $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        // $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $users              =   User::where('user_type', 'client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
         $subscription       =   Subscription::find($id);
         $all_users          =   User::where('user_type', 'sales')->get();
@@ -224,6 +226,11 @@ class SubscriptionController extends Controller
         if($request->status == 'active'){
             $subscription->status       =   $request->status;
             $subscription->start_date   =   $request->activation_date;
+
+            //update client status to active 
+            $client = User::find($subscription->user->id);
+            $client->status = "active";
+            $client->save();
 
             if($request->installation_fee){
                 $subscription->installation_fee                 =   $request->installation_fee;
@@ -306,8 +313,14 @@ class SubscriptionController extends Controller
                 $job_order->status          =   $request->status;
                 $job_order->end_date        =   $request->end_date;
             }
+            
             $subscription->status       =   $request->status;
             $subscription->end_date     =   $request->end_date;
+
+             //update client status to active 
+             $client = User::find($subscription->user->id);
+             $client->status = "inactive";
+             $client->save();
 
             $subscription->billing()->where('status', 'unpaid')->delete();
         } 
