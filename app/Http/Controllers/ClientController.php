@@ -15,7 +15,7 @@ class ClientController extends Controller
 {
     public function index(Request $request)
     {
-        $status     =   'all';
+        $status     =   'active';
 
         if($request->has('status')){
             $status =   $request->status;
@@ -105,13 +105,12 @@ class ClientController extends Controller
         $client->referred_by            =   $request->referral;
         $client->password               =   \Hash::make($password_random);
         $client->branch_id              =   env('DEFAULT_BRANCH');
-
-        if(\Auth::user()->user_type != 'admin'){
-            $client->status                 =   'for-approval';  
-        }else{
-            $client->status                 =   'active';
-        }
-
+        $client->status                 = 'inactive';
+        // if(\Auth::user()->user_type !== 'admin'){
+        //     $client->status                 =   'in-active';  
+        // }else{
+        //     $client->status                 =   'active';
+        // }
         $client->save();
         
         $data               =   new DataHistory;
