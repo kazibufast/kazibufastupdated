@@ -24,6 +24,7 @@ class BillingController extends Controller
             $from   =   $request->from;    
             $to     =   $request->to;    
         }
+        
         $billings   =   Billing::where('status', $status)->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
         return view('billing.index', compact('billings', 'status', 'from', 'to'));
