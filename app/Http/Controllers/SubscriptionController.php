@@ -20,7 +20,7 @@ class SubscriptionController extends Controller
 {
     public function index(Request $request)
     {
-        $status         =   'all';
+        $status         =   'active';
 
         if($request->has('status')){
             $status =   $request->status;

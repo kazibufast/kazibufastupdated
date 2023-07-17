@@ -205,7 +205,10 @@
                     @enderror
                 </div>
             </div>
-            <h4>Balance: <span id="balance">{{ $billing->amount_due - ($billing->discount + $billing->amount_paid) }}</span></h4>
+            <h4>Balance: <span id="balance">{{ $billing->balance }}</span></h4>
+            {{-- <h4>Balance: <span id="balance">{{ (today()->diffInDays($billing->due_date) >= 8  && strtotime($billing->due_date) <= strtotime('today') ? $billing->amount_due + 100 : $billing->amount_due) }}</span></h4> --}}
+
+            {{-- <h4>Balance: <span id="balance">{{ $billing->amount_due - ($billing->discount + $billing->amount_paid) }}</span></h4> --}}
 
             <button type="submit" id="submitPayment" class="btn btn-primary mt-3">Update Payment</button>
         </form>
@@ -220,38 +223,27 @@
         var amount_due  =   {!! $billing->amount_due !!};
         var payment     =   {!! $billing->amount_paid ? $billing->amount_paid : 0 !!};
         var discount    =   {!! $billing->discount ? $billing->discount : 0 !!};
+        var penalty     =   $("#penalty").val();
 
-        $('#payment').on('keyup keydown', function(){
-            payment = $(this).val();
-
-            if(payment.length < 1){
-                payment = 0;
-            }
-
-            var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
-
-            if(payment.length < 1 && discount.length < 1){
-                balance = amount_due;
-            }
-
-            if(balance < 0){
-                $('#submitPayment').attr('disabled', true);
-            }else{
-                $('#submitPayment').removeAttr('disabled');
-            }
-
-            $('#balance').text(balance);
-        });
-
-        $('#discount').on('keyup keydown', function(){
-            discount = $(this).val();
+        $('#payment, #discount, #penalty').on('keyup keydown', function(){
+            payment     =   $("#payment").val();
+            discount    =   $("#discount").val();
 
             if(discount.length < 1){
                 discount = 0;
             }
 
-            var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+            if(penalty.length < 1){
+                penalty = 0;
+            }
 
+            if(payment.length < 1){
+                payment = 0;
+            }
+
+            // var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+            var balance = (+parseFloat(amount_due) + parseFloat(penalty) - (parseFloat(payment) + parseFloat(discount)));
+            console.log(balance);
             if(payment.length < 1 && discount.length < 1){
                 balance = amount_due;
             }
@@ -264,6 +256,28 @@
 
             $('#balance').text(balance);
         });
+
+        // $('#discount').on('keyup keydown', function(){
+        //     discount = $(this).val();
+
+        //     if(discount.length < 1){
+        //         discount = 0;
+        //     }
+
+        //     var balance = parseFloat(amount_due) - (parseFloat(payment) + parseFloat(discount));
+
+        //     if(payment.length < 1 && discount.length < 1){
+        //         balance = amount_due;
+        //     }
+
+        //     if(balance < 0){
+        //         $('#submitPayment').attr('disabled', true);
+        //     }else{
+        //         $('#submitPayment').removeAttr('disabled');
+        //     }
+
+        //     $('#balance').text(balance);
+        // });
 
         $('#submitPayment').click(function(){
             var form = $(this).parents("form:first");

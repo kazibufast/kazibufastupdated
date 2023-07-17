@@ -10,10 +10,10 @@
                 <br>
                 <form action="" id="statusForm">
                     <select name="status" id="status" class="form-control">
+                        <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
                         <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
                         {{-- <option value="for-approval" {{ $status == 'for-approval' ? 'selected' : '' }}>For Approval</option> --}}
                         <option value="inactive" {{ $status == 'inactive' ? 'selected' : '' }}>Inactive</option>
-                        <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
                     </select>
                 </form>
             </div>
