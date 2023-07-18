@@ -186,7 +186,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="penalty">Penalty</label>
-                    <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty', $billing->penalty) }}">
+                    <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty', $billing->penalty) }}" readonly>
                     @error('penalty')
                     <div class="invalid-feedback">
                         {{ $message }}
