@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
 use Carbon\Carbon;
 use App\Mail\NewAccountMail;
 use App\Mail\NewSubscriberMail;
+use App\Models\SubscriptionHistory;
 use Illuminate\Support\Facades\Mail;
 
 class SubscriptionController extends Controller
@@ -325,6 +326,93 @@ class SubscriptionController extends Controller
             $subscription->billing()->where('status', 'unpaid')->delete();
         } 
 
+        if ($request->status == 're-subscribe') {
+            //update client status to active 
+            $client = User::find($subscription->user_id);
+            $client->status = "active";
+            $client->save();
+
+            //update subscription status
+            $subscription = Subscription::find($id);
+            $subscription->status = "active";
+            $subscription->end_date = null;
+            $subscription->deleted_at = null;
+            $subscription->save();
+
+            //update subscription histories
+            $subscriptionHistories = new SubscriptionHistory;
+            $subscriptionHistories->user_id = $subscription->user_id;
+            $subscriptionHistories->plan_id = $subscription->plan_id;
+            $subscriptionHistories->subscription_id = $subscription->id;
+            $subscriptionHistories->transacted_by = \Auth::user()->id;
+            $subscriptionHistories->transaction_date = $request->transaction_date;
+            $subscriptionHistories->fee = $request->fee;
+            $subscriptionHistories->penalty = $request->penalty;
+            $subscriptionHistories->payment_mode = $request->payment_mode;
+            $subscriptionHistories->amount_paid = $request->amount_paid;
+            $subscriptionHistories->status = 're-subscribe';
+            $subscriptionHistories->remarks = $request->remarks;
+            $subscriptionHistories->save();
+            
+            if($request->fee){
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Reconnection fees for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $request->transaction_date;
+                $cashflow->debit_amount     =   $request->fee;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+            }
+
+            if($request->penalty){
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   \Auth::user()->id;
+                $cashflow->details          =   'Reconnection penalty fees for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   $request->transaction_date;
+                $cashflow->debit_amount     =   $request->penalty;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->payment_mode;
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+            }
+
+            $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->addDays(1)->toDateString();
+
+            if(intval(Carbon::parse($request->activation_date)->format('d')) >= 30){
+                if(intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
+                    $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth();
+                }
+            }
+
+            if(intval(Carbon::parse($request->activation_date)->format('d')) >= 28){
+                if(intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
+                    $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth();
+                }
+            }
+
+            $billing                    =   new Billing;
+            $billing->user_id           =   $subscription->user_id;
+            $billing->plan_id           =   $subscription->plan_id;
+            $billing->subscription_id   =   $subscription->id;
+            $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
+            $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
+            $billing->prev_balance      =   0;
+            $billing->due_date          =   $due_date;;
+            $billing->balance           =   Plan::find($subscription->plan_id)->price;
+            $billing->status            =   'unpaid';
+            $billing->reference_number  =   $subscription->subscription_id;
+            $billing->branch_id         =   env('DEFAULT_BRANCH');
+            $billing->save();
+        }
+
         if($subscription->job_order){
             $job_order->save();
         }
@@ -340,6 +428,7 @@ class SubscriptionController extends Controller
             $data->branch_id    =   env('DEFAULT_BRANCH');
             $data->save();
         }
+
         $data               =   new DataHistory;
         $data->type         =   'subscription';
         $data->description  =   'Updateds subscription status';

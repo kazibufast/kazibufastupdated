@@ -135,10 +135,49 @@
                             @if($subscription->status == 'for-activation')
                                 <option value="active">Activate</option>
                             @endif
-                            <option value="ended">End Subscription</option>
+                            @if($subscription->status == "ended")
+                                <option value="re-subscribe">Re-subscribe</option>
+                            @endif
+                            @if($subscription->status == "active")
+                                <option value="ended">End Subscription</option>
+                            @endif
                         </select>
                     </div>
                 </div>
+                @if($subscription->status == "ended")
+                <div class="form-row" id="resubscribeForm" hidden>
+                    <div class="form-group col-12">
+                        <label for="transaction_date">Reconnection Date</label>
+                        <input type="date" name="transaction_date" class="form-control">
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="fee">Reconnection Fee</label>
+                        <input type="number" min="0" name="fee" placeholder="Enter reconnection fees" value="" class="form-control" required>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="penalty">Reconnection Penalty</label>
+                        <input type="number" min="0" name="penalty" placeholder="Enter reconnection penalty" value="" class="form-control" required>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="payment_mode">Payment Mode</label>
+                        <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
+                            <option value="" selected disabled>Select payment mode</option>
+                            <option value="cash" {{ old('payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                            <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                            <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                            <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="amount_paid">Amount Paid</label>
+                        <input type="number" min="0" name="amount_paid" placeholder="Enter amount paid" value="" class="form-control" required>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="remarks">Remarks</label>
+                        <textarea class="form-control" name="remarks" id="remarks" cols="5" rows="3"></textarea>
+                    </div>
+                </div>
+                @endif
                 @if($subscription->status == 'for-activation')
                 <div class="form-row" id="activeForm" hidden>
                     <div class="form-group col-12">
@@ -175,12 +214,14 @@
                     </div>
                 </div>
                 @endif
+                @if($subscription->status == 'active')
                 <div class="form-row" id="endForm" hidden>
                     <div class="form-group col-12">
                         <label for="ed">End Date</label>
                         <input type="date" name="end_date" class="form-control">
                     </div>
                 </div>
+                @endif
                 <button type="submit" id="activateSub" class="btn btn-primary mt-3">Update</button>
             </form>
         </div>
@@ -270,16 +311,21 @@
                 $('#activeForm').removeAttr('hidden');
                 $('#activeForm input').attr('required', true);
                 
-                $('#endForm').attr('hidden', true);
-                $('#endForm input').removeAttr('required');
+                // $('#endForm').attr('hidden', true);
+                // $('#endForm input').removeAttr('required');
+            }
+
+            if(val == 're-subscribe'){
+                $('#resubscribeForm').removeAttr('hidden');
+                $('#resubscribeForm input').attr('required', true);
             }
 
             if(val == 'ended'){
                 $('#endForm').removeAttr('hidden');
                 $('#endForm input').attr('required', true);
 
-                $('#activeForm').attr('hidden', true);
-                $('#activeForm input').removeAttr('required');
+                // $('#activeForm').attr('hidden', true);
+                // $('#activeForm input').removeAttr('required');
             }
         });
 
