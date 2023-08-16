@@ -105,22 +105,25 @@ class SubscriptionController extends Controller
     public function view($id)
     {
         $subscription       =   Subscription::find($id);
-
         $next               =   null;
         $next_amount_due    =   0;
         $next_due_date      =   null;
         $prev_bal           =   0;
         $total_due          =   0;
 
+        // $test = $subscription->billing()->where('status', 'unpaid')->first();
+        // dd($test);
         if($subscription->billing){
-            $next               =   $subscription->billing()->where('status', 'unpaid')->first();
+            $next               =   $subscription->billing()->where('status', 'paid')->orderBy('id', 'desc')->first();
+            // dd($next);
             $next_due_date      =   $next ? $next->due_date : '';
             $next_amount_due    =   $next ? $next->original_amount : 0;
             $prev_bal           =   $next ? $next->prev_balance : 0;
             $total_due          =   $next ? $next->amount_due : 0;
+            $balance            =   $next ? $next->balance : 0;
         }
         
-        return view('subscriptions.view', compact('subscription', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due'));
+        return view('subscriptions.view', compact('subscription', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due', 'balance'));
     }
 
     public function destroy($id)
@@ -339,6 +342,8 @@ class SubscriptionController extends Controller
             $subscription->deleted_at = null;
             $subscription->save();
 
+            $balance = ($request->prev_balance + $request->fee + $request->penalty) - $request->amount_paid;
+
             //update subscription histories
             $subscriptionHistories = new SubscriptionHistory;
             $subscriptionHistories->user_id = $subscription->user_id;
@@ -346,15 +351,17 @@ class SubscriptionController extends Controller
             $subscriptionHistories->subscription_id = $subscription->id;
             $subscriptionHistories->transacted_by = \Auth::user()->id;
             $subscriptionHistories->transaction_date = $request->transaction_date;
+            $subscriptionHistories->prev_balance = $request->prev_balance;
             $subscriptionHistories->fee = $request->fee;
             $subscriptionHistories->penalty = $request->penalty;
             $subscriptionHistories->payment_mode = $request->payment_mode;
             $subscriptionHistories->amount_paid = $request->amount_paid;
+            $subscriptionHistories->balance = $balance;
             $subscriptionHistories->status = 're-subscribe';
             $subscriptionHistories->remarks = $request->remarks;
             $subscriptionHistories->save();
             
-            if($request->fee){
+            if($request->fee > 0){
                 $cashflow                   =   new CashFlow;
                 $cashflow->transacted_by    =   \Auth::user()->id;
                 $cashflow->details          =   'Reconnection fees for subscription #'. $subscription->subscription_id;
@@ -369,7 +376,7 @@ class SubscriptionController extends Controller
                 $cashflow->save();
             }
 
-            if($request->penalty){
+            if($request->penalty > 0){
                 $cashflow                   =   new CashFlow;
                 $cashflow->transacted_by    =   \Auth::user()->id;
                 $cashflow->details          =   'Reconnection penalty fees for subscription #'. $subscription->subscription_id;
@@ -402,11 +409,11 @@ class SubscriptionController extends Controller
             $billing->user_id           =   $subscription->user_id;
             $billing->plan_id           =   $subscription->plan_id;
             $billing->subscription_id   =   $subscription->id;
-            $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
+            $billing->amount_due        =   Plan::find($subscription->plan_id)->price + $request->prev_balance;
             $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
-            $billing->prev_balance      =   0;
-            $billing->due_date          =   $due_date;;
-            $billing->balance           =   Plan::find($subscription->plan_id)->price;
+            $billing->prev_balance      =   $request->prev_balance;
+            $billing->due_date          =   $due_date;
+            $billing->balance           =   Plan::find($subscription->plan_id)->price + $balance;
             $billing->status            =   'unpaid';
             $billing->reference_number  =   $subscription->subscription_id;
             $billing->branch_id         =   env('DEFAULT_BRANCH');
@@ -431,7 +438,7 @@ class SubscriptionController extends Controller
 
         $data               =   new DataHistory;
         $data->type         =   'subscription';
-        $data->description  =   'Updateds subscription status';
+        $data->description  =   'Updated subscription status';
         $data->new_data     =   json_encode($subscription);
         $data->prev_data    =   json_encode($subscription1);
         $data->user_id      =   \Auth::user()->id;

@@ -151,12 +151,20 @@
                         <input type="date" name="transaction_date" class="form-control">
                     </div>
                     <div class="form-group col-12">
+                        <label for="previous_balance">Previous Balance</label>
+                        <input type="text" name="prev_balance" id="previous_balance" value="{{ $balance }}" class="form-control" required readonly>
+                    </div>
+                    <div class="form-group col-12">
                         <label for="fee">Reconnection Fee</label>
-                        <input type="number" min="0" name="fee" placeholder="Enter reconnection fees" value="" class="form-control" required>
+                        <input type="number" min="0" name="fee" id="reconnection_fee" placeholder="Enter reconnection fees" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
                         <label for="penalty">Reconnection Penalty</label>
-                        <input type="number" min="0" name="penalty" placeholder="Enter reconnection penalty" value="" class="form-control" required>
+                        <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="amount_paid">Amount Paid</label>
+                        <input type="number" min="0" name="amount_paid" id="amount_paid" placeholder="Enter amount paid" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
                         <label for="payment_mode">Payment Mode</label>
@@ -169,13 +177,10 @@
                         </select>
                     </div>
                     <div class="form-group col-12">
-                        <label for="amount_paid">Amount Paid</label>
-                        <input type="number" min="0" name="amount_paid" placeholder="Enter amount paid" value="" class="form-control" required>
-                    </div>
-                    <div class="form-group col-12">
                         <label for="remarks">Remarks</label>
                         <textarea class="form-control" name="remarks" id="remarks" cols="5" rows="3"></textarea>
                     </div>
+                    <h4>Balance: <span id="total_balance">{{ $subscription->balance }}</span></h4>
                 </div>
                 @endif
                 @if($subscription->status == 'for-activation')
@@ -335,8 +340,21 @@
                 $('#activateSub').attr('hidden', true);
             });
         });
-        
+
+        $("#reconnection_fee, #reconnection_penalty, #amount_paid").on('keyup', function() {
+            getTotalReconnectionBalance();
+        });
     });
+
+    function getTotalReconnectionBalance() {
+        var prev_bal = $("#previous_balance").val();
+        var reconnection_fee = $("#reconnection_fee").val();
+        var reconnection_penalty = $("#reconnection_penalty").val();
+        var amount_paid = $("#amount_paid").val();
+        var total_balance = parseFloat(prev_bal ) + parseFloat(reconnection_fee) + parseFloat(reconnection_penalty) - parseFloat(amount_paid);
+
+        $("#total_balance").text(total_balance.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'));
+    }
 
     function copyToClipboard(text) {
         window.prompt("Copy to clipboard: Ctrl+C, Enter", text);

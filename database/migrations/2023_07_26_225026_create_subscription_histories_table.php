@@ -22,8 +22,8 @@ class CreateSubscriptionHistoriesTable extends Migration
             $table->date('transaction_date');
             $table->double('fee', 15, 2);
             $table->double('penalty', 15, 2);
-            $table->string('payment_mode')->nullable();
             $table->double('amount_paid', 15, 2);
+            $table->string('payment_mode')->nullable();
             $table->string('status')->default('active');
             $table->string('remarks')->nullable();
             $table->timestamps();
