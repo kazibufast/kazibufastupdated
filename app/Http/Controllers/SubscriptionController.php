@@ -460,7 +460,7 @@ class SubscriptionController extends Controller
                 $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
                 $cashflow->type             =   'in';
                 $cashflow->reference_number =   strtoupper(Str::random(10));
-                $cashflow->date             =   $request->payment_date;
+                $cashflow->date             =   $request->transaction_date;
                 $cashflow->debit_amount     =   $prev_debit_amount;
                 $cashflow->billing_id       =   $pay->id;
                 $cashflow->subscription_id  =   $subscription->id;

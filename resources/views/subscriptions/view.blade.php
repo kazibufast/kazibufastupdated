@@ -159,7 +159,7 @@
                         <input type="number" min="0" name="fee" id="reconnection_fee" placeholder="Enter reconnection fees" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
-                        <label for="penalty">Reconnection Penalty</label>
+                        <label for="penalty">Penalty</label>
                         <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
