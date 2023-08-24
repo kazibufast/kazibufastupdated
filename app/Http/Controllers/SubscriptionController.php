@@ -395,17 +395,17 @@ class SubscriptionController extends Controller
                     $cashflow->save();
                 }
 
-                $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->addDays(1)->toDateString();
+                $due_date   =   Carbon::parse($request->transaction_date)->addMonths(1)->addDays(1)->toDateString();
 
-                if(intval(Carbon::parse($request->activation_date)->format('d')) >= 30){
-                    if(intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
-                        $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth();
+                if(intval(Carbon::parse($request->transaction_date)->format('d')) >= 30){
+                    if(intval(Carbon::parse($request->transaction_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
+                        $due_date   =   Carbon::parse($request->transaction_date)->addMonths(1)->endOfMonth();
                     }
                 }
 
-                if(intval(Carbon::parse($request->activation_date)->format('d')) >= 28){
-                    if(intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
-                        $due_date   =   Carbon::parse($request->activation_date)->addMonths(1)->endOfMonth();
+                if(intval(Carbon::parse($request->transaction_date)->format('d')) >= 28){
+                    if(intval(Carbon::parse($request->transaction_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($request->transaction_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
+                        $due_date   =   Carbon::parse($request->transaction_date)->addMonths(1)->endOfMonth();
                     }
                 }
 
@@ -424,7 +424,7 @@ class SubscriptionController extends Controller
                 if ($request->amount_paid > $pay->balance) {
                     $pay->balance               =   0.00;
                 } else {
-                    $pay->balance               =   $pay->balance - $request->amount_paid;
+                    $pay->balance               =   $pay->amount_due - $prev_debit_amount;
                 }
 
                 $pay->payment_mode          =   $request->payment_mode;
@@ -435,11 +435,11 @@ class SubscriptionController extends Controller
                 $billing->user_id           =   $subscription->user_id;
                 $billing->plan_id           =   $subscription->plan_id;
                 $billing->subscription_id   =   $subscription->id;
-                $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
+                $billing->amount_due        =   Plan::find($subscription->plan_id)->price + $pay->balance;
                 $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
                 $billing->prev_balance      =   $pay->balance;
                 $billing->due_date          =   $due_date;
-                $billing->balance           =   Plan::find($subscription->plan_id)->price + $balance;
+                $billing->balance           =   Plan::find($subscription->plan_id)->price + $pay->balance;
                 $billing->status            =   'unpaid';
                 $billing->reference_number  =   $subscription->subscription_id;
                 $billing->branch_id         =   env('DEFAULT_BRANCH');

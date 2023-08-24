@@ -163,10 +163,6 @@
                         <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
-                        <label for="amount_paid">Amount Paid</label>
-                        <input type="number" min="0" name="amount_paid" id="amount_paid" placeholder="Enter amount paid" value="0" class="form-control" required>
-                    </div>
-                    <div class="form-group col-12">
                         <label for="payment_mode">Payment Mode</label>
                         <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
                             <option value="" selected disabled>Select payment mode</option>
@@ -175,6 +171,10 @@
                             <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
                             <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
                         </select>
+                    </div>
+                    <div class="form-group col-12">
+                        <label for="amount_paid">Amount Paid</label>
+                        <input type="number" min="0" name="amount_paid" id="amount_paid" placeholder="Enter amount paid" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
                         <label for="remarks">Remarks</label>
