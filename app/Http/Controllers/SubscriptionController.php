@@ -497,6 +497,8 @@ class SubscriptionController extends Controller
             $data->branch_id    =   env('DEFAULT_BRANCH');
             $data->save();
 
+            DB::commit();
+
         } catch (\Exception $exception) {
             DB::rollBack();
 
