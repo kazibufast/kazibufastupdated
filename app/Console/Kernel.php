@@ -30,7 +30,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        if(env('APP_ENV') == 'production'){
+        if(env('APP_ENV') == 'production' && env('MOVIDER_ENABLE') == 'true'){
             $filePath = storage_path('logs/schedule.log');
 
             $schedule->command('expiry:announcement')
