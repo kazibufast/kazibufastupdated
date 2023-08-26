@@ -57,9 +57,11 @@ class BillingController extends Controller
 
     public function payView($id)
     {
-        $billing        =   Billing::find($id);
-        $subscription   =   Subscription::find($billing->subscription_id);
+        // $billing        = Billing::find($id);// not working
+        $billing        =   DB::table('billings')->where('id', $id)->first();
 
+        $subscription   =   Subscription::find($billing->subscription_id);
+        
         return view('billing.pay', compact('billing', 'subscription'));
     }
 
