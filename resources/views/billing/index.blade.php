@@ -54,11 +54,11 @@
                     @foreach($billings as $billing)
                         <tr>
                             <td><input type="checkbox" class="check_multiple" value="{{ $billing->id }}" name="ids[]"></td>
-                            <th scope="row"> <a href="{{ url('subscriptions/view', $billing->subscription_id) }}" class="question_content text-dark font-weight-bold"> {{ $billing->subscription->subscription_id }}</a></th>
-                            <td class="text-dark font-weight-bold">{{ $billing->subscription->user->name }}</td>
-                            <td class="text-dark font-weight-bold">{{ $billing->subscription->installation_address }}</td>
-                            <td class="text-dark font-weight-bold">{{ $billing->user->mobile_number }}</td>
-                            <td class="text-dark font-weight-bold">{{ $billing->subscription->plan->name }}</td>
+                            <th scope="row"> <a href="{{ url('subscriptions/view', $billing->subscription_id) }}" class="question_content text-dark font-weight-bold"> {{ $billing->subscription_id }}</a></th>
+                            <td class="text-dark font-weight-bold">{{ $billing->user_name }}</td>
+                            <td class="text-dark font-weight-bold">{{ $billing->installation_address }}</td>
+                            <td class="text-dark font-weight-bold">{{ $billing->mobile_number }}</td>
+                            <td class="text-dark font-weight-bold">{{ $billing->plan_name }}</td>
                             <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
                             <td class="text-dark font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
                             <td>

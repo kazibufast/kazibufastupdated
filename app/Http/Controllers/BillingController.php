@@ -9,6 +9,7 @@ use App\Models\Plan;
 use App\Models\DataHistory;
 use App\Models\CashFlow;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BillingController extends Controller
@@ -24,9 +25,33 @@ class BillingController extends Controller
             $from   =   $request->from;    
             $to     =   $request->to;    
         }
-        
-        $billings   =   Billing::where('status', $status)->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
+        $billings = DB::table('billings as b')
+                        ->join('users as u', 'u.id', 'b.user_id') 
+                        ->join('subscriptions as s', 's.id', 'b.subscription_id')
+                        ->join('plans as p', 'p.id', 'b.plan_id')
+                        ->select(
+                            'b.id as id',
+                            'b.user_id as user_id',
+                            'b.subscription_id as subscription_id',
+                            'b.due_date as due_date',
+                            'b.branch_id as branch_id',
+                            'b.amount_due as amount_due',
+                            'b.status as status',
+                            'u.name as user_name',
+                            'u.mobile_number as mobile_number',
+                            's.installation_address as installation_address',
+                            'p.name as plan_name'
+                        )
+                        ->where('s.status', 'active')
+                        ->where('b.status', $status)
+                        ->where('u.user_type', 'client')
+                        ->where('b.due_date', '>=', $from)
+                        ->where('b.due_date', '<=', $to)
+                        ->where('b.branch_id', env('DEFAULT_BRANCH'))
+                        ->orderBy('b.due_date', 'asc')
+                        ->get();
+                        
         return view('billing.index', compact('billings', 'status', 'from', 'to'));
     }
 
