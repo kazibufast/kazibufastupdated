@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Billing;
 use App\Models\Subscription;
 use App\Models\Plan;
 use App\Models\DataHistory;
 use App\Models\CashFlow;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use App\Models\Billing;
 use Illuminate\Support\Str;
 
 class BillingController extends Controller
@@ -24,17 +25,83 @@ class BillingController extends Controller
             $from   =   $request->from;    
             $to     =   $request->to;    
         }
-        
-        $billings   =   Billing::where('status', $status)->where('due_date', '>=', $from)->where('due_date', '<=', $to)->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
+        if ($status == 'unpaid') {
+
+            $billings = DB::table('billings as b')
+                        ->join('users as u', 'u.id', 'b.user_id') 
+                        ->join('subscriptions as s', 's.id', 'b.subscription_id')
+                        ->join('plans as p', 'p.id', 'b.plan_id')
+                        ->select(
+                            'b.id as id',
+                            'b.user_id as user_id',
+                            'b.subscription_id as subscription_id',
+                            'b.due_date as due_date',
+                            'b.branch_id as branch_id',
+                            'b.amount_due as amount_due',
+                            'b.status as status',
+                            'u.name as user_name',
+                            'u.mobile_number as mobile_number',
+                            's.installation_address as installation_address',
+                            'p.name as plan_name'
+                        )
+                        ->join(DB::raw('(
+                            SELECT user_id, subscription_id, MAX(due_date) as max_due_date
+                            FROM billings
+                            WHERE deleted_at IS NULL
+                            GROUP BY user_id, subscription_id
+                        ) latest_billing'), function ($join) {
+                            $join->on('b.user_id', '=', 'latest_billing.user_id')
+                                ->on('b.subscription_id', '=', 'latest_billing.subscription_id')
+                                ->on('b.due_date', '=', 'latest_billing.max_due_date');
+                        })
+                        ->where('s.status', 'active')
+                        ->where('b.status', $status)
+                        ->where('u.user_type', 'client')
+                        ->where('b.due_date', '>=', $from)
+                        ->where('b.due_date', '<=', $to)
+                        ->where('b.branch_id', env('DEFAULT_BRANCH'))
+                        ->orderBy('b.due_date', 'asc')
+                        ->get();
+        } else {
+            $billings = DB::table('billings as b')
+                        ->join('users as u', 'u.id', 'b.user_id') 
+                        ->join('subscriptions as s', 's.id', 'b.subscription_id')
+                        ->join('plans as p', 'p.id', 'b.plan_id')
+                        ->select(
+                            'b.id as id',
+                            'b.user_id as user_id',
+                            'b.subscription_id as subscription_id',
+                            'b.due_date as due_date',
+                            'b.branch_id as branch_id',
+                            'b.amount_due as amount_due',
+                            'b.status as status',
+                            'u.name as user_name',
+                            'u.mobile_number as mobile_number',
+                            's.installation_address as installation_address',
+                            'p.name as plan_name'
+                        )
+                        // ->where('s.status', 'active')
+                        ->where('b.status', $status)
+                        ->where('u.user_type', 'client')
+                        ->where('b.due_date', '>=', $from)
+                        ->where('b.due_date', '<=', $to)
+                        ->where('b.branch_id', env('DEFAULT_BRANCH'))
+                        ->orderBy('b.due_date', 'asc')
+                        ->get();
+        }
+
+        
+                        
         return view('billing.index', compact('billings', 'status', 'from', 'to'));
     }
 
     public function payView($id)
     {
-        $billing        =   Billing::find($id);
-        $subscription   =   Subscription::find($billing->subscription_id);
+        $billing        = Billing::find($id);
 
+        $subscription   =   Subscription::find($billing->subscription_id);
+        
         return view('billing.pay', compact('billing', 'subscription'));
     }
 
@@ -48,8 +115,8 @@ class BillingController extends Controller
             'penalty'       =>  'nullable|min:0'
         ]);
 
-        $pay                            =   Billing::find($id);
-        
+        $pay                            =   Billing::findOrFail($id);
+
         if($pay->status == 'unpaid'){
             $pay1                       =   $pay;
             $subscription               =   Subscription::find($pay->subscription_id);
