@@ -43,6 +43,7 @@ class BillingController extends Controller
                             'u.name as user_name',
                             'u.mobile_number as mobile_number',
                             's.installation_address as installation_address',
+                            's.subscription_id as account_number',
                             'p.name as plan_name'
                         )
                         ->join(DB::raw('(
@@ -79,6 +80,7 @@ class BillingController extends Controller
                             'u.name as user_name',
                             'u.mobile_number as mobile_number',
                             's.installation_address as installation_address',
+                            's.subscription_id as account_number',
                             'p.name as plan_name'
                         )
                         // ->where('s.status', 'active')
