@@ -39,7 +39,6 @@
                 <thead>
                     <tr>
                         <th style="width: 10px;"><input type="checkbox" class="checkall" name="checkall"></th>
-                        <th scope="col">Billing ID</th>
                         <th scope="col">Account #</th>
                         <th scope="col">Account Name</th>
                         <th scope="col">Installation Address</th>
@@ -55,7 +54,6 @@
                     @foreach($billings as $billing)
                         <tr>
                             <td><input type="checkbox" class="check_multiple" value="{{ $billing->id }}" name="ids[]"></td>
-                            <td class="text-dark font-weight-bold">{{ $billing->id }}</td>
                             <th scope="row"> <a href="{{ url('subscriptions/view', $billing->subscription_id) }}" class="question_content text-dark font-weight-bold"> {{ $billing->subscription_id }}</a></th>
                             <td class="text-dark font-weight-bold">{{ $billing->user_name }}</td>
                             <td class="text-dark font-weight-bold">{{ $billing->installation_address }}</td>
