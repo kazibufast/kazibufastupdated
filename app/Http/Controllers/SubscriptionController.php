@@ -332,7 +332,13 @@ class SubscriptionController extends Controller
                 // $subscription->billing()->where('status', 'unpaid')->delete();
             } 
 
-            if ($request->status == 're-subscribe' && $request->amount_paid > 0) {
+            if ($request->status == 're-subscribe') {
+
+                $prevBalance = (float) str_replace(',', '', $request->prev_balance);
+                $fee = (float) str_replace(',', '', $request->fee);
+                $penalty = (float) str_replace(',', '', $request->penalty);
+                $amountPaid = (float) str_replace(',', '', $request->amount_paid);
+                
                 //update client status to active 
                 $client = User::find($subscription->user_id);
                 $client->status = "active";
@@ -345,8 +351,8 @@ class SubscriptionController extends Controller
                 $subscription->deleted_at = null;
                 $subscription->save();
 
-                $balance = ($request->prev_balance + $request->fee + $request->penalty) - $request->amount_paid;
-                $prev_debit_amount = $request->amount_paid - ($request->fee + $request->penalty);
+                $balance = ($prevBalance + $fee + $penalty) - $amountPaid;
+                $prev_debit_amount = $amountPaid - ($fee + $penalty);
 
                 //update subscription histories
                 $subscriptionHistories = new SubscriptionHistory;
@@ -355,24 +361,24 @@ class SubscriptionController extends Controller
                 $subscriptionHistories->subscription_id = $subscription->id;
                 $subscriptionHistories->transacted_by = \Auth::user()->id;
                 $subscriptionHistories->transaction_date = $request->transaction_date;
-                $subscriptionHistories->prev_balance = $request->prev_balance;
-                $subscriptionHistories->fee = $request->fee;
-                $subscriptionHistories->penalty = $request->penalty;
+                $subscriptionHistories->prev_balance = $prevBalance;
+                $subscriptionHistories->fee = $fee;
+                $subscriptionHistories->penalty = $penalty;
                 $subscriptionHistories->payment_mode = $request->payment_mode;
-                $subscriptionHistories->amount_paid = $request->amount_paid;
+                $subscriptionHistories->amount_paid = $amountPaid;
                 $subscriptionHistories->balance = $balance;
                 $subscriptionHistories->status = 're-subscribe';
                 $subscriptionHistories->remarks = $request->remarks;
                 $subscriptionHistories->save();
                 
-                if($request->fee > 0){
+                if($fee > 0){
                     $cashflow                   =   new CashFlow;
                     $cashflow->transacted_by    =   \Auth::user()->id;
                     $cashflow->details          =   'Reconnection fees for subscription #'. $subscription->subscription_id;
                     $cashflow->type             =   'in';
                     $cashflow->reference_number =   strtoupper(Str::random(10));
                     $cashflow->date             =   $request->transaction_date;
-                    $cashflow->debit_amount     =   $request->fee;
+                    $cashflow->debit_amount     =   $fee;
                     $cashflow->subscription_id  =   $subscription->id;
                     $cashflow->user_id          =   $subscription->user->id;
                     $cashflow->payment_mode     =   $request->payment_mode;
@@ -380,14 +386,14 @@ class SubscriptionController extends Controller
                     $cashflow->save();
                 }
 
-                if($request->penalty > 0){
+                if($penalty > 0){
                     $cashflow                   =   new CashFlow;
                     $cashflow->transacted_by    =   \Auth::user()->id;
                     $cashflow->details          =   'Reconnection penalty fees for subscription #'. $subscription->subscription_id;
                     $cashflow->type             =   'in';
                     $cashflow->reference_number =   strtoupper(Str::random(10));
                     $cashflow->date             =   $request->transaction_date;
-                    $cashflow->debit_amount     =   $request->penalty;
+                    $cashflow->debit_amount     =   $penalty;
                     $cashflow->subscription_id  =   $subscription->id;
                     $cashflow->user_id          =   $subscription->user->id;
                     $cashflow->payment_mode     =   $request->payment_mode;
@@ -410,26 +416,44 @@ class SubscriptionController extends Controller
                 }
 
                 //get the last billing with status is unpaid as reference
-                $pay                        = Billing::where('subscription_id', $id)->where('status', 'unpaid')->orderBy('id', 'desc')->first();
-                $pay1                       = $pay;
+                $pay                        = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
+                $pay1                       = $pay; 
 
-                $pay->amount_paid           =   $prev_debit_amount;
-                $pay->discount              =   0;
-                $pay->penalty               =   0;
-                $pay->payment_date          =   Carbon::now()->toDateString();
-                $pay->status                =   'paid';
-                $pay->transacted_by         =   \Auth::user()->id;
+                //if the last previous billing have pending balance
+                if (!$pay->balance == 0) {
+                    $pay->amount_paid           =   $prev_debit_amount;
+                    $pay->discount              =   0;
+                    $pay->penalty               =   0;
+                    $pay->payment_date          =   Carbon::now()->toDateString();
+                    $pay->status                =   'paid';
+                    $pay->transacted_by         =   \Auth::user()->id;
+    
+                    //calculate the current payment with the previous balance
+                    if ($amountPaid > $pay->balance) {
+                        $pay->balance               =   0.00;
+                    } else {
+                        $pay->balance               =   $pay->amount_due - $prev_debit_amount;
+                    }
+    
+                    $pay->payment_mode          =   $request->payment_mode;
+                    $pay->branch_id             =   env('DEFAULT_BRANCH');
+                    $pay->save();
 
-                //calculate the current payment with the previous balance
-                if ($request->amount_paid > $pay->balance) {
-                    $pay->balance               =   0.00;
-                } else {
-                    $pay->balance               =   $pay->amount_due - $prev_debit_amount;
-                }
-
-                $pay->payment_mode          =   $request->payment_mode;
-                $pay->branch_id             =   env('DEFAULT_BRANCH');
-                $pay->save();
+                    $cashflow                   =   new CashFlow;
+                    $cashflow->transacted_by    =   \Auth::user()->id;
+                    $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+                    $cashflow->type             =   'in';
+                    $cashflow->reference_number =   strtoupper(Str::random(10));
+                    $cashflow->date             =   $request->transaction_date;
+                    $cashflow->debit_amount     =   $prev_debit_amount;
+                    $cashflow->billing_id       =   $pay->id;
+                    $cashflow->subscription_id  =   $subscription->id;
+                    $cashflow->user_id          =   $subscription->user->id;
+                    $cashflow->payment_mode     =   $request->payment_mode;
+                    $cashflow->notes            =   $request->notes;
+                    $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                    $cashflow->save();
+                } 
 
                 $billing                    =   new Billing;
                 $billing->user_id           =   $subscription->user_id;
@@ -454,21 +478,6 @@ class SubscriptionController extends Controller
                 $data->user_id      =   \Auth::user()->id;
                 $data->branch_id    =   env('DEFAULT_BRANCH');
                 $data->save();
-        
-                $cashflow                   =   new CashFlow;
-                $cashflow->transacted_by    =   \Auth::user()->id;
-                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
-                $cashflow->type             =   'in';
-                $cashflow->reference_number =   strtoupper(Str::random(10));
-                $cashflow->date             =   $request->transaction_date;
-                $cashflow->debit_amount     =   $prev_debit_amount;
-                $cashflow->billing_id       =   $pay->id;
-                $cashflow->subscription_id  =   $subscription->id;
-                $cashflow->user_id          =   $subscription->user->id;
-                $cashflow->payment_mode     =   $request->payment_mode;
-                $cashflow->notes            =   $request->notes;
-                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
-                $cashflow->save();
             }
 
             if($subscription->job_order){
