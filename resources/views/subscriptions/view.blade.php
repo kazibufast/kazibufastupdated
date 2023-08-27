@@ -148,11 +148,11 @@
                 <div class="form-row" id="resubscribeForm" hidden>
                     <div class="form-group col-12">
                         <label for="transaction_date">Reconnection Date</label>
-                        <input type="date" name="transaction_date" class="form-control">
+                        <input type="date" id="transaction_date" name="transaction_date" class="form-control">
                     </div>
                     <div class="form-group col-12">
                         <label for="previous_balance">Previous Balance</label>
-                        <input type="text" name="prev_balance" id="previous_balance" value="{{ $balance }}" class="form-control" required readonly>
+                        <input type="text" name="prev_balance" id="previous_balance" value="{{ number_format($balance, 2) }}" class="form-control" required readonly>
                     </div>
                     <div class="form-group col-12">
                         <label for="fee">Reconnection Fee</label>
@@ -180,7 +180,7 @@
                         <label for="remarks">Remarks</label>
                         <textarea class="form-control" name="remarks" id="remarks" cols="5" rows="3"></textarea>
                     </div>
-                    <h4>Balance: <span id="total_balance">{{ $subscription->balance }}</span></h4>
+                    <h4>Balance: <span id="total_balance">{{ number_format($balance, 2) }}</span></h4>
                 </div>
                 @endif
                 @if($subscription->status == 'for-activation')
@@ -227,7 +227,7 @@
                     </div>
                 </div>
                 @endif
-                <button type="submit" id="activateSub" class="btn btn-primary mt-3">Update</button>
+                <button type="submit" id="activateSub" class="btn btn-primary mt-3" disabled>Update</button>
             </form>
         </div>
     </div>
@@ -315,6 +315,8 @@
             if(val == 'active'){
                 $('#activeForm').removeAttr('hidden');
                 $('#activeForm input').attr('required', true);
+                $('#activateSub').attr('disabled', false);
+
                 
                 // $('#endForm').attr('hidden', true);
                 // $('#endForm input').removeAttr('required');
@@ -323,11 +325,13 @@
             if(val == 're-subscribe'){
                 $('#resubscribeForm').removeAttr('hidden');
                 $('#resubscribeForm input').attr('required', true);
+                $('#activateSub').attr('disabled', true);
             }
 
             if(val == 'ended'){
                 $('#endForm').removeAttr('hidden');
                 $('#endForm input').attr('required', true);
+                $('#activateSub').attr('disabled', false);
 
                 // $('#activeForm').attr('hidden', true);
                 // $('#activeForm input').removeAttr('required');
@@ -344,14 +348,44 @@
         $("#reconnection_fee, #reconnection_penalty, #amount_paid").on('keyup', function() {
             getTotalReconnectionBalance();
         });
+
+        $("#transaction_date").on('change, input', function() {
+            getTotalReconnectionBalance();
+        });
+
     });
 
     function getTotalReconnectionBalance() {
-        var prev_bal = $("#previous_balance").val();
-        var reconnection_fee = $("#reconnection_fee").val();
-        var reconnection_penalty = $("#reconnection_penalty").val();
-        var amount_paid = $("#amount_paid").val();
-        var total_balance = parseFloat(prev_bal ) + parseFloat(reconnection_fee) + parseFloat(reconnection_penalty) - parseFloat(amount_paid);
+        var transactionDate = document.getElementById("transaction_date").value;
+        var prevBalanceInput = document.getElementById("previous_balance").value;
+        var connectionFeeInput = document.getElementById("reconnection_fee").value;
+        var penaltyFeeInput = document.getElementById("reconnection_penalty").value;
+        var amountPaidInput = document.getElementById("amount_paid").value;
+
+        // Clean and validate input
+        var prevBalance = parseFloat(prevBalanceInput.replace(/[^0-9.]/g, ''));
+        var connectionFee = parseFloat(connectionFeeInput);
+        var penaltyFee = parseFloat(penaltyFeeInput);
+        var amountPaid = parseFloat(amountPaidInput);
+
+        // Set default values for fields that are empty or invalid
+        if (isNaN(connectionFee)) {
+            connectionFee = 0;
+        }
+        if (isNaN(penaltyFee)) {
+            penaltyFee = 0;
+        }
+        if (isNaN(amountPaid)) {
+            amountPaid = 0;
+        }
+
+        if (amountPaid > 0 && transactionDate !== "") {
+            $("#activateSub").attr('disabled', false);
+        } else {
+            $("#activateSub").attr('disabled', true);
+        }
+
+        var total_balance = (prevBalance + connectionFee + penaltyFee) - amountPaid;
 
         $("#total_balance").text(total_balance.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'));
     }

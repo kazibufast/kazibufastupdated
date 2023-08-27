@@ -332,7 +332,7 @@ class SubscriptionController extends Controller
                 // $subscription->billing()->where('status', 'unpaid')->delete();
             } 
 
-            if ($request->status == 're-subscribe') {
+            if ($request->status == 're-subscribe' && $request->amount_paid > 0) {
                 //update client status to active 
                 $client = User::find($subscription->user_id);
                 $client->status = "active";
