@@ -19,6 +19,7 @@ class BillingController extends Controller
         $status     =   'unpaid';
         $from       =   Carbon::now()->startOfYear()->toDateString();
         $to         =   Carbon::now()->endOfYear()->toDateString();
+        $arrays     = [];
 
         if($request->has('status') && $request->has('from') && $request->has('to')){
             $status =   $request->status;    
@@ -28,39 +29,57 @@ class BillingController extends Controller
 
         if ($status == 'unpaid') {
 
-            $billings = DB::table('billings AS b')
-                        ->join('users AS u', 'u.id', '=', 'b.user_id')
-                        ->join('subscriptions AS s', 's.id', '=', 'b.subscription_id')
-                        ->join('plans AS p', 'p.id', '=', 'b.plan_id')
-                        ->select(
-                            'b.id AS id',
-                            'b.user_id AS user_id',
-                            'b.subscription_id AS subscription_id',
-                            'b.due_date AS due_date',
-                            'b.branch_id AS branch_id',
-                            'b.amount_due AS amount_due',
-                            'b.status AS status',
-                            'u.name AS user_name',
-                            'u.mobile_number AS mobile_number',
-                            's.installation_address AS installation_address',
-                            's.subscription_id AS account_number',
-                            'p.name AS plan_name'
-                        )
-                        ->where('s.status', 'active')
-                        ->where('b.status', $status)
-                        ->where('u.user_type', 'client')
-                        ->where('b.due_date', '>=', $from)
-                        ->where('b.due_date', '<=', $to)
-                        ->where('b.branch_id', env('DEFAULT_BRANCH'))
-                        ->whereNotExists(function ($query) {
-                            $query->select(DB::raw(1))
-                                ->from('billings AS later_b')
-                                ->whereRaw('later_b.user_id = b.user_id')
-                                ->whereRaw('later_b.id > b.id')
-                                ->where('later_b.status', 'unpaid');
-                        })
-                        ->orderBy('b.due_date', 'asc')
-                        ->get();
+            // $billings = DB::table('billings AS b')
+            //             ->join('users AS u', 'u.id', '=', 'b.user_id')
+            //             ->join('subscriptions AS s', 's.id', '=', 'b.subscription_id')
+            //             ->join('plans AS p', 'p.id', '=', 'b.plan_id')
+            //             ->select(
+            //                 'b.id AS id',
+            //                 'b.user_id AS user_id',
+            //                 'b.subscription_id AS subscription_id',
+            //                 'b.due_date AS due_date',
+            //                 'b.branch_id AS branch_id',
+            //                 'b.amount_due AS amount_due',
+            //                 'b.status AS status',
+            //                 'u.name AS user_name',
+            //                 'u.mobile_number AS mobile_number',
+            //                 's.installation_address AS installation_address',
+            //                 's.subscription_id AS account_number',
+            //                 'p.name AS plan_name'
+            //             )
+            //             ->where('s.status', 'active')
+            //             ->where('b.status', $status)
+            //             ->where('u.user_type', 'client')
+            //             ->where('b.due_date', '>=', $from)
+            //             ->where('b.due_date', '<=', $to)
+            //             ->where('b.branch_id', env('DEFAULT_BRANCH'))
+            //             ->whereNotExists(function ($query) {
+            //                 $query->select(DB::raw(1))
+            //                     ->from('billings AS later_b')
+            //                     ->whereRaw('later_b.user_id = b.user_id')
+            //                     ->whereRaw('later_b.id > b.id')
+            //                     ->where('later_b.status', 'unpaid');
+            //             })
+            //             ->orderBy('b.due_date', 'asc')
+            //             ->get();
+
+            $billings = DB::table('subscriptions as s')
+                            ->select(DB::raw('MAX(b.id) as billing_id'), 's.id as subscription_id')
+                            ->join('billings as b', 's.id', '=', 'b.subscription_id')
+                            ->whereIn('s.id', function ($query) use ($status, $from, $to) {
+                                $query->select('subscription_id')
+                                    ->from('billings')
+                                    ->where('status', $status)
+                                    ->where('due_date', '>=', $from)
+                                    ->where('due_date', '<=', $to);
+                            })
+                            ->where('s.status', 'active')
+                            ->whereNull('s.deleted_at')
+                            ->where('s.branch_id', env('DEFAULT_BRANCH'))
+                            ->groupBy('s.id')
+                            ->get();
+
+            $billings = $billings->map(fn ($billing) => Billing::find($billing->billing_id));    
 
         } else {
             $billings = DB::table('billings as b')
@@ -89,8 +108,10 @@ class BillingController extends Controller
                         ->where('b.branch_id', env('DEFAULT_BRANCH'))
                         ->orderBy('b.due_date', 'asc')
                         ->get();
+
+            $billings = $billings->map(fn ($billing) => Billing::find($billing->id));
         }
-        
+
         return view('billing.index', compact('billings', 'status', 'from', 'to'));
     }
 
