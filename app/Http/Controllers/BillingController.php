@@ -100,7 +100,7 @@ class BillingController extends Controller
                             's.subscription_id as account_number',
                             'p.name as plan_name'
                         )
-                        // ->where('s.status', 'active')
+                        ->where('s.status', 'active')
                         ->where('b.status', $status)
                         ->where('u.user_type', 'client')
                         ->where('b.due_date', '>=', $from)
