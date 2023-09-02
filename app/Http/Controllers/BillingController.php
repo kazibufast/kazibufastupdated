@@ -19,7 +19,6 @@ class BillingController extends Controller
         $status     =   'unpaid';
         $from       =   Carbon::now()->startOfYear()->toDateString();
         $to         =   Carbon::now()->endOfYear()->toDateString();
-        $arrays     = [];
 
         if($request->has('status') && $request->has('from') && $request->has('to')){
             $status =   $request->status;    
@@ -79,7 +78,7 @@ class BillingController extends Controller
                             ->groupBy('s.id')
                             ->get();
 
-            $billings = $billings->map(fn ($billing) => Billing::find($billing->billing_id));    
+            $billings = $billings->map(fn ($billing) => Billing::find($billing->billing_id))->sortBy('due_date');   
 
         } else {
             $billings = DB::table('billings as b')

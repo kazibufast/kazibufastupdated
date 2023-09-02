@@ -418,9 +418,10 @@ class SubscriptionController extends Controller
                 //get the last billing with status is unpaid as reference
                 $pay                        = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
                 $pay1                       = $pay; 
+                $lastBalance                = 0.00;
 
                 //if the last previous billing have pending balance
-                if (!$pay->balance == 0) {
+                if ($pay && $pay->balance > 0) {
                     $pay->amount_paid           =   $prev_debit_amount;
                     $pay->discount              =   0;
                     $pay->penalty               =   0;
@@ -431,8 +432,10 @@ class SubscriptionController extends Controller
                     //calculate the current payment with the previous balance
                     if ($amountPaid > $pay->balance) {
                         $pay->balance               =   0.00;
+                        $lastBalance                = $pay->balance;
                     } else {
                         $pay->balance               =   $pay->amount_due - $prev_debit_amount;
+                        $lastBalance                = $pay->balance;
                     }
     
                     $pay->payment_mode          =   $request->payment_mode;
@@ -453,31 +456,31 @@ class SubscriptionController extends Controller
                     $cashflow->notes            =   $request->notes;
                     $cashflow->branch_id        =   env('DEFAULT_BRANCH');
                     $cashflow->save();
+
+                    //data history
+                    $data               =   new DataHistory;
+                    $data->type         =   'payment';
+                    $data->description  =   'Billing payment';
+                    $data->new_data     =   json_encode($pay);
+                    $data->prev_data    =   json_encode($pay1);
+                    $data->user_id      =   \Auth::user()->id;
+                    $data->branch_id    =   env('DEFAULT_BRANCH');
+                    $data->save();
                 } 
 
                 $billing                    =   new Billing;
                 $billing->user_id           =   $subscription->user_id;
                 $billing->plan_id           =   $subscription->plan_id;
                 $billing->subscription_id   =   $subscription->id;
-                $billing->amount_due        =   Plan::find($subscription->plan_id)->price + $pay->balance;
+                $billing->amount_due        =   Plan::find($subscription->plan_id)->price + $lastBalance;
                 $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
-                $billing->prev_balance      =   $pay->balance;
+                $billing->prev_balance      =   $lastBalance;
                 $billing->due_date          =   $due_date;
-                $billing->balance           =   Plan::find($subscription->plan_id)->price + $pay->balance;
+                $billing->balance           =   Plan::find($subscription->plan_id)->price + $lastBalance;
                 $billing->status            =   'unpaid';
                 $billing->reference_number  =   $subscription->subscription_id;
                 $billing->branch_id         =   env('DEFAULT_BRANCH');
                 $billing->save();
-
-                //data history
-                $data               =   new DataHistory;
-                $data->type         =   'payment';
-                $data->description  =   'Billing payment';
-                $data->new_data     =   json_encode($pay);
-                $data->prev_data    =   json_encode($pay1);
-                $data->user_id      =   \Auth::user()->id;
-                $data->branch_id    =   env('DEFAULT_BRANCH');
-                $data->save();
             }
 
             if($subscription->job_order){
