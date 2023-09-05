@@ -132,10 +132,16 @@ class SendSmsOnDueDate extends Command
                                     $branchAddress = "Songculan, Dauis, Bohol";
                                     $branchAssistance = "09097492028";
                                     break;
+                                case 11:
+                                    // Dauis PTP
+                                    $branchGcashName = "Mechelle Aparece";
+                                    $branchGcash = "09097492028";
+                                    $branchAddress = "Songculan, Dauis, Bohol";
+                                    $branchAssistance = "09097492028";
+                                    break;
                                 default:
                                     break;
                             }
-                            
 
                             $message = "Hi $name! A friendly reminder on your billing that will be due today. For this bill, the amount to pay for Account $accountNo is PHP$amountDue. It's due on $dueDate .Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
                             SendSmsJob::dispatch($mobileNumber, $message);
