@@ -5,7 +5,9 @@
 <div class="col-lg-3 mb-5">
     <div class="card">
         <div class="card-body">
+            @if (env('DEFAULT_BRANCH') == '1')
                 <a href="{{ url('users/edit', $user->id) }}"><span class="fas fa-pencil-alt"></span> Edit Profile</a>
+            @endif
             <center class="m-t-30 mt-3"> 
                 <img src="{{ asset('img/client_img.png') }}" class="rounded-circle" width="150" />
                 
