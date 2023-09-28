@@ -5,7 +5,7 @@
 <div class="col-12">
     <div class="QA_section">
         <div class="white_box_tittle list_header">
-            <h4>Transaction Form</h4>
+            <h4>Payment Form</h4>
         </div>
         <form method="POST" action="{{ url('cashflow/store') }}" class="mb-5">
             @csrf
@@ -23,7 +23,7 @@
 
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="transactionDetails">Transaction Details</label>
+                    <label for="transactionDetails">Payment Details</label>
                     <input type="text" class="form-control @error('details') is-invalid @enderror" name="details" id="transactionDetails" placeholder="Enter transaction details" value="{{ old('details') }}">
                     @error('details')
                     <div class="invalid-feedback">
@@ -65,7 +65,7 @@
 
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="transactionType">Transaction Type</label>
+                    <label for="transactionType">Payment Type</label>
                     <select name="type" id="transaction" class="form-control @error('type') is-invalid @enderror">
                         <option value="" selected disabled>Select transaction type</option>
                         <option value="in" {{ old('type') == 'in' ? 'selected' : '' }}>Cash In</option>

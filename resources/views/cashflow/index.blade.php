@@ -18,11 +18,11 @@
         <form action="" id="dateForm" class="mb-5">
             <div class="form-row">
                 <div class="form-group col-md-2">
-                    <label for="fromDate">From Date</label>
+                    <label for="fromDate">Transaction Date From</label>
                     <input type="date" class="form-control" name="from" id="fromDate" value="{{ $from }}">
                 </div>
                 <div class="form-group col-md-2">
-                    <label for="toDate">To Date</label>
+                    <label for="toDate">Transaction Date To</label>
                     <input type="date" class="form-control" name="to" id="toDate" value="{{ $to }}">
                 </div>
             </div>
@@ -43,9 +43,10 @@
             <table class="table cashflow_table">
                 <thead>
                     <tr>
-                        <th scope="col">Date</th>
+                        <th scope="col">Transaction Date</th>
                         <th scope="col">Ref No.</th>
                         <th scope="col">Transaction Details</th>
+                        <th scope="col">Payment Date</th>
                         <th scope="col">Transacted By</th>
                         <th scope="col">Cash In</th>
                         <th scope="col">Cash Out</th>
@@ -56,9 +57,10 @@
                 <tbody>
                     @foreach($cashflows as $cashflow)
                         <tr>
-                            <th scope="row"> <a href="#" class="question_content">{{ \Carbon\Carbon::parse($cashflow->date)->format('F d, Y') }}</a></th>
+                            <th scope="row"> <a href="#" class="question_content">{{ \Carbon\Carbon::parse($cashflow->created_at)->format('F d, Y') }}</a></th>
                             <td class="text-dark">{{ $cashflow->reference_number }}</td>
                             <td class="text-dark">{{ $cashflow->details }}</td>
+                            <th scope="row"> <a href="#" class="question_content">{{ \Carbon\Carbon::parse($cashflow->date)->format('F d, Y') }}</a></th>
                             <td class="text-dark">{{ $cashflow->transactor->name }}</td>
                             <td class="text-dark">@if($cashflow->type == 'in') {{ number_format($cashflow->debit_amount, 2) }} @else - @endif</td>
                             <td class="text-dark">@if($cashflow->type == 'out') ({{ number_format($cashflow->credit_amount, 2) }}) @else - @endif</td>
