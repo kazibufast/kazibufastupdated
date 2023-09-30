@@ -6,6 +6,7 @@
         <th></th>
         <th></th>
         <th></th>
+        <th></th>
     </tr>
     <tr>
         <th></th>
@@ -13,17 +14,20 @@
         <th></th>
         <th></th>
         <th></th>
-    </tr>
-    <tr>
-        <th></th>
-        <th></th>
-        <th></th>
-        <th></th>
         <th></th>
     </tr>
     <tr>
-        <th style="font-size: 14px bold;">DATE</th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+        <th></th>
+    </tr>
+    <tr>
+        <th style="font-size: 14px bold;">TRANSACTION DATE</th>
         <th style="font-size: 14px bold;">PARTICULARS</th>
+        <th style="font-size: 14px bold;">PAYMENT DATE</th>
         <th style="text-align: center; font-size: 14px bold;">PROCESSED BY</th>
         <th style="text-align: center; font-size: 14px bold;">AMOUNT</th>
         <th style="text-align: center; word-wrap:break-word; font-size: 14px bold;">RUNNING BALANCE</th>
@@ -41,8 +45,9 @@
                 {{ $runningBalance += $report->credit_amount }}
             @endif
             <tr>
-                <td>{{ \Carbon\Carbon::parse($report->date)->format('F d, Y') }}</td>
+                <td>{{ \Carbon\Carbon::parse($report->created_at)->format('F d, Y') }}</td>
                 <td>{{ $report->details }}</td>
+                <td>{{ \Carbon\Carbon::parse($report->date)->format('F d, Y') }}</td>
                 <td>{{ $report->transactor->name }}</td>
                 <td>
                     {{ ($report->type == "in" ? number_format($report->debit_amount, 2) : number_format($report->credit_amount, 2)) }}
