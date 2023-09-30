@@ -45,9 +45,9 @@
                 {{ $runningBalance += $report->credit_amount }}
             @endif
             <tr>
-                <td>{{ \Carbon\Carbon::parse($report->created_at)->format('F d, Y') }}</td>
+                <td>{{ \Carbon\Carbon::parse($report->created_at)->format('F d, Y h:i A') }}</td>
                 <td>{{ $report->details }}</td>
-                <td>{{ \Carbon\Carbon::parse($report->date)->format('F d, Y') }}</td>
+                <td>{{ \Carbon\Carbon::parse($report->date)->format('F d, Y h:i A') }}</td>
                 <td>{{ $report->transactor->name }}</td>
                 <td>
                     {{ ($report->type == "in" ? number_format($report->debit_amount, 2) : number_format($report->credit_amount, 2)) }}
