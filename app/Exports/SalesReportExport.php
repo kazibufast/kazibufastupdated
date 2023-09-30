@@ -26,11 +26,11 @@ class SalesReportExport implements FromView, ShouldAutoSize, WithStyles
     public function view(): View
     {
         $reports = CashFlow::where('type', $this->reportsType)
-                            ->where('date', '>=', $this->from)
-                            ->where('date', '<=', $this->to)
+                            ->where('created_at', '>=', $this->from)
+                            ->where('created_at', '<=', $this->to)
                             // ->where('transacted_by', auth()->user()->id)
                             ->where('branch_id', env('DEFAULT_BRANCH'))
-                            ->orderBy('date', 'asc')
+                            ->orderBy('created_at', 'asc')
                             ->get();
 
         // $adminIncomeBalance = DB::table('cash_flows')

@@ -26,7 +26,7 @@
                         <input type="date" class="form-control" name="to" id="to" value="{{ $to }}">
                     </div>
                     <div class="form-group col-md-3">
-                        <button type="button" class="btn btn-primary" id="exportReports" style="margin-top: 28px;"><i class="fas fa-file-excel"></i> Export</button>
+                        <button type="button" class="btn btn-success" id="exportReports" style="margin-top: 28px;"><i class="fas fa-file-excel"></i> Export</button>
                     </div>
                 </form>
             </div>
@@ -44,8 +44,9 @@
             <table class="table billing_table">
                 <thead>
                     <tr>
-                        <th scope="col">Date</th>
+                        <th scope="col">Transaction Date</th>
                         <th scope="col">Particulars</th>
+                        <th scope="col">Payment Date</th>
                         <th scope="col">Process By</th>
                         <th scope="col">Amount</th>
                     </tr>
@@ -53,8 +54,9 @@
                 <tbody>
                     @foreach($reportsData as $reportData)
                         <tr>
-                            <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($reportData->date)->format('F d, Y') }}</td>
+                            <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($reportData->created_at)->format('F d, Y') }}</td>
                             <td class="text-dark font-weight-bold">{{ $reportData->details }}</td>
+                            <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($reportData->date)->format('F d, Y') }}</td>
                             <td class="text-dark font-weight-bold">{{ $reportData->transactor->name }}</td>
                             <td class="text-dark font-weight-bold">{{ ($reportsType == "in" ? number_format($reportData->debit_amount, 2) : number_format($reportData->credit_amount, 2)) }}</td>
                         </tr>

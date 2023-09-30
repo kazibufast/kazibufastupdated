@@ -8,7 +8,7 @@
             <div class="box_left lms_block">
                 <h4>List Of Subscriptions ({{ $subscriptions->count() }})</h4>
                 <br>
-                <form action="" id="statusForm">
+                <form action="" id="statusForm" class="d-flex align-items-center">
                     <select name="status" id="status" class="form-control">
                         <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Active</option>
                         <option value="all" {{ $status == 'all' ? 'selected' : '' }}>All Status</option>
@@ -18,8 +18,11 @@
                         <option value="for-activation" {{ $status == 'for-activation' ? 'selected' : '' }}>For Activation</option>
                         <option value="ended" {{ $status == 'ended' ? 'selected' : '' }}>Ended</option>
                     </select>
+                    <button type="button" id="exportSubscriptionsBtn" class="btn btn-success ml-2 d-flex align-items-center">
+                        <i class="fas fa-file-excel"></i>  Export
+                    </button>
                 </form>
-            </div> 
+            </div>
             <div class="box_right d-flex lms_block">
                 <div class="add_button ml-10">
                     <a href="{{ url('subscriptions/create') }}" class="btn_1">Add New</a>
@@ -27,6 +30,10 @@
             </div> 
         </div>
 
+        <form action="{{ url('subscriptions/export') }}" method="post" style="display: none;" id="exportReportsForm">
+            @csrf     
+            <input type="text" name="status" value="{{ $status }}">
+        </form>
 
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -197,6 +204,10 @@
 
         $('#status').change(function(){
             $('#statusForm').submit();
+        });
+
+        $('#exportSubscriptionsBtn').click(function(){
+            $('#exportReportsForm').submit();
         });
         
     });

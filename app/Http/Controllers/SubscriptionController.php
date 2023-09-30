@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SubscriptionsExport;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\DataHistory;
@@ -18,6 +19,9 @@ use App\Mail\NewSubscriberMail;
 use App\Models\SubscriptionHistory;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Mail;
+use Maatwebsite\Excel\Excel as ExcelExcel;
+use Maatwebsite\Excel\Exceptions\LaravelExcelException;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SubscriptionController extends Controller
 {
@@ -612,5 +616,40 @@ class SubscriptionController extends Controller
         $subscription->save();
 
         return redirect('subscriptions/view/'.$subscription->id)->withSuccess('Fees details updated successfully.');
+    }
+
+    public function exportSubscriptions(Request $request) {
+        $fileName = '';
+        $status = $request->status;
+
+        if ($request->status == 'all') {
+            $fileName = 'ALL_SUBSCRIPTIONS.xlsx';
+        }
+
+        if ($request->status == 'active') {
+            $fileName = 'ACTIVE_SUBSCRIPTIONS.xlsx';
+        }
+
+        if ($request->status == 'pending') {
+            $fileName = 'PENDING_SUBSCRIPTIONS.xlsx';
+        }
+
+        if ($request->status == 'for-approval') {
+            $fileName = 'FOR_APPROVAL_SUBSCRIPTIONS.xlsx';
+        }
+
+        if ($request->status == 'for-activation') {
+            $fileName = 'FOR_ACTIVATION_SUBSCRIPTIONS.xlsx';
+        }
+        
+        if ($request->status == 'for-installation') {
+            $fileName = 'FOR_INSTALLATION_SUBSCRIPTIONS.xlsx';
+        }
+
+        if ($request->status == 'ended') {
+            $fileName = 'ENDED_SUBSCRIPTIONS.xlsx';
+        }
+
+        return Excel::download(new SubscriptionsExport($status), $fileName, ExcelExcel::XLSX);
     }
 }

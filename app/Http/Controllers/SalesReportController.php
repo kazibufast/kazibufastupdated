@@ -29,11 +29,11 @@ class SalesReportController extends Controller
         }
 
         $reportsData   =   CashFlow::where('type', $reportsType)
-                                    ->where('date', '>=', $from)
-                                    ->where('date', '<=', $to)
+                                    ->where('created_at', '>=', $from)
+                                    ->where('created_at', '<=', $to)
                                     // ->where('transacted_by', auth()->user()->id)
                                     ->where('branch_id', env('DEFAULT_BRANCH'))
-                                    ->orderBy('date', 'asc')
+                                    ->orderBy('created_at', 'asc')
                                     ->get();
 
         return view('sales_reports.index', compact('reportsData', 'reportsType', 'from', 'to'));
