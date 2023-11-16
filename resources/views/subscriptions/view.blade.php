@@ -163,6 +163,10 @@
                         <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
                     </div>
                     <div class="form-group col-12">
+                        <label for="penalty">Amount to be Paid</label>
+                        <input type="text" id="amount_to_pay" value="0" class="form-control" readonly>
+                    </div>
+                    <div class="form-group col-12">
                         <label for="payment_mode">Payment Mode</label>
                         <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
                             <option value="" selected disabled>Select payment mode</option>
@@ -347,10 +351,12 @@
 
         $("#reconnection_fee, #reconnection_penalty, #amount_paid").on('keyup', function() {
             getTotalReconnectionBalance();
+            getTotalToBePaid();
         });
 
         $("#transaction_date").on('change, input', function() {
             getTotalReconnectionBalance();
+            getTotalToBePaid();
         });
 
     });
@@ -363,7 +369,7 @@
         var amountPaidInput = document.getElementById("amount_paid").value;
 
         // Clean and validate input
-        var prevBalance = parseFloat(prevBalanceInput.replace(/[^0-9.]/g, ''));
+        var prevBalance = parseFloat(prevBalanceInput.replace(/,/g, ''));
         var connectionFee = parseFloat(connectionFeeInput);
         var penaltyFee = parseFloat(penaltyFeeInput);
         var amountPaid = parseFloat(amountPaidInput);
@@ -388,6 +394,40 @@
         var total_balance = (prevBalance + connectionFee + penaltyFee) - amountPaid;
 
         $("#total_balance").text(total_balance.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'));
+    }
+
+    function getTotalToBePaid() {
+        var transactionDate = document.getElementById("transaction_date").value;
+        var prevBalanceInput = document.getElementById("previous_balance").value;
+        var connectionFeeInput = document.getElementById("reconnection_fee").value;
+        var penaltyFeeInput = document.getElementById("reconnection_penalty").value;
+        var amountPaidInput = document.getElementById("amount_paid").value;
+
+        // Clean and validate input
+        var prevBalance = parseFloat(prevBalanceInput.replace(/,/g, ''));
+        var connectionFee = parseFloat(connectionFeeInput);
+        var penaltyFee = parseFloat(penaltyFeeInput);
+        var amountPaid = parseFloat(amountPaidInput);
+
+        // Set default values for fields that are empty or invalid
+        if (isNaN(connectionFee)) {
+            connectionFee = 0;
+        }
+        if (isNaN(penaltyFee)) {
+            penaltyFee = 0;
+        }
+        if (isNaN(amountPaid)) {
+            amountPaid = 0;
+        }
+
+        if (amountPaid > 0 && transactionDate !== "") {
+            $("#activateSub").attr('disabled', false);
+        } else {
+            $("#activateSub").attr('disabled', true);
+        }
+
+        var total_balance = prevBalance + connectionFee + penaltyFee;
+        $("#amount_to_pay").val(total_balance.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'));
     }
 
     function copyToClipboard(text) {
