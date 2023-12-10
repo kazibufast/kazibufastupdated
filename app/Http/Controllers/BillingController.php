@@ -344,6 +344,23 @@ class BillingController extends Controller
         $balance                    =   $pay->amount_due - ($request->payment + $request->discount);
         $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
 
+        if ($pay->balance < $balance) {
+            $cashflow                   =   new CashFlow;
+            $cashflow->transacted_by    =   \Auth::user()->id;
+            $cashflow->details          =   'Payment adjustment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+            $cashflow->type             =   'in';
+            $cashflow->reference_number =   strtoupper(Str::random(10));
+            $cashflow->date             =   $request->payment_date;
+            $cashflow->debit_amount     =   $balance;
+            $cashflow->billing_id       =   $pay->id;
+            $cashflow->subscription_id  =   $subscription->id;
+            $cashflow->user_id          =   $subscription->user->id;
+            $cashflow->payment_mode     =   $request->payment_mode;
+            $cashflow->notes            =   $request->notes;
+            $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+            $cashflow->save();
+        }
+
         $pay->amount_paid           =   $request->payment;
         $pay->discount              =   $request->discount;
         $pay->penalty               =   $request->penalty;
@@ -355,7 +372,6 @@ class BillingController extends Controller
         $pay->notes                 =   $request->notes;
         $pay->branch_id             =   env('DEFAULT_BRANCH');
         $pay->save();
-        
         $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
 
         if(intval(Carbon::parse($pay->due_date)->format('d')) >= 30){
@@ -392,38 +408,6 @@ class BillingController extends Controller
         $data->user_id      =   \Auth::user()->id;
         $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
-
-        $cashflow                   =   new CashFlow;
-        $cashflow->transacted_by    =   \Auth::user()->id;
-        $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
-        $cashflow->type             =   'in';
-        $cashflow->reference_number =   strtoupper(Str::random(10));
-        $cashflow->date             =   $request->payment_date;
-        $cashflow->debit_amount     =   $request->payment;
-        $cashflow->billing_id       =   $pay->id;
-        $cashflow->subscription_id  =   $subscription->id;
-        $cashflow->user_id          =   $subscription->user->id;
-        $cashflow->payment_mode     =   $request->payment_mode;
-        $cashflow->notes            =   $request->notes;
-        $cashflow->branch_id        =   env('DEFAULT_BRANCH');
-        $cashflow->save();
-
-        if ($request->penalty > 0.00) {
-            $cashflow                   =   new CashFlow;
-            $cashflow->transacted_by    =   \Auth::user()->id;
-            $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
-            $cashflow->type             =   'in';
-            $cashflow->reference_number =   strtoupper(Str::random(10));
-            $cashflow->date             =   $request->payment_date;
-            $cashflow->debit_amount     =   $request->penalty;
-            $cashflow->billing_id       =   $pay->id;
-            $cashflow->subscription_id  =   $subscription->id;
-            $cashflow->user_id          =   $subscription->user->id;
-            $cashflow->payment_mode     =   $request->payment_mode;
-            $cashflow->notes            =   $request->notes;
-            $cashflow->branch_id        =   env('DEFAULT_BRANCH');
-            $cashflow->save();
-        }
 
         return redirect('billing/view/'.$pay->id)->withSuccess('Billing updated successfully.');
     }
