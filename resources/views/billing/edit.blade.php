@@ -99,8 +99,6 @@
                     </div>
                     @enderror
                 </div>
-            </div>
-            <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="prevBal">Previous Balance</label>
                     <input type="text" class="form-control @error('prev_balance') is-invalid @enderror" name="prev_balance" id="prevBal" readonly value="{{ old('prev_balance', number_format($billing->prev_balance, 2)) }}">
@@ -121,8 +119,6 @@
                     </div>
                     @enderror
                 </div>
-            </div>
-            <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="amountDue">Total Amount Due</label>
                     <input type="text" class="form-control @error('amount_due') is-invalid @enderror" name="amount_due" id="amountDue" readonly value="{{ old('amount_due', number_format($billing->amount_due, 2)) }}">
@@ -143,8 +139,6 @@
                     </div>
                     @enderror
                 </div>
-            </div>
-            <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="payment_mode">Payment Mode</label>
                     <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode" required>
@@ -161,6 +155,7 @@
                     @enderror
                 </div>
             </div>
+            
             <div class="form-row" id="notesContainer" {{ ($billing->payment_mode !== 'cash' ? '' : 'hidden') }}>
                 <div class="form-group col-md-6">
                     <label for="paymentNotes">Notes</label>
@@ -171,8 +166,6 @@
                     </div>
                     @enderror
                 </div>
-            </div>
-            <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="discount">Discount</label>
                     <input type="number" min="0" class="form-control @error('discount') is-invalid @enderror" name="discount" id="discount" placeholder="Enter discount amount" value="{{ old('discount', $billing->discount) }}">
@@ -183,6 +176,7 @@
                     @enderror
                 </div>
             </div>
+            
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="penalty">Penalty</label>
@@ -193,19 +187,32 @@
                     </div>
                     @enderror
                 </div>
-            </div>
-            <div class="form-row">
                 <div class="form-group col-md-6">
-                    <label for="payment">Payment</label>
-                    <input type="number" min="1" class="form-control @error('payment') is-invalid @enderror" name="payment" id="payment" placeholder="Enter payment amount" value="{{ old('payment', $billing->amount_paid) }}">
-                    @error('payment')
+                    <label for="original_payment">Original Payment</label>
+                    <input type="number" min="1" class="form-control @error('original_payment') is-invalid @enderror" name="original_payment" id="original_payment" placeholder="Enter payment amount" value="{{ old('original_payment', $billing->amount_paid) }}" disabled>
+                    @error('original_payment')
                     <div class="invalid-feedback">
                         {{ $message }}
                     </div>
                     @enderror
                 </div>
             </div>
-            <h4>Balance: <span id="balance">{{ $billing->balance }}</span></h4>
+            
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="payment">Adjusted Payment</label>
+                    <input type="number" min="1" class="form-control @error('payment') is-invalid @enderror" name="payment" id="payment" placeholder="Enter payment amount" value="{{ old('payment') }}">
+                    @error('payment')
+                    <div class="invalid-feedback">
+                        {{ $message }}
+                    </div>
+                    @enderror
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="balance">Balance</label>
+                    <h4><span id="balance">{{ $billing->balance }}</span></h4>
+                </div>
+            </div>
             {{-- <h4>Balance: <span id="balance">{{ (today()->diffInDays($billing->due_date) >= 8  && strtotime($billing->due_date) <= strtotime('today') ? $billing->amount_due + 100 : $billing->amount_due) }}</span></h4> --}}
 
             {{-- <h4>Balance: <span id="balance">{{ $billing->amount_due - ($billing->discount + $billing->amount_paid) }}</span></h4> --}}
