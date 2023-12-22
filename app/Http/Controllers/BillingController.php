@@ -359,8 +359,24 @@ class BillingController extends Controller
             $cashflow->notes            =   $request->notes;
             $cashflow->branch_id        =   env('DEFAULT_BRANCH');
             $cashflow->save();
+            
+        } else {
 
-        } 
+            $cashflow                   =   new CashFlow;
+            $cashflow->transacted_by    =   \Auth::user()->id;
+            $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+            $cashflow->type             =   'in';
+            $cashflow->reference_number =   strtoupper(Str::random(10));
+            $cashflow->date             =   $request->payment_date;
+            $cashflow->debit_amount     =   $balance;
+            $cashflow->billing_id       =   $pay->id;
+            $cashflow->subscription_id  =   $subscription->id;
+            $cashflow->user_id          =   $subscription->user->id;
+            $cashflow->payment_mode     =   $request->payment_mode;
+            $cashflow->notes            =   $request->notes;
+            $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+            $cashflow->save();
+        }
 
         $pay->amount_paid           =   $request->payment;
         $pay->discount              =   $request->discount;
