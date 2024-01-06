@@ -52,7 +52,7 @@
                         <th scope="col">Account Name</th>
                         <th scope="col">Plan</th>
                         <th scope="col">Installation Address</th>
-                        <th scope="col">Transaction Date</th>
+                        <th scope="col">{{ ($status == 'ended' ? 'ENDED DATE' : 'TRANSACTION DATE') }}</th>
                         <th scope="col">Referred By</th>
                         <th scope="col">Status</th>
                         @if(\Auth::user()->user_type == 'admin')
@@ -67,7 +67,7 @@
                             <td> <a href="#" class="question_content"> {{ $subscription->user->name }}</a></td>
                             <td>{{ $subscription->plan->name }}</td>
                             <td>{{ $subscription->installation_address }}</td>
-                            <td>{{ \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y') }}</td>
+                            <td>{{ ($status == 'ended' ? \Carbon\Carbon::parse($subscription->end_date)->format('F d, Y') : \Carbon\Carbon::parse($subscription->transaction_date)->format('F d, Y')) }}</td>
                             <td>@if($subscription->referral) @if($subscription->referral->id == \Auth::user()->id) You @else {{ $subscription->referral->name }} @endif @endif</td>
                             <td>
                                 <span class="badge badge-pill 

@@ -33,13 +33,21 @@ class SubscriptionController extends Controller
             $status =   $request->status;
         }
 
-        if($status == 'all'){
+        if($status == 'all') {
             if(\Auth::user()->user_type == 'admin'){
                 $subscriptions  =   Subscription::whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
-            }else{
+            } else {
                 $subscriptions  =   Subscription::whereHas('user')->where('referred_by', \Auth::user()->id)->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
             }
-        }else{
+
+        } else if($status == 'ended') {
+            if(\Auth::user()->user_type == 'admin'){
+                $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('end_date', 'desc')->get();
+            }else{
+                $subscriptions  =   Subscription::where('status', $status)->where('referred_by', \Auth::user()->id)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('end_date', 'desc')->get();
+            }
+
+        } else {
             if(\Auth::user()->user_type == 'admin'){
                 $subscriptions  =   Subscription::where('status', $status)->whereHas('user')->where('branch_id', env('DEFAULT_BRANCH'))->orderBy('transaction_date', 'desc')->get();
             }else{
