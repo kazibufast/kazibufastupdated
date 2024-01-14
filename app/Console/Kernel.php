@@ -46,7 +46,7 @@ class Kernel extends ConsoleKernel
                 ->appendOutputTo($filePath);
 
             $schedule->command('notify:past_due')
-            ->dailyAt('7:00')
+            ->dailyAt('7:30')
                 ->runInBackground()
                 ->withoutOverlapping()
                 ->appendOutputTo($filePath);

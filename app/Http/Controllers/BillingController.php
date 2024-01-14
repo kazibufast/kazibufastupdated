@@ -351,7 +351,7 @@ class BillingController extends Controller
             $cashflow->type             =   'in';
             $cashflow->reference_number =   strtoupper(Str::random(10));
             $cashflow->date             =   $request->payment_date;
-            $cashflow->debit_amount     =   $balance;
+            $cashflow->debit_amount     =   $request->payment;
             $cashflow->billing_id       =   $pay->id;
             $cashflow->subscription_id  =   $subscription->id;
             $cashflow->user_id          =   $subscription->user->id;
@@ -368,7 +368,7 @@ class BillingController extends Controller
             $cashflow->type             =   'in';
             $cashflow->reference_number =   strtoupper(Str::random(10));
             $cashflow->date             =   $request->payment_date;
-            $cashflow->debit_amount     =   $balance;
+            $cashflow->debit_amount     =   $request->payment;
             $cashflow->billing_id       =   $pay->id;
             $cashflow->subscription_id  =   $subscription->id;
             $cashflow->user_id          =   $subscription->user->id;
