@@ -143,8 +143,14 @@ class SmsBeforeDue extends Command
                                     break;
                             }
                             
+                            if (env('DEFAULT_BRANCH') == 9) {
+                                $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. If you need assistance kindly chat our page Kazibufast Networks Trinidad. Thank you!";
 
-                            $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                            } else {
+                                $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+
+                            }
+                            
                             SendSmsJob::dispatch($mobileNumber, $message);
                         }
                     }

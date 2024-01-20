@@ -8,6 +8,7 @@ use App\Models\Billing;
 use App\Models\Plan;
 use App\Models\SystemSetting;
 use App\Mail\SendInvoiceMail;
+use Illuminate\Support\Facades\Mail;
 
 class BeforeDueNotification extends Command
 {
