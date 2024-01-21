@@ -2,7 +2,7 @@
 @section('title', 'Subscription Details')
 
 @section('content')
-<div class="{{ ($subscription->status == 'ended' ? 'col-12' : 'col-4') }}">
+<div class="col-4">
     <div class="QA_section card mb-4">
         <div class="card-body">
             <div class="white_box_tittle list_header">
@@ -236,79 +236,77 @@
         </div>
     </div>
 </div>
-@if ($subscription->status !== 'ended')
-    <div class="col-8">
-        @if(session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <strong>Success!</strong> {{ session('success') }}
-                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>  
-        @endif
-        <div class="QA_section">
-            <div class="white_box_tittle list_header">
-                <h4>Billing </h4>
-            </div>
-            <div>
-                <h6>Next Due Date: <span class="font-weight-bold">{{ $next_due_date ? \Carbon\Carbon::parse($next_due_date)->format('F d, Y') : '-' }} </span></h6>
-                <h6>Previous Balance: <span class="font-weight-bold">{{ number_format($prev_bal, 2) }}</span></h6>
-                <h6>Next Amount Due: <span class="font-weight-bold">{{ number_format($next_amount_due, 2) }}</span></h6>
-                <h6>Total Next Due: <span class="font-weight-bold">{{ number_format($total_due, 2) }}</span></h6>
-            </div>
-            <table class="table table-bordered mt-4">
-                <thead>
+<div class="col-8">
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Success!</strong> {{ session('success') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>  
+    @endif
+    <div class="QA_section">
+        <div class="white_box_tittle list_header">
+            <h4>Billing </h4>
+        </div>
+        <div>
+            <h6>Next Due Date: <span class="font-weight-bold">{{ $next_due_date ? \Carbon\Carbon::parse($next_due_date)->format('F d, Y') : '-' }} </span></h6>
+            <h6>Previous Balance: <span class="font-weight-bold">{{ number_format($prev_bal, 2) }}</span></h6>
+            <h6>Next Amount Due: <span class="font-weight-bold">{{ number_format($next_amount_due, 2) }}</span></h6>
+            <h6>Total Next Due: <span class="font-weight-bold">{{ number_format($total_due, 2) }}</span></h6>
+        </div>
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Due Date</th>
+                    <th>Payment Date</th>
+                    <th>Amount Due</th>
+                    <th>Discount</th>
+                    <th>Penalty</th>
+                    <th>Amount Paid</th>
+                    <th>Balance</th>
+                    @if($subscription->status == 'active')
+                        <th>Actions</th>
+                    @endif
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($subscription->billing as $k => $bill)
                     <tr>
-                        <th>#</th>
-                        <th>Due Date</th>
-                        <th>Payment Date</th>
-                        <th>Amount Due</th>
-                        <th>Discount</th>
-                        <th>Penalty</th>
-                        <th>Amount Paid</th>
-                        <th>Balance</th>
+                        <td>{{ ++$k }}</td>
+                        <td>{{ \Carbon\Carbon::parse($bill->due_date)->format('F d, Y') }}</td>
+                        <td>{{ $bill->payment_date ? \Carbon\Carbon::parse($bill->payment_date)->format('F d, Y') : '' }}</td>
+                        <td>{{ number_format($bill->amount_due, 2) }}</td>
+                        <td>{{ $bill->status == 'paid' ? number_format($bill->discount, 2) : '' }}</td>
+                        <td>{{ $bill->penalty ? number_format($bill->penalty, 2) : '' }}</td>
+                        <td>{{ $bill->amount_paid ? number_format($bill->amount_paid, 2) : '' }}</td>
+                        <td>{{ number_format($bill->balance, 2) }}</td>
+
                         @if($subscription->status == 'active')
-                            <th>Actions</th>
+                            <td>
+                                @if($bill->status == 'unpaid')
+                                    <a href="{{ url('billing/pay', $bill->id) }}" class="btn btn-warning btn-sm round">Pay </a>
+                                @elseif($bill->status == 'paid')
+                                    <a href="{{ url('billing/view', $bill->id) }}" class="btn btn-success btn-sm round">View </a>
+                                    @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
+                                    <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
+                                    @endif
+                                @else
+                                    No payment.
+                                    @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
+                                    <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
+                                    @endif
+                                @endif
+                                <button class="btn btn-secondary btn-sm round" id="demo{{ $bill->id }}" onclick="copyToClipboard(document.getElementById('demo{{ $bill->id }}').getAttribute('data-url'))" data-url="{{ url('billing-statement', encrypt($bill->id)) }}">Get Link</button>
+                            </td>
                         @endif
                     </tr>
-                </thead>
-                <tbody>
-                    @foreach($subscription->billing as $k => $bill)
-                        <tr>
-                            <td>{{ ++$k }}</td>
-                            <td>{{ \Carbon\Carbon::parse($bill->due_date)->format('F d, Y') }}</td>
-                            <td>{{ $bill->payment_date ? \Carbon\Carbon::parse($bill->payment_date)->format('F d, Y') : '' }}</td>
-                            <td>{{ number_format($bill->amount_due, 2) }}</td>
-                            <td>{{ $bill->status == 'paid' ? number_format($bill->discount, 2) : '' }}</td>
-                            <td>{{ $bill->penalty ? number_format($bill->penalty, 2) : '' }}</td>
-                            <td>{{ $bill->amount_paid ? number_format($bill->amount_paid, 2) : '' }}</td>
-                            <td>{{ number_format($bill->balance, 2) }}</td>
-
-                            @if($subscription->status == 'active')
-                                <td>
-                                    @if($bill->status == 'unpaid')
-                                        <a href="{{ url('billing/pay', $bill->id) }}" class="btn btn-warning btn-sm round">Pay </a>
-                                    @elseif($bill->status == 'paid')
-                                        <a href="{{ url('billing/view', $bill->id) }}" class="btn btn-success btn-sm round">View </a>
-                                        @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
-                                        <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
-                                        @endif
-                                    @else
-                                        No payment.
-                                        @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
-                                        <a href="{{ url('billing/edit', $bill->id) }}" class="btn btn-primary btn-sm round">Edit </a>
-                                        @endif
-                                    @endif
-                                    <button class="btn btn-secondary btn-sm round" id="demo{{ $bill->id }}" onclick="copyToClipboard(document.getElementById('demo{{ $bill->id }}').getAttribute('data-url'))" data-url="{{ url('billing-statement', encrypt($bill->id)) }}">Get Link</button>
-                                </td>
-                            @endif
-                        </tr>
-                    @endforeach 
-                </tbody>
-            </table>
-        </div>
+                @endforeach 
+            </tbody>
+        </table>
     </div>
-@endif
+</div>
 
 @endsection
 

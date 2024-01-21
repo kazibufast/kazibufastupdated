@@ -303,9 +303,18 @@ class BillingController extends Controller
 
     public function pastDues()
     {
-
-        $billings   =   Billing::where('status', 'unpaid')->where('due_date', '<', Carbon::now()->subDays(7)->toDateString())->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
-
+        //original query
+        // $billings   =   Billing::with('subscription')->where('status', 'unpaid')->where('due_date', '<', Carbon::now()->subDays(7)->toDateString())->orderBy('due_date', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $billings = Billing::with('subscription')
+                            ->where('status', 'unpaid')
+                            ->where('due_date', '<', Carbon::now()->subDays(7)->toDateString())
+                            ->where('branch_id', env('DEFAULT_BRANCH'))
+                            ->whereHas('subscription', function ($query) {
+                                $query->where('status', 'active');
+                            })
+                            ->orderBy('due_date', 'asc')
+                            ->get();
+                            
         return view('billing.past_dues', compact('billings'));
     }
 
