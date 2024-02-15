@@ -125,7 +125,9 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('view/{id}', [BillingController::class, 'view']);
         Route::get('edit/{id}', [BillingController::class, 'edit']);
         Route::get('pay/{id}', [BillingController::class, 'payView']);
+        Route::get('pay-disconnect/{id}', [BillingController::class, 'payDisconnect']);
         Route::post('submit-payment/{id}', [BillingController::class, 'submitPayment']);
+        Route::post('submit-disconnection-payment/{id}', [BillingController::class, 'submitDisconnectionPayment']);
         Route::post('submit-update-payment/{id}', [BillingController::class, 'submitUpdatePayment']);
         Route::post('multi-print', [BillingController::class, 'multiplePrint']);
         Route::post('multi-print-billing', [BillingController::class, 'multiplePrintBilling']);

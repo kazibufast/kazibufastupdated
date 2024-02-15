@@ -122,117 +122,119 @@
                 </div>
                 <button type="submit" class="btn btn-primary mt-3">Update</button>
             </form>
-            <hr>
             @endif
-            <h4>Update Subscription Status</h4>
-            <form class="mt-4" action="{{ url('subscriptions/update-status', $subscription->id) }}" method="post">
-                @csrf
-                <div class="form-row">
-                    <div class="form-group col-12">
-                        <label for="remarks">Status</label>
-                        <select name="status" id="status" class="form-control" required>
-                            <option value="" selected disabled>Select Status</option>
-                            @if($subscription->status == 'for-activation')
-                                <option value="active">Activate</option>
-                            @endif
-                            @if($subscription->status == "ended")
-                                <option value="re-subscribe">Re-subscribe</option>
-                            @endif
-                            @if($subscription->status == "active")
-                                <option value="ended">End Subscription</option>
-                            @endif
-                        </select>
+            @if ($subscription->status !== 'active')
+                <hr>
+                <h4>Update Subscription Status</h4>
+                <form class="mt-4" action="{{ url('subscriptions/update-status', $subscription->id) }}" method="post">
+                    @csrf
+                    <div class="form-row">
+                        <div class="form-group col-12">
+                            <label for="remarks">Status</label>
+                            <select name="status" id="status" class="form-control" required>
+                                <option value="" selected disabled>Select Status</option>
+                                @if($subscription->status == 'for-activation')
+                                    <option value="active">Activate</option>
+                                @endif
+                                @if($subscription->status == "ended")
+                                    <option value="re-subscribe">Re-subscribe</option>
+                                @endif
+                                @if($subscription->status == "active")
+                                    <option value="ended">End Subscription</option>
+                                @endif
+                            </select>
+                        </div>
                     </div>
-                </div>
-                @if($subscription->status == "ended")
-                <div class="form-row" id="resubscribeForm" hidden>
-                    <div class="form-group col-12">
-                        <label for="transaction_date">Reconnection Date</label>
-                        <input type="date" id="transaction_date" name="transaction_date" class="form-control">
+                    @if($subscription->status == "ended")
+                    <div class="form-row" id="resubscribeForm" hidden>
+                        <div class="form-group col-12">
+                            <label for="transaction_date">Reconnection Date</label>
+                            <input type="date" id="transaction_date" name="transaction_date" class="form-control">
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="previous_balance">Previous Balance</label>
+                            <input type="text" name="prev_balance" id="previous_balance" value="{{ number_format($balance, 2) }}" class="form-control" required readonly>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="fee">Reconnection Fee</label>
+                            <input type="number" min="0" name="fee" id="reconnection_fee" placeholder="Enter reconnection fees" value="0" class="form-control" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="penalty">Penalty</label>
+                            <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="penalty">Amount to be Paid</label>
+                            <input type="text" id="amount_to_pay" value="0" class="form-control" readonly>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="payment_mode">Payment Mode</label>
+                            <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
+                                <option value="" selected disabled>Select payment mode</option>
+                                <option value="cash" {{ old('payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                                <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                                <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                                <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="amount_paid">Amount Paid</label>
+                            <input type="number" min="0" name="amount_paid" id="amount_paid" placeholder="Enter amount paid" value="0" class="form-control" required>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="remarks">Remarks</label>
+                            <textarea class="form-control" name="remarks" id="remarks" cols="5" rows="3"></textarea>
+                        </div>
+                        <h4>Balance: <span id="total_balance">{{ number_format($balance, 2) }}</span></h4>
                     </div>
-                    <div class="form-group col-12">
-                        <label for="previous_balance">Previous Balance</label>
-                        <input type="text" name="prev_balance" id="previous_balance" value="{{ number_format($balance, 2) }}" class="form-control" required readonly>
+                    @endif
+                    @if($subscription->status == 'for-activation')
+                    <div class="form-row" id="activeForm" hidden>
+                        <div class="form-group col-12">
+                            <label for="id">Activation Date</label>
+                            <input type="date" name="activation_date" class="form-control">
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="id">Installation Fee</label>
+                            <input type="number" min="0" name="installation_fee" placeholder="Enter installation fee" class="form-control">
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="installation_fee_payment_mode">Payment Mode for Installation Fee</label>
+                            <select class="form-control @error('installation_fee_payment_mode') is-invalid @enderror" name="installation_fee_payment_mode" id="installation_fee_payment_mode">
+                                <option value="" selected disabled>Select payment mode</option>
+                                <option value="cash" {{ old('installation_fee_payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                                <option value="gcash" {{ old('installation_fee_payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                                <option value="paymaya" {{ old('installation_fee_payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                                <option value="bank_transfer" {{ old('installation_fee_payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="id">Other Fees</label>
+                            <input type="number" min="0" name="other_fee" placeholder="Enter other fees" class="form-control">
+                        </div>
+                        <div class="form-group col-12">
+                            <label for="other_fee_payment_mode">Payment Mode for Other Fees</label>
+                            <select class="form-control @error('other_fee_payment_mode') is-invalid @enderror" name="other_fee_payment_mode" id="other_fee_payment_mode">
+                                <option value="" selected disabled>Select payment mode</option>
+                                <option value="cash" {{ old('other_fee_payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
+                                <option value="gcash" {{ old('other_fee_payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
+                                <option value="paymaya" {{ old('other_fee_payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
+                                <option value="bank_transfer" {{ old('other_fee_payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group col-12">
-                        <label for="fee">Reconnection Fee</label>
-                        <input type="number" min="0" name="fee" id="reconnection_fee" placeholder="Enter reconnection fees" value="0" class="form-control" required>
+                    @endif
+                    @if($subscription->status == 'active')
+                    <div class="form-row" id="endForm" hidden>
+                        <div class="form-group col-12">
+                            <label for="ed">End Date</label>
+                            <input type="date" name="end_date" class="form-control">
+                        </div>
                     </div>
-                    <div class="form-group col-12">
-                        <label for="penalty">Penalty</label>
-                        <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="penalty">Amount to be Paid</label>
-                        <input type="text" id="amount_to_pay" value="0" class="form-control" readonly>
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="payment_mode">Payment Mode</label>
-                        <select class="form-control @error('payment_mode') is-invalid @enderror" name="payment_mode" id="payment_mode">
-                            <option value="" selected disabled>Select payment mode</option>
-                            <option value="cash" {{ old('payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
-                            <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
-                            <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
-                            <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
-                        </select>
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="amount_paid">Amount Paid</label>
-                        <input type="number" min="0" name="amount_paid" id="amount_paid" placeholder="Enter amount paid" value="0" class="form-control" required>
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="remarks">Remarks</label>
-                        <textarea class="form-control" name="remarks" id="remarks" cols="5" rows="3"></textarea>
-                    </div>
-                    <h4>Balance: <span id="total_balance">{{ number_format($balance, 2) }}</span></h4>
-                </div>
-                @endif
-                @if($subscription->status == 'for-activation')
-                <div class="form-row" id="activeForm" hidden>
-                    <div class="form-group col-12">
-                        <label for="id">Activation Date</label>
-                        <input type="date" name="activation_date" class="form-control">
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="id">Installation Fee</label>
-                        <input type="number" min="0" name="installation_fee" placeholder="Enter installation fee" class="form-control">
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="installation_fee_payment_mode">Payment Mode for Installation Fee</label>
-                        <select class="form-control @error('installation_fee_payment_mode') is-invalid @enderror" name="installation_fee_payment_mode" id="installation_fee_payment_mode">
-                            <option value="" selected disabled>Select payment mode</option>
-                            <option value="cash" {{ old('installation_fee_payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
-                            <option value="gcash" {{ old('installation_fee_payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
-                            <option value="paymaya" {{ old('installation_fee_payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
-                            <option value="bank_transfer" {{ old('installation_fee_payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
-                        </select>
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="id">Other Fees</label>
-                        <input type="number" min="0" name="other_fee" placeholder="Enter other fees" class="form-control">
-                    </div>
-                    <div class="form-group col-12">
-                        <label for="other_fee_payment_mode">Payment Mode for Other Fees</label>
-                        <select class="form-control @error('other_fee_payment_mode') is-invalid @enderror" name="other_fee_payment_mode" id="other_fee_payment_mode">
-                            <option value="" selected disabled>Select payment mode</option>
-                            <option value="cash" {{ old('other_fee_payment_mode') == 'cash' ? 'selected' : '' }}>Cash</option>
-                            <option value="gcash" {{ old('other_fee_payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
-                            <option value="paymaya" {{ old('other_fee_payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
-                            <option value="bank_transfer" {{ old('other_fee_payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
-                        </select>
-                    </div>
-                </div>
-                @endif
-                @if($subscription->status == 'active')
-                <div class="form-row" id="endForm" hidden>
-                    <div class="form-group col-12">
-                        <label for="ed">End Date</label>
-                        <input type="date" name="end_date" class="form-control">
-                    </div>
-                </div>
-                @endif
-                <button type="submit" id="activateSub" class="btn btn-primary mt-3" disabled>Update</button>
-            </form>
+                    @endif
+                    <button type="submit" id="activateSub" class="btn btn-primary mt-3" disabled>Update</button>
+                </form>
+            @endif
         </div>
     </div>
 </div>
@@ -287,6 +289,7 @@
                             <td>
                                 @if($bill->status == 'unpaid')
                                     <a href="{{ url('billing/pay', $bill->id) }}" class="btn btn-warning btn-sm round">Pay </a>
+                                    <a href="{{ url('billing/pay-disconnect', $bill->id) }}" class="btn btn-danger btn-sm round">Disconnect </a>
                                 @elseif($bill->status == 'paid')
                                     <a href="{{ url('billing/view', $bill->id) }}" class="btn btn-success btn-sm round">View </a>
                                     @if($subscription->billing()->where('status', '!=', 'unpaid')->orderBy('due_date', 'desc')->first()->id == $bill->id)
