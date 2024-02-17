@@ -252,44 +252,115 @@ class BillingController extends Controller
     public function submitDisconnectionPayment(Request $request, $id)
     {
         $this->validate($request, [
-            'payment'       =>  'required',
-            'payment_date'  =>  'required',
+            'payment'       =>  'nullable',
+            'payment_date'  =>  'nullable',
             'payment_mode'  =>  'required',
-            'discount'      =>  'required|min:0',
+            'discount'      =>  'nullable|min:0',
             'penalty'       =>  'nullable|min:0'
         ]);
 
         $pay                            =   Billing::findOrFail($id);
+
         if($pay->status == 'unpaid'){
-            $pay1                       =   $pay;
-            $subscription               =   Subscription::find($pay->subscription_id);
-            $subscription1              =   $subscription;
-            $subscription->status       =   "ended";
-            $subscription->end_date     =   \Carbon\Carbon::now();
-            $subscription->save();
 
-            $data               =   new DataHistory;
-            $data->type         =   'subscription';
-            $data->description  =   'Updated subscription status';
-            $data->new_data     =   json_encode($subscription);
-            $data->prev_data    =   json_encode($subscription1);
-            $data->user_id      =   \Auth::user()->id;
-            $data->branch_id    =   env('DEFAULT_BRANCH');
-            $data->save();
+            if ($request->payment_mode == 'no_payment') {
+                $pay1                       =   $pay;
+                $subscription               =   Subscription::find($pay->subscription_id);
+                $subscription1              =   $subscription;
+                $subscription->status       =   "ended";
+                $subscription->end_date     =   \Carbon\Carbon::now();
+                $subscription->save();
+    
+                $data               =   new DataHistory;
+                $data->type         =   'subscription';
+                $data->description  =   'Updated subscription status';
+                $data->new_data     =   json_encode($subscription);
+                $data->prev_data    =   json_encode($subscription1);
+                $data->user_id      =   \Auth::user()->id;
+                $data->branch_id    =   env('DEFAULT_BRANCH');
+                $data->save();
+    
+                //update client status to active 
+                $client = User::find($subscription->user_id);
+                $client->status = "inactive";
+                $client->save();
 
-            //update client status to active 
-            $client = User::find($subscription->user_id);
-            $client->status = "inactive";
-            $client->save();
+                return redirect('subscriptions/view/'.$pay->subscription_id)->withSuccess('Subscription and Billing disconnected successfully!');
+            } else {
 
-            if ($request->penalty > 0.00 && $pay->is_penalty_paid == false && $request->payment >= 100) {
+                $pay1                       =   $pay;
+                $subscription               =   Subscription::find($pay->subscription_id);
+                $subscription1              =   $subscription;
+                $subscription->status       =   "ended";
+                $subscription->end_date     =   \Carbon\Carbon::now();
+                $subscription->save();
+
+                $data               =   new DataHistory;
+                $data->type         =   'subscription';
+                $data->description  =   'Updated subscription status';
+                $data->new_data     =   json_encode($subscription);
+                $data->prev_data    =   json_encode($subscription1);
+                $data->user_id      =   \Auth::user()->id;
+                $data->branch_id    =   env('DEFAULT_BRANCH');
+                $data->save();
+
+                //update client status to active 
+                $client = User::find($subscription->user_id);
+                $client->status = "inactive";
+                $client->save();
+
+                if ($request->penalty > 0.00 && $pay->is_penalty_paid == false && $request->payment >= 100) {
+                    $cashflow                   =   new CashFlow;
+                    $cashflow->transacted_by    =   \Auth::user()->id;
+                    $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
+                    $cashflow->type             =   'in';
+                    $cashflow->reference_number =   strtoupper(Str::random(10));
+                    $cashflow->date             =   $request->payment_date;
+                    $cashflow->debit_amount     =   $request->penalty;
+                    $cashflow->billing_id       =   $pay->id;
+                    $cashflow->subscription_id  =   $subscription->id;
+                    $cashflow->user_id          =   $subscription->user->id;
+                    $cashflow->payment_mode     =   $request->payment_mode;
+                    $cashflow->notes            =   $request->notes;
+                    $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                    $cashflow->save();
+                }
+
+                $partial_balance            =   $request->payment - $request->penalty;
+                $balance                    =   $pay->amount_due - ($partial_balance + $request->discount);
+                $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
+        
+                $pay->amount_paid           =   $request->payment;
+                $pay->discount              =   $request->discount;
+                $pay->penalty               =   $request->penalty;
+                if ($request->payment >= 100 && $request->penalty > 0.00 && $pay->is_penalty_paid == false) {
+                    $pay->is_penalty_paid   = 1;
+                }
+                $pay->payment_date          =   $request->payment_date;
+                $pay->status                = ($balance == 0) ? 'paid' : 'unpaid';
+                $pay->transacted_by         =   \Auth::user()->id;
+                $pay->balance               =   $balance;
+                $pay->payment_mode          =   $request->payment_mode;
+                $pay->notes                 =   $request->notes;
+                $pay->branch_id             =   env('DEFAULT_BRANCH');
+                $pay->save();
+        
+                $data               =   new DataHistory;
+                $data->type         =   'payment';
+                $data->description  =   'Billing payment';
+                $data->new_data     =   json_encode($pay);
+                $data->prev_data    =   json_encode($pay1);
+                $data->user_id      =   \Auth::user()->id;
+                $data->branch_id    =   env('DEFAULT_BRANCH');
+                $data->save();
+        
                 $cashflow                   =   new CashFlow;
                 $cashflow->transacted_by    =   \Auth::user()->id;
-                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
+                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
                 $cashflow->type             =   'in';
                 $cashflow->reference_number =   strtoupper(Str::random(10));
                 $cashflow->date             =   $request->payment_date;
-                $cashflow->debit_amount     =   $request->penalty;
+                $cashflow->debit_amount     =   $partial_balance;
                 $cashflow->billing_id       =   $pay->id;
                 $cashflow->subscription_id  =   $subscription->id;
                 $cashflow->user_id          =   $subscription->user->id;
@@ -297,53 +368,11 @@ class BillingController extends Controller
                 $cashflow->notes            =   $request->notes;
                 $cashflow->branch_id        =   env('DEFAULT_BRANCH');
                 $cashflow->save();
-            }
 
-            $partial_balance            =   $request->payment - $request->penalty;
-            $balance                    =   $pay->amount_due - ($partial_balance + $request->discount);
-            $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
-    
-            $pay->amount_paid           =   $request->payment;
-            $pay->discount              =   $request->discount;
-            $pay->penalty               =   $request->penalty;
-            if ($request->payment >= 100 && $request->penalty > 0.00 && $pay->is_penalty_paid == false) {
-                $pay->is_penalty_paid   = 1;
+                return redirect('billing/view/'.$pay->id)->withSuccess('Disconnection paid successfully!');
+
             }
-            $pay->payment_date          =   $request->payment_date;
-            $pay->status                =   'paid';
-            $pay->transacted_by         =   \Auth::user()->id;
-            $pay->balance               =   $balance;
-            $pay->payment_mode          =   $request->payment_mode;
-            $pay->notes                 =   $request->notes;
-            $pay->branch_id             =   env('DEFAULT_BRANCH');
-            $pay->save();
-    
-            $data               =   new DataHistory;
-            $data->type         =   'payment';
-            $data->description  =   'Billing payment';
-            $data->new_data     =   json_encode($pay);
-            $data->prev_data    =   json_encode($pay1);
-            $data->user_id      =   \Auth::user()->id;
-            $data->branch_id    =   env('DEFAULT_BRANCH');
-            $data->save();
-    
-            $cashflow                   =   new CashFlow;
-            $cashflow->transacted_by    =   \Auth::user()->id;
-            $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
-            $cashflow->type             =   'in';
-            $cashflow->reference_number =   strtoupper(Str::random(10));
-            $cashflow->date             =   $request->payment_date;
-            $cashflow->debit_amount     =   $partial_balance;
-            $cashflow->billing_id       =   $pay->id;
-            $cashflow->subscription_id  =   $subscription->id;
-            $cashflow->user_id          =   $subscription->user->id;
-            $cashflow->payment_mode     =   $request->payment_mode;
-            $cashflow->notes            =   $request->notes;
-            $cashflow->branch_id        =   env('DEFAULT_BRANCH');
-            $cashflow->save();
         }
-
-        return redirect('billing/view/'.$pay->id)->withSuccess('Disconnection paid successfully!');
     }
 
     public function view($id)

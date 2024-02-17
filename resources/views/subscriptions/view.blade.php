@@ -423,7 +423,9 @@
             amountPaid = 0;
         }
 
-        if (amountPaid > 0 && transactionDate !== "") {
+        if (prevBalance == 0) {
+            $("#activateSub").attr('disabled', false);
+        } else if (amountPaid > 0 && transactionDate !== "") {
             $("#activateSub").attr('disabled', false);
         } else {
             $("#activateSub").attr('disabled', true);

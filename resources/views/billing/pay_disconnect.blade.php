@@ -1,6 +1,12 @@
 @extends('layouts.master')
 @section('title', 'Billing')
-
+@section('styles')
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+@endsection
 @section('content')
 <div class="col-4">
     <div class="QA_section card mb-4">
@@ -68,8 +74,6 @@
                 </tr>
                 @endif
             </table>
-           
-
         </div>
     </div>
 </div>
@@ -153,6 +157,7 @@
                         <option value="gcash" {{ old('payment_mode') == 'gcash' ? 'selected' : '' }}>GCash</option>
                         <option value="paymaya" {{ old('payment_mode') == 'paymaya' ? 'selected' : '' }}>Paymaya</option>
                         <option value="bank_transfer" {{ old('payment_mode') == 'bank_transfer' ? 'selected' : '' }}>Bank Transfer</option>
+                        <option value="no_payment" {{ old('payment_mode') == 'no_payment' ? 'selected' : '' }}>No Payment</option>
                     </select>
                     @error('payment_mode')
                     <div class="invalid-feedback">
@@ -172,39 +177,42 @@
                     @enderror
                 </div>
             </div>
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="discount">Discount</label>
-                    <input type="number" min="0" class="form-control @error('discount') is-invalid @enderror" name="discount" id="discount" placeholder="Enter discount amount" value="{{ old('discount', 0) }}">
-                    @error('discount')
-                    <div class="invalid-feedback">
-                        {{ $message }}
+            <div class="paymentContainer">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="discount">Discount</label>
+                        <input type="number" min="0" class="form-control @error('discount') is-invalid @enderror" name="discount" id="discount" placeholder="Enter discount amount" value="{{ old('discount', 0) }}">
+                        @error('discount')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
                     </div>
-                    @enderror
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="penalty">Penalty</label>
+                        <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty',(today()->diffInDays($billing->due_date) >= 8 && strtotime($billing->due_date) <= strtotime('today') ? '100' : '0')) }}" readonly>
+                        @error('penalty')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="payment">Payment</label>
+                        <input type="number" min="1" class="form-control @error('payment') is-invalid @enderror" name="payment" id="payment" placeholder="Enter payment amount" value="{{ old('payment') }}">
+                        @error('payment')
+                        <div class="invalid-feedback">
+                            {{ $message }}
+                        </div>
+                        @enderror
+                    </div>
                 </div>
             </div>
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="penalty">Penalty</label>
-                    <input type="number" min="0" class="form-control @error('penalty') is-invalid @enderror" name="penalty" id="penalty" placeholder="Enter penalty amount" value="{{ old('penalty',(today()->diffInDays($billing->due_date) >= 8 && strtotime($billing->due_date) <= strtotime('today') ? '100' : '0')) }}" readonly>
-                    @error('penalty')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                    @enderror
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-6">
-                    <label for="payment">Payment</label>
-                    <input type="number" min="1" class="form-control @error('payment') is-invalid @enderror" name="payment" id="payment" placeholder="Enter payment amount" value="{{ old('payment') }}">
-                    @error('payment')
-                    <div class="invalid-feedback">
-                        {{ $message }}
-                    </div>
-                    @enderror
-                </div>
-            </div>
+            
             <h4>Balance: <span id="balance">{{ (today()->diffInDays($billing->due_date) >= 8  && strtotime($billing->due_date) <= strtotime('today') ? $billing->amount_due + 100 : $billing->amount_due) }}</span></h4>
 
             <button type="button" id="submitPayment" class="btn btn-primary mt-3">Pay and Disconnect</button>
@@ -276,11 +284,18 @@
         $('#payment_mode').change(function(){
             var val = $('#payment_mode option:selected').val();
 
-            if(val != 'cash'){
+            if (val != 'cash' && val != 'no_payment') {
                 $('#notesContainer').removeAttr('hidden');
-            }else{
+            } else {
                 $('#notesContainer').attr('hidden', true);
             }
+
+            if (val == 'no_payment') {
+                $('.paymentContainer').addClass('hidden');
+            } else {
+                $('.paymentContainer').removeClass('hidden');
+            }
+            
         });
 
         $('#submitPayment').on('click', function(e) {
