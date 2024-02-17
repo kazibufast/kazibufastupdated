@@ -67,7 +67,7 @@
       </a>
     </li>
 
-    <li class="">
+    {{-- <li class="">
       <a href="{{ url('billing/monthly-dues') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>Monthly Dues</span>
@@ -79,7 +79,7 @@
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>On Dues</span>
       </a>
-    </li>
+    </li> --}}
 
     <li class="">
       <a href="{{ url('billing/past-dues') }}" aria-expanded="false">

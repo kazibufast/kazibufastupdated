@@ -71,12 +71,20 @@
                                     {{ ucfirst($billing->status) }}
                                 </span>
                             </td>
-                            <td class="text-dark">
-                                @if($billing->status == 'unpaid' )
-                                    <a href="{{ url('billing/pay', $billing->id) }}" class="btn btn-primary text-white">Pay</a>
-                                @elseif($billing->status == 'paid')
-                                    <a href="{{ url('billing/view', $billing->id) }}" class="btn btn-secondary text-white">View</a>
-                                @endif
+                            <td>
+                                <div class="btn-group dropup">
+                                    <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Action
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        @if($billing->status == 'unpaid' )
+                                            <a href="{{ url('billing/pay', $billing->id) }}" class="dropdown-item">Pay</a>
+                                            <a href="{{ url('billing/pay-disconnect', $billing->id) }}" class="dropdown-item">Disconnect </a>
+                                        @elseif($billing->status == 'paid')
+                                            <a href="{{ url('billing/view', $billing->id) }}" class="dropdown-item">View</a>
+                                        @endif
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
