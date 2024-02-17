@@ -263,9 +263,19 @@ class BillingController extends Controller
         if($pay->status == 'unpaid'){
             $pay1                       =   $pay;
             $subscription               =   Subscription::find($pay->subscription_id);
-
+            $subscription1              =   $subscription;
             $subscription->status       =   "ended";
             $subscription->end_date     =   \Carbon\Carbon::now();
+            $subscription->save();
+
+            $data               =   new DataHistory;
+            $data->type         =   'subscription';
+            $data->description  =   'Updated subscription status';
+            $data->new_data     =   json_encode($subscription);
+            $data->prev_data    =   json_encode($subscription1);
+            $data->user_id      =   \Auth::user()->id;
+            $data->branch_id    =   env('DEFAULT_BRANCH');
+            $data->save();
 
             //update client status to active 
             $client = User::find($subscription->user_id);
