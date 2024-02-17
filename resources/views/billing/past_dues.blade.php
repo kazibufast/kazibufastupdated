@@ -51,6 +51,7 @@
                             <td class="text-dark">
                                 @if($billing->status == 'unpaid' )
                                     <a href="{{ url('billing/pay', $billing->id) }}" class="btn btn-primary text-white">Pay</a>
+                                    <a href="{{ url('billing/pay-disconnect', $billing->id) }}" class="btn btn-danger text-white">Disconnect </a>
                                 @elseif($billing->status == 'paid')
                                     <a href="{{ url('billing/view', $billing->id) }}" class="btn btn-secondary text-white">View</a>
                                 @endif
