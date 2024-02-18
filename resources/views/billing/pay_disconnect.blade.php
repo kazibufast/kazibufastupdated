@@ -215,7 +215,7 @@
             
             <h4>Balance: <span id="balance">{{ (today()->diffInDays($billing->due_date) >= 8  && strtotime($billing->due_date) <= strtotime('today') ? $billing->amount_due + 100 : $billing->amount_due) }}</span></h4>
 
-            <button type="button" id="submitPayment" class="btn btn-primary mt-3">Pay and Disconnect</button>
+            <button type="button" id="submitPayment" class="btn btn-danger mt-3">Pay and Disconnect</button>
         </form>
     </div>
 </div>

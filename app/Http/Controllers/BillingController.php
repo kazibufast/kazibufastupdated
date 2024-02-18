@@ -264,6 +264,14 @@ class BillingController extends Controller
         if($pay->status == 'unpaid'){
 
             if ($request->payment_mode == 'no_payment') {
+                // //check if has penalty 
+                // if ($request->penalty > 0) {
+                //     $pay->penalty = $request->penalty;
+                //     $pay->is_penalty_paid = 0;
+                //     $pay->balance = $pay->balance + $request->penalty;
+                //     $pay->save();
+                // }
+                
                 $pay1                       =   $pay;
                 $subscription               =   Subscription::find($pay->subscription_id);
                 $subscription1              =   $subscription;
@@ -333,9 +341,11 @@ class BillingController extends Controller
                 $pay->amount_paid           =   $request->payment;
                 $pay->discount              =   $request->discount;
                 $pay->penalty               =   $request->penalty;
+
                 if ($request->payment >= 100 && $request->penalty > 0.00 && $pay->is_penalty_paid == false) {
                     $pay->is_penalty_paid   = 1;
                 }
+
                 $pay->payment_date          =   $request->payment_date;
                 $pay->status                = ($balance == 0) ? 'paid' : 'unpaid';
                 $pay->transacted_by         =   \Auth::user()->id;

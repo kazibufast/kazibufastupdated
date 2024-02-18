@@ -24,6 +24,9 @@
                         <th style="width: 10px;"><input type="checkbox" class="checkall" name="checkall"></th>
                         <th scope="col">Account #</th>
                         <th scope="col">Account Name</th>
+                        @if (env('DEFAULT_BRANCH') == 1)
+                            <th scope="col">Installation Address</th>
+                        @endif
                         <th scope="col">Plan</th>
                         <th scope="col">Due Date</th>
                         <th scope="col">Amount Due</th>
@@ -37,6 +40,9 @@
                             <td><input type="checkbox" class="check_multiple" value="{{ $billing->id }}" name="ids[]"></td>
                             <th scope="row"> <a href="{{ url('subscriptions/view', $billing->subscription_id) }}" class="question_content text-dark font-weight-bold"> {{ $billing->subscription->subscription_id }}</a></th>
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->user->name }}</td>
+                            @if (env('DEFAULT_BRANCH') == 1)
+                                <td class="text-dark font-weight-bold">{{ $billing->subscription->installation_address }}</td>
+                            @endif
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->plan->name }}</td>
                             <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
                             <td class="text-dark font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
@@ -48,6 +54,7 @@
                                     {{ ucfirst($billing->status) }}
                                 </span>
                             </td>
+
                             <td class="text-dark">
                                 @if($billing->status == 'unpaid' )
                                     <a href="{{ url('billing/pay', $billing->id) }}" class="btn btn-primary text-white">Pay</a>
