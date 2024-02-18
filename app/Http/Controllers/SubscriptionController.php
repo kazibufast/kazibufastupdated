@@ -345,7 +345,6 @@ class SubscriptionController extends Controller
             } 
 
             if ($request->status == 're-subscribe') {
-
                 $prevBalance = (float) str_replace(',', '', $request->prev_balance);
                 $fee = (float) str_replace(',', '', $request->fee);
                 $penalty = (float) str_replace(',', '', $request->penalty);
@@ -369,16 +368,22 @@ class SubscriptionController extends Controller
                 // $prev_debit_amount = $amountPaid - ($fee + $penalty);
 
                 //get the unpaid previous billing
-                $billing = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
-                $prevBilling = $billing;
-                $billing->payment_date = Carbon::now()->toDateString();
-                $billing->amount_paid = $billing->amount_paid + $paymentForBillingOnly;
-                $billing->balance = $billing->balance - $paymentForBillingOnly;
-                $billing->status = ($billing->balance == 0) ? 'paid' : 'unpaid';
-                $billing->transacted_by = \Auth::user()->id;
-                $billing->payment_mode = $request->payment_mode;
-                $billing->branch_id = env('DEFAULT_BRANCH');
-                $billing->save();
+                if ($prevBalance == 0) {
+                    $billing = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
+                    $prevBilling = $billing;
+                    $billing->payment_date = Carbon::now()->toDateString();
+                    if ($request->penalty > 0) {
+                        $billing->penalty = $request->penalty;
+                        $billing->is_penalty_paid = 1;
+                    }
+                    $billing->amount_paid = $billing->amount_paid + $paymentForBillingOnly;
+                    $billing->balance = $billing->balance - $paymentForBillingOnly;
+                    $billing->status = ($billing->balance == 0) ? 'paid' : 'unpaid';
+                    $billing->transacted_by = \Auth::user()->id;
+                    $billing->payment_mode = $request->payment_mode;
+                    $billing->branch_id = env('DEFAULT_BRANCH');
+                    $billing->save();
+                }
                 
                 if($fee > 0){
                     $cashflow                   =   new CashFlow;

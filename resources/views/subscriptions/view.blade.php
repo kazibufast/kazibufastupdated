@@ -161,7 +161,7 @@
                         </div>
                         <div class="form-group col-12">
                             <label for="penalty">Penalty</label>
-                            <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="0" class="form-control" required>
+                            <input type="number" min="0" name="penalty" id="reconnection_penalty" placeholder="Enter reconnection penalty" value="{{ floatval($balance) > 0 ? 100 : 0 }}" class="form-control" required readonly>
                         </div>
                         <div class="form-group col-12">
                             <label for="penalty">Amount to be Paid</label>
@@ -315,7 +315,11 @@
 
 @section('scripts')
 <script>
-    $(document).ready(function(){
+    $(document).ready(function(){ 
+
+        getTotalReconnectionBalance();
+        getTotalToBePaid();
+
         $('#status').change(function(){
             var val = $('#status option:selected').val();
 
@@ -388,13 +392,13 @@
             amountPaid = 0;
         }
 
-        if (amountPaid > 0 && transactionDate !== "") {
+        var total_balance = (prevBalance + connectionFee + penaltyFee) - amountPaid;
+
+        if (transactionDate !== "" && total_balance == 0) {
             $("#activateSub").attr('disabled', false);
         } else {
             $("#activateSub").attr('disabled', true);
         }
-
-        var total_balance = (prevBalance + connectionFee + penaltyFee) - amountPaid;
 
         $("#total_balance").text(total_balance.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'));
     }
@@ -423,15 +427,18 @@
             amountPaid = 0;
         }
 
-        if (prevBalance == 0) {
-            $("#activateSub").attr('disabled', false);
-        } else if (amountPaid > 0 && transactionDate !== "") {
-            $("#activateSub").attr('disabled', false);
-        } else {
-            $("#activateSub").attr('disabled', true);
-        }
-
         var total_balance = prevBalance + connectionFee + penaltyFee;
+
+        // if (prevBalance == 0) {
+        //     $("#activateSub").attr('disabled', false);
+        // } else if (amountPaid > 0 && transactionDate !== "") {
+        //     $("#activateSub").attr('disabled', false);
+        // } else if (amountPaid == total_balance) {
+        //     $("#activateSub").attr('disabled', false);
+        // } else {
+        //     $("#activateSub").attr('disabled', true);
+        // }
+
         $("#amount_to_pay").val(total_balance.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'));
     }
 
