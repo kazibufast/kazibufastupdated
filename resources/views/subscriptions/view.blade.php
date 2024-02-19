@@ -315,10 +315,39 @@
 
 @section('scripts')
 <script>
+
+$('#status').change(function(){
+            var val = $('#status option:selected').val();
+
+            if(val == 'active'){
+                $('#activeForm').removeAttr('hidden');
+                $('#activeForm input').attr('required', true);
+                $('#activateSub').attr('disabled', false);
+
+                
+                // $('#endForm').attr('hidden', true);
+                // $('#endForm input').removeAttr('required');
+            }
+
+            if(val == 're-subscribe'){
+                $('#resubscribeForm').removeAttr('hidden');
+                $('#resubscribeForm input').attr('required', true);
+                $('#activateSub').attr('disabled', true);
+            }
+
+            if(val == 'ended'){
+                $('#endForm').removeAttr('hidden');
+                $('#endForm input').attr('required', true);
+                $('#activateSub').attr('disabled', false);
+
+                // $('#activeForm').attr('hidden', true);
+                // $('#activeForm input').removeAttr('required');
+            }
+        });
     $(document).ready(function(){ 
 
-        getTotalReconnectionBalance();
-        getTotalToBePaid();
+        // getTotalReconnectionBalance();
+        // getTotalToBePaid();
 
         $('#status').change(function(){
             var val = $('#status option:selected').val();
