@@ -368,9 +368,10 @@ class SubscriptionController extends Controller
                 // $prev_debit_amount = $amountPaid - ($fee + $penalty);
 
                 //get the unpaid previous billing
+                $billing = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
+                $prevBilling = $billing;
+
                 if ($prevBalance == 0) {
-                    $billing = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
-                    $prevBilling = $billing;
                     $billing->payment_date = Carbon::now()->toDateString();
                     if ($request->penalty > 0) {
                         $billing->penalty = $request->penalty;
@@ -384,7 +385,7 @@ class SubscriptionController extends Controller
                     $billing->branch_id = env('DEFAULT_BRANCH');
                     $billing->save();
                 }
-                
+
                 if($fee > 0){
                     $cashflow                   =   new CashFlow;
                     $cashflow->transacted_by    =   \Auth::user()->id;
@@ -489,7 +490,7 @@ class SubscriptionController extends Controller
                     $data->branch_id    =   env('DEFAULT_BRANCH');
                     $data->save();
                 } 
-
+                
                 //update subscription histories
                 $subscriptionHistories = new SubscriptionHistory;
                 $subscriptionHistories->user_id = $subscription->user_id;
