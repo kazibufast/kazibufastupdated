@@ -16,8 +16,8 @@ class CashFlowController extends Controller
         $to     =   Carbon::now()->endOfMonth()->toDateString();
 
         if($request->has('from') && $request->has('to')){
-            $from   =   $request->from;
-            $to     =   $request->to;
+            $from = Carbon::parse($request->from)->startOfDay();
+            $to = Carbon::parse($request->to)->endOfDay();
         }
 
         $beginning_balance  =   0;
@@ -32,8 +32,12 @@ class CashFlowController extends Controller
                 $ending_balance     =   (CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount'));
             }
         }
-       
+        
         $cashflows          =   CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->orderBy('created_at', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
+
+        //retain the original format of date for the default value of input type date in view 
+        $from = $request->from;
+        $to = $request->to;
 
         return view('cashflow.index', compact('from', 'to', 'cashflows', 'beginning_balance', 'ending_balance'));
     }
