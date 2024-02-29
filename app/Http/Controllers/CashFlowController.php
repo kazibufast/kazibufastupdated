@@ -12,33 +12,47 @@ class CashFlowController extends Controller
 {
     public function index(Request $request)
     {
-        $from   =   Carbon::now()->startOfMonth()->toDateString();
-        $to     =   Carbon::now()->endOfMonth()->toDateString();
+        $from = Carbon::now()->startOfMonth()->toDateString();
+        $to = Carbon::now()->endOfMonth()->toDateString();
 
-        if($request->has('from') && $request->has('to')){
+        if ($request->has('from') && $request->has('to')) {
             $from = Carbon::parse($request->from)->startOfDay();
             $to = Carbon::parse($request->to)->endOfDay();
         }
 
-        $beginning_balance  =   0;
-        $ending_balance     =   0;
+        $beginning_balance = 0;
+        $ending_balance = 0;
 
-        if(CashFlow::where('created_at', '<', $from)->count() > 0){
-            $beginning_balance  =   CashFlow::where('created_at', '<', $from)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('created_at', '<', $from)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount');
-            $ending_balance     =   $beginning_balance + (CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('created_at', '>=', $from)->where('date', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount'));
-
-        }else{
-            if(CashFlow::where('created_at', '>=', $from)->count() > 0){
-                $ending_balance     =   (CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('debit_amount') - CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->where('branch_id', env('DEFAULT_BRANCH'))->sum('credit_amount'));
-            }
+        if (CashFlow::where('created_at', '<', $from)->count() > 0) {
+            $beginning_balance = CashFlow::where('created_at', '<', $from)
+                ->where('branch_id', env('DEFAULT_BRANCH'))
+                ->sum('debit_amount') - CashFlow::where('created_at', '<', $from)
+                ->where('branch_id', env('DEFAULT_BRANCH'))
+                ->sum('credit_amount');
+            
+            $ending_balance = $beginning_balance + (
+                CashFlow::whereBetween('created_at', [$from, $to])
+                    ->where('branch_id', env('DEFAULT_BRANCH'))
+                    ->sum('debit_amount') - CashFlow::whereBetween('created_at', [$from, $to])
+                    ->where('branch_id', env('DEFAULT_BRANCH'))
+                    ->sum('credit_amount')
+            );
+        } elseif (CashFlow::where('created_at', '>=', $from)->count() > 0) {
+            $ending_balance = CashFlow::whereBetween('created_at', [$from, $to])
+                ->where('branch_id', env('DEFAULT_BRANCH'))
+                ->sum('debit_amount') - CashFlow::whereBetween('created_at', [$from, $to])
+                ->where('branch_id', env('DEFAULT_BRANCH'))
+                ->sum('credit_amount');
         }
-        
-        $cashflows          =   CashFlow::where('created_at', '>=', $from)->where('created_at', '<=', $to)->orderBy('created_at', 'asc')->where('branch_id', env('DEFAULT_BRANCH'))->get();
 
-        //retain the original format of date for the default value of input type date in view 
-        $from = $request->from;
-        $to = $request->to;
+        $cashflows = CashFlow::whereBetween('created_at', [$from, $to])
+            ->orderBy('created_at', 'asc')
+            ->where('branch_id', env('DEFAULT_BRANCH'))
+            ->get();
 
+        $from = Carbon::parse($request->from)->startOfDay()->format('Y-m-d');
+        $to = Carbon::parse($request->to)->endOfDay()->format('Y-m-d');
+            
         return view('cashflow.index', compact('from', 'to', 'cashflows', 'beginning_balance', 'ending_balance'));
     }
 
