@@ -38,7 +38,7 @@
                                     <img src="{{ asset('img/kazibu.png') }}" style="height: 60px; width: 60px; text-align: center;" alt="">
                                 </td>
                                 <td style="padding-left: 10px;">
-                                    @if(env('DEFAULT_BRANCH') == 1)
+                                    {{-- @if(env('DEFAULT_BRANCH') == 1)
                                     <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST NETWORKS</h3>
                                     <h5 style="margin-top: -10px; font-size: 14px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5>
                                     <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
@@ -47,6 +47,63 @@
                                     <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST NETWORKS SAN MIGUEL</h3>
                                     <h5 style="margin-top: -10px; font-size: 14px;">Address: Purok 6 Mahayag, San Miguel, Bohol</h5>
                                     <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
+                                    @endif --}}
+                                    @if(env('DEFAULT_BRANCH') == 1)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    {{-- <h5 style="margin-top: -10px; font-size: 14px;">Address: Max Building, Pooc Oriental, Tubigon, Bohol</h5> --}}
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Brgy. Potohan(corner Cecile Enterprises), Tubigon</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 2)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    {{-- <h5 style="margin-top: -10px; font-size: 14px;">Address: Purok 6 Mahayag, San Miguel, Bohol</h5> --}}
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Poblacion, San Miguel, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 3)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Brgy. San Jose, Talibon, Bohol across Caltex Gas Station</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09670140740</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 4)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Poblacion(beside FCB), Getafe, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09204839944</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 5)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Brgy. Potohan(corner Cecile Enterprises), Tubigon</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09505358971</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 6)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Brgy. San Jose Pres. CPG. Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09691112050</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 7)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Poblacion 2, Mabini, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09750380315</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 8)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Poblacion Sur, Carmen, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09104626865</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 9)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Sitio Tawid, Poblacion, Trinidad, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09194384068</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 10)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Songculan, Dauis, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09097492028</h5>
+                                    @endif
+                                    @if(env('DEFAULT_BRANCH') == 11)
+                                    <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Address: Songculan, Dauis, Bohol</h5>
+                                    <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09097492028</h5>
                                     @endif
                                 </td>
                             </tr>

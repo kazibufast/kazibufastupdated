@@ -423,7 +423,7 @@ $('#status').change(function(){
 
         var total_balance = (prevBalance + connectionFee + penaltyFee) - amountPaid;
 
-        if (transactionDate !== "" && total_balance == 0) {
+        if (transactionDate !== "") {
             $("#activateSub").attr('disabled', false);
         } else {
             $("#activateSub").attr('disabled', true);
