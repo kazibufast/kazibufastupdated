@@ -350,8 +350,15 @@ class SubscriptionController extends Controller
                 $penalty = (float) str_replace(',', '', $request->penalty);
                 $amountPaid = (float) str_replace(',', '', $request->amount_paid);
 
+                //The amount for monthly billing (not included penaly and reconnection fee or other fees)
                 $paymentForBillingOnly = $amountPaid - ( $penalty + $fee );
-                
+
+                if ($amountPaid > $fee && $fee !== 0) {
+                    $totalBalancePayment = $amountPaid - $fee;
+                } else {
+                    $totalBalancePayment = $amountPaid;
+                }
+                    
                 //update client status to active 
                 $client = User::find($subscription->user_id);
                 $client->status = "active";
@@ -368,22 +375,54 @@ class SubscriptionController extends Controller
                 // $prev_debit_amount = $amountPaid - ($fee + $penalty);
 
                 //get the unpaid previous billing
-                $billing = Billing::where('subscription_id', $id)->orderBy('id', 'desc')->first();
+                $billing = Billing::where('subscription_id', $id)
+                                ->where('status', 'unpaid')
+                                ->orderBy('id', 'desc')->first();
+
                 $prevBilling = $billing;
 
-                if ($prevBalance == 0) {
+                if ($prevBalance > 0) {
                     $billing->payment_date = Carbon::now()->toDateString();
-                    if ($request->penalty > 0) {
+                    if ($request->penalty > 0 && $totalBalancePayment >= 100) {
                         $billing->penalty = $request->penalty;
                         $billing->is_penalty_paid = 1;
+
+                        // Add penalty to balance
+                        $billing->balance = $billing->balance + $request->penalty;
                     }
-                    $billing->amount_paid = $billing->amount_paid + $paymentForBillingOnly;
-                    $billing->balance = $billing->balance - $paymentForBillingOnly;
-                    $billing->status = ($billing->balance == 0) ? 'paid' : 'unpaid';
+
+                    $billing->amount_paid = $totalBalancePayment;
+                    $billing->balance = $billing->balance - $totalBalancePayment;
+                    $billing->status = 'paid';
                     $billing->transacted_by = \Auth::user()->id;
                     $billing->payment_mode = $request->payment_mode;
                     $billing->branch_id = env('DEFAULT_BRANCH');
                     $billing->save();
+
+                    $cashflow                   =   new CashFlow;
+                    $cashflow->transacted_by    =   \Auth::user()->id;
+                    $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+                    $cashflow->type             =   'in';
+                    $cashflow->reference_number =   strtoupper(Str::random(10));
+                    $cashflow->date             =   $request->transaction_date;
+                    $cashflow->debit_amount     =   $paymentForBillingOnly;
+                    $cashflow->billing_id       =   $billing->id;
+                    $cashflow->subscription_id  =   $subscription->id;
+                    $cashflow->user_id          =   $subscription->user->id;
+                    $cashflow->payment_mode     =   $request->payment_mode;
+                    $cashflow->notes            =   $request->notes;
+                    $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                    $cashflow->save();
+
+                    //data history
+                    $data               =   new DataHistory;
+                    $data->type         =   'payment';
+                    $data->description  =   'Billing payment';
+                    $data->new_data     =   json_encode($billing);
+                    $data->prev_data    =   json_encode($prevBilling);
+                    $data->user_id      =   \Auth::user()->id;
+                    $data->branch_id    =   env('DEFAULT_BRANCH');
+                    $data->save();
                 }
 
                 if($fee > 0){
@@ -436,60 +475,60 @@ class SubscriptionController extends Controller
                 // $lastBalance                = 0.00;
 
                 //if the last previous billing have pending balance
-                if ($billing && $billing->balance > 0) {
-                    // $pay->amount_paid           =   $prev_debit_amount;
-                    // $pay->discount              =   0;
-                    // $pay->penalty               =   0;
-                    // $pay->payment_date          =   Carbon::now()->toDateString();
-                    // $pay->status                =   'paid';
-                    // $pay->transacted_by         =   \Auth::user()->id;
+                // if ($billing && $billing->balance > 0) {
+                //     // $pay->amount_paid           =   $prev_debit_amount;
+                //     // $pay->discount              =   0;
+                //     // $pay->penalty               =   0;
+                //     // $pay->payment_date          =   Carbon::now()->toDateString();
+                //     // $pay->status                =   'paid';
+                //     // $pay->transacted_by         =   \Auth::user()->id;
     
-                    // //calculate the current payment with the previous balance
-                    // if ($amountPaid > $pay->balance) {
-                    //     $pay->balance               =   0.00;
-                    //     $lastBalance                = $pay->balance;
-                    // } else {
-                    //     $pay->balance               =   $pay->amount_due - $prev_debit_amount;
-                    //     $lastBalance                = $pay->balance;
-                    // }
+                //     // //calculate the current payment with the previous balance
+                //     // if ($amountPaid > $pay->balance) {
+                //     //     $pay->balance               =   0.00;
+                //     //     $lastBalance                = $pay->balance;
+                //     // } else {
+                //     //     $pay->balance               =   $pay->amount_due - $prev_debit_amount;
+                //     //     $lastBalance                = $pay->balance;
+                //     // }
     
-                    // $pay->payment_mode          =   $request->payment_mode;
-                    // $pay->branch_id             =   env('DEFAULT_BRANCH');
-                    // $pay->save();
-                    $billing->payment_date = Carbon::now()->toDateString();
-                    $billing->amount_paid = $billing->amount_paid + $paymentForBillingOnly;
-                    $billing->balance = $billing->balance - $paymentForBillingOnly;
-                    $billing->status = ($billing->balance == 0) ? 'paid' : 'unpaid';
-                    $billing->transacted_by = \Auth::user()->id;
-                    $billing->payment_mode = $request->payment_mode;
-                    $billing->branch_id = env('DEFAULT_BRANCH');
-                    $billing->save();
+                //     // $pay->payment_mode          =   $request->payment_mode;
+                //     // $pay->branch_id             =   env('DEFAULT_BRANCH');
+                //     // $pay->save();
+                //     // $billing->payment_date = Carbon::now()->toDateString();
+                //     // $billing->amount_paid = $billing->amount_paid + $paymentForBillingOnly;
+                //     // $billing->balance = $billing->balance - $paymentForBillingOnly;
+                //     // $billing->status = ($billing->balance == 0) ? 'paid' : 'unpaid';
+                //     // $billing->transacted_by = \Auth::user()->id;
+                //     // $billing->payment_mode = $request->payment_mode;
+                //     // $billing->branch_id = env('DEFAULT_BRANCH');
+                //     // $billing->save();
 
-                    $cashflow                   =   new CashFlow;
-                    $cashflow->transacted_by    =   \Auth::user()->id;
-                    $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
-                    $cashflow->type             =   'in';
-                    $cashflow->reference_number =   strtoupper(Str::random(10));
-                    $cashflow->date             =   $request->transaction_date;
-                    $cashflow->debit_amount     =   $paymentForBillingOnly;
-                    $cashflow->billing_id       =   $billing->id;
-                    $cashflow->subscription_id  =   $subscription->id;
-                    $cashflow->user_id          =   $subscription->user->id;
-                    $cashflow->payment_mode     =   $request->payment_mode;
-                    $cashflow->notes            =   $request->notes;
-                    $cashflow->branch_id        =   env('DEFAULT_BRANCH');
-                    $cashflow->save();
+                //     // $cashflow                   =   new CashFlow;
+                //     // $cashflow->transacted_by    =   \Auth::user()->id;
+                //     // $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+                //     // $cashflow->type             =   'in';
+                //     // $cashflow->reference_number =   strtoupper(Str::random(10));
+                //     // $cashflow->date             =   $request->transaction_date;
+                //     // $cashflow->debit_amount     =   $paymentForBillingOnly;
+                //     // $cashflow->billing_id       =   $billing->id;
+                //     // $cashflow->subscription_id  =   $subscription->id;
+                //     // $cashflow->user_id          =   $subscription->user->id;
+                //     // $cashflow->payment_mode     =   $request->payment_mode;
+                //     // $cashflow->notes            =   $request->notes;
+                //     // $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                //     // $cashflow->save();
 
-                    //data history
-                    $data               =   new DataHistory;
-                    $data->type         =   'payment';
-                    $data->description  =   'Billing payment';
-                    $data->new_data     =   json_encode($billing);
-                    $data->prev_data    =   json_encode($prevBilling);
-                    $data->user_id      =   \Auth::user()->id;
-                    $data->branch_id    =   env('DEFAULT_BRANCH');
-                    $data->save();
-                } 
+                //     // //data history
+                //     // $data               =   new DataHistory;
+                //     // $data->type         =   'payment';
+                //     // $data->description  =   'Billing payment';
+                //     // $data->new_data     =   json_encode($billing);
+                //     // $data->prev_data    =   json_encode($prevBilling);
+                //     // $data->user_id      =   \Auth::user()->id;
+                //     // $data->branch_id    =   env('DEFAULT_BRANCH');
+                //     // $data->save();
+                // } 
                 
                 //update subscription histories
                 $subscriptionHistories = new SubscriptionHistory;
@@ -502,7 +541,7 @@ class SubscriptionController extends Controller
                 $subscriptionHistories->fee = $fee;
                 $subscriptionHistories->penalty = $penalty;
                 $subscriptionHistories->payment_mode = $request->payment_mode;
-                $subscriptionHistories->amount_paid = $amountPaid;
+                $subscriptionHistories->amount_paid = $totalBalancePayment;
                 $subscriptionHistories->balance = $billing->balance;
                 $subscriptionHistories->status = 're-subscribe';
                 $subscriptionHistories->remarks = $request->remarks;
