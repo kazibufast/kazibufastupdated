@@ -530,36 +530,71 @@ class SubscriptionController extends Controller
                 //     // $data->save();
                 // } 
                 
-                //update subscription histories
-                $subscriptionHistories = new SubscriptionHistory;
-                $subscriptionHistories->user_id = $subscription->user_id;
-                $subscriptionHistories->plan_id = $subscription->plan_id;
-                $subscriptionHistories->subscription_id = $subscription->id;
-                $subscriptionHistories->transacted_by = \Auth::user()->id;
-                $subscriptionHistories->transaction_date = $request->transaction_date;
-                $subscriptionHistories->prev_balance = $prevBalance;
-                $subscriptionHistories->fee = $fee;
-                $subscriptionHistories->penalty = $penalty;
-                $subscriptionHistories->payment_mode = $request->payment_mode;
-                $subscriptionHistories->amount_paid = $totalBalancePayment;
-                $subscriptionHistories->balance = $billing->balance;
-                $subscriptionHistories->status = 're-subscribe';
-                $subscriptionHistories->remarks = $request->remarks;
-                $subscriptionHistories->save();
+                if ($billing) {
+                    //update subscription histories
+                    $subscriptionHistories = new SubscriptionHistory;
+                    $subscriptionHistories->user_id = $subscription->user_id;
+                    $subscriptionHistories->plan_id = $subscription->plan_id;
+                    $subscriptionHistories->subscription_id = $subscription->id;
+                    $subscriptionHistories->transacted_by = \Auth::user()->id;
+                    $subscriptionHistories->transaction_date = $request->transaction_date;
+                    $subscriptionHistories->prev_balance = $prevBalance;
+                    $subscriptionHistories->fee = $fee;
+                    $subscriptionHistories->penalty = $penalty;
+                    $subscriptionHistories->payment_mode = $request->payment_mode;
+                    $subscriptionHistories->amount_paid = $totalBalancePayment;
+                    $subscriptionHistories->balance = $billing->balance;
+                    $subscriptionHistories->status = 're-subscribe';
+                    $subscriptionHistories->remarks = $request->remarks;
+                    $subscriptionHistories->save();
 
-                $billing                    =   new Billing;
-                $billing->user_id           =   $subscription->user_id;
-                $billing->plan_id           =   $subscription->plan_id;
-                $billing->subscription_id   =   $subscription->id;
-                $billing->amount_due        =   Plan::find($subscription->plan_id)->price + $billing->balance;
-                $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
-                $billing->prev_balance      =   $prevBilling->balance;
-                $billing->due_date          =   $due_date;
-                $billing->balance           =   Plan::find($subscription->plan_id)->price + $billing->balance;
-                $billing->status            =   'unpaid';
-                $billing->reference_number  =   $subscription->subscription_id;
-                $billing->branch_id         =   env('DEFAULT_BRANCH');
-                $billing->save();
+                    $billing                    =   new Billing;
+                    $billing->user_id           =   $subscription->user_id;
+                    $billing->plan_id           =   $subscription->plan_id;
+                    $billing->subscription_id   =   $subscription->id;
+                    $billing->amount_due        =   Plan::find($subscription->plan_id)->price + $billing->balance;
+                    $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
+                    $billing->prev_balance      =   $prevBilling->balance;
+                    $billing->due_date          =   $due_date;
+                    $billing->balance           =   Plan::find($subscription->plan_id)->price + $billing->balance;
+                    $billing->status            =   'unpaid';
+                    $billing->reference_number  =   $subscription->subscription_id;
+                    $billing->branch_id         =   env('DEFAULT_BRANCH');
+                    $billing->save();
+
+                } else {
+                    //update subscription histories
+                    $subscriptionHistories = new SubscriptionHistory;
+                    $subscriptionHistories->user_id = $subscription->user_id;
+                    $subscriptionHistories->plan_id = $subscription->plan_id;
+                    $subscriptionHistories->subscription_id = $subscription->id;
+                    $subscriptionHistories->transacted_by = \Auth::user()->id;
+                    $subscriptionHistories->transaction_date = $request->transaction_date;
+                    $subscriptionHistories->prev_balance = 0;
+                    $subscriptionHistories->fee = $fee;
+                    $subscriptionHistories->penalty = $penalty;
+                    $subscriptionHistories->payment_mode = $request->payment_mode;
+                    $subscriptionHistories->amount_paid = $totalBalancePayment;
+                    $subscriptionHistories->balance = 0;
+                    $subscriptionHistories->status = 're-subscribe';
+                    $subscriptionHistories->remarks = $request->remarks;
+                    $subscriptionHistories->save();
+
+                    $billing                    =   new Billing;
+                    $billing->user_id           =   $subscription->user_id;
+                    $billing->plan_id           =   $subscription->plan_id;
+                    $billing->subscription_id   =   $subscription->id;
+                    $billing->amount_due        =   Plan::find($subscription->plan_id)->price;
+                    $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
+                    $billing->prev_balance      =   0;
+                    $billing->due_date          =   $due_date;
+                    $billing->balance           =   Plan::find($subscription->plan_id)->price;
+                    $billing->status            =   'unpaid';
+                    $billing->reference_number  =   $subscription->subscription_id;
+                    $billing->branch_id         =   env('DEFAULT_BRANCH');
+                    $billing->save();
+                }
+                
             }
 
             if($subscription->job_order){
