@@ -1,6 +1,13 @@
 @extends('layouts.master')
 @section('title', 'Subscriptions')
-
+@section('styles')
+<style>
+    .custom-badge-cancelled {
+        background: #e67e22 !important;
+        color: #fff !important;
+    }
+</style>
+@endsection
 @section('content')
 <div class="col-12">
     <div class="QA_section">
@@ -78,7 +85,7 @@
                                     @if($subscription->status == 'for-activation') badge-primary @endif
                                     @if($subscription->status == 'pending') badge-warning @endif
                                     @if($subscription->status == 'ended') badge-danger @endif
-                                    @if($subscription->status == 'cancelled') badge-danger @endif
+                                    @if($subscription->status == 'cancelled') custom-badge-cancelled @endif
                                 ">
                                     {{ ucfirst($subscription->status) }}
                                 </span>
