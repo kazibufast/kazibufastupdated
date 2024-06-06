@@ -1,6 +1,12 @@
 @extends('layouts.master')
 @section('title', 'Subscription Details')
-
+@section('styles')
+<style>
+    .custom-status-cancelled {
+        color: #e67e22 !important;
+    }
+</style>
+@endsection
 @section('content')
 <div class="col-4">
     <div class="QA_section card mb-4">
@@ -37,7 +43,7 @@
                             @if($subscription->status == 'for-activation') text-primary @endif
                             @if($subscription->status == 'pending') text-warning @endif
                             @if($subscription->status == 'ended') text-danger @endif
-                            @if($subscription->status == 'cancelled') text-danger @endif
+                            @if($subscription->status == 'cancelled') custom-status-cancelled @endif
                         ">
                             {{ ucfirst($subscription->status) }}
                         </h5>
