@@ -37,6 +37,7 @@
                             @if($subscription->status == 'for-activation') text-primary @endif
                             @if($subscription->status == 'pending') text-warning @endif
                             @if($subscription->status == 'ended') text-danger @endif
+                            @if($subscription->status == 'cancelled') text-danger @endif
                         ">
                             {{ ucfirst($subscription->status) }}
                         </h5>
@@ -84,9 +85,8 @@
                 <a href="{{ url('job-orders/view', $subscription->job_order->id) }}" class="btn btn-primary">View Job Order</a>
             @endif
 
+            @if($subscription->status == 'active' && $subscription->status !== 'cancelled')
             <hr>
-            <hr>
-            @if($subscription->status == 'active')
             <h4>Update Fees Details</h4>
             <form class="mt-4" action="{{ url('subscriptions/update-installation-details', $subscription->id) }}" method="post">
                 @csrf
@@ -123,7 +123,7 @@
                 <button type="submit" class="btn btn-primary mt-3">Update</button>
             </form>
             @endif
-            @if ($subscription->status !== 'active')
+            @if ($subscription->status !== 'active' && $subscription->status !== 'cancelled')
                 <hr>
                 <h4>Update Subscription Status</h4>
                 <form class="mt-4" action="{{ url('subscriptions/update-status', $subscription->id) }}" method="post">
@@ -135,6 +135,7 @@
                                 <option value="" selected disabled>Select Status</option>
                                 @if($subscription->status == 'for-activation')
                                     <option value="active">Activate</option>
+                                    <option value="cancelled">Cancel</option>
                                 @endif
                                 @if($subscription->status == "ended")
                                     <option value="re-subscribe">Re-subscribe</option>

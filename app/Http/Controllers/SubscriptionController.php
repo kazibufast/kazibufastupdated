@@ -766,4 +766,23 @@ class SubscriptionController extends Controller
 
         return Excel::download(new SubscriptionsExport($status), $fileName, ExcelExcel::XLSX);
     }
+
+    function cancel($id)
+    {
+        if ($id) {
+            $subscription = Subscription::findOrFail($id);
+
+            //validate the status 
+            if (in_array($subscription->status, ['for-activation', 'for-installation', 'pending'])) {
+                $subscription->status = 'cancelled';
+                $subscription->save();
+
+                return redirect('subscriptions')->withSuccess('Subscription cancelled successfully!');
+            }
+
+            return null;
+        }
+
+        return null;
+    }
 }

@@ -16,6 +16,7 @@
                         <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="for-installation" {{ $status == 'for-installation' ? 'selected' : '' }}>For Installation</option>
                         <option value="for-activation" {{ $status == 'for-activation' ? 'selected' : '' }}>For Activation</option>
+                        <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                         <option value="ended" {{ $status == 'ended' ? 'selected' : '' }}>Ended</option>
                     </select>
                     <button type="button" id="exportSubscriptionsBtn" class="btn btn-success ml-2 d-flex align-items-center">
@@ -77,6 +78,7 @@
                                     @if($subscription->status == 'for-activation') badge-primary @endif
                                     @if($subscription->status == 'pending') badge-warning @endif
                                     @if($subscription->status == 'ended') badge-danger @endif
+                                    @if($subscription->status == 'cancelled') badge-danger @endif
                                 ">
                                     {{ ucfirst($subscription->status) }}
                                 </span>
@@ -91,7 +93,10 @@
                                         <a class="dropdown-item" href="{{ url('subscriptions/view', $subscription->id) }}">View</a>
                                         <a class="dropdown-item" href="{{ url('subscriptions/edit', $subscription->id) }}">Edit</a>
                                         @if($subscription->status == 'for-approval')
-                                        <a class="dropdown-item btnApprove" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Approve Subscription</a>
+                                            <a class="dropdown-item btnApprove" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Approve Subscription</a>
+                                        @endif
+                                        @if (in_array($subscription->status, ['pending', 'for-installation', 'for-activation']))
+                                            <a class="dropdown-item btnCancel" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Cancel</a>
                                         @endif
                                         @if($subscription->has_payment == 0 && auth()->user()->user_type == "admin" && env("DEFAULT_BRANCH") == 1)
                                             <a class="dropdown-item btnDelete" data-id="{{ $subscription->id }}" data-name="{{ $subscription->subscription_id }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
@@ -133,6 +138,39 @@
                 ordering: false,
             });
         }
+
+        $('.subscription_table').on('click','.btnCancel',function(){
+
+            var id      = $(this).data('id');
+            var token   = $(this).data("token");
+            var name    = $(this).data("name");
+
+            swal({
+                text: "Are you sure you want to cancel subscription " + name + "?",
+                icon: "warning",
+                buttons: ["Cancel", "Yes"],
+                dangerMode: true,
+            })
+            .then((willCancel) => {
+                if (willCancel){
+
+                    $.ajax({
+                        url: '/subscriptions/cancel/'+id,
+                        type: 'GET',
+                        // data:{_method: 'post', _token:token, id: id},
+                        success: function(){
+                            swal("Subscription " + name + " cancelled successfully.",{
+                            icon: "success",
+                            timer: 2000
+                            }).then(() => {
+
+                                setTimeout(function(){ location.reload(1); }, 500); 
+                            });
+                        },
+                    });
+                }
+            });
+        });
 
         $('.subscription_table').on('click','.btnDelete',function(){
 

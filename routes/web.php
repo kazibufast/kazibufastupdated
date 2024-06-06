@@ -16,6 +16,7 @@ use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\SalesReportController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\TextBlastController;
+use App\Models\Subscription;
 
 /*
 |--------------------------------------------------------------------------
@@ -89,6 +90,7 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('set-installation-address', [SubscriptionController::class, 'setInstallationAddress']);
         Route::get('new-subscriber', [SubscriptionController::class, 'newSubscriber']);
         Route::post('/export', [SubscriptionController::class, 'exportSubscriptions']);
+        Route::get('/cancel/{id}', [SubscriptionController::class, 'cancel']);
     });
 
     Route::prefix('job-orders')->group(function(){
