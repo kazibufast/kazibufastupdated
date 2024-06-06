@@ -170,6 +170,10 @@ class JobOrderController extends Controller
             $subscription->installed_date   =   $request->installed_date;
         } 
 
+        if ($request->status == 'cancelled') {
+            $job_order->status         = $request->status;
+        }
+
         if($request->status == 'ended'){
             $job_order->status          =   $request->status;
             $job_order->end_date        =   $request->end_date;

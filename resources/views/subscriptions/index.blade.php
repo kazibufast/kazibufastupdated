@@ -83,7 +83,7 @@
                                     @if($subscription->status == 'for-installation') badge-secondary @endif
                                     @if($subscription->status == 'for-approval') badge-info @endif
                                     @if($subscription->status == 'for-activation') badge-primary @endif
-                                    @if($subscription->status == 'pending') badge-warning @endif
+                                    @if($subscription->status == 'pending') badge-warning text-white @endif
                                     @if($subscription->status == 'ended') badge-danger @endif
                                     @if($subscription->status == 'cancelled') custom-badge-cancelled @endif
                                 ">

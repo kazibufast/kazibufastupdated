@@ -84,7 +84,7 @@
                 </tr>
                 @endif
             </table>
-            @if(!$subscription->job_order)
+            @if(!$subscription->job_order && $subscription->status !== 'cancelled')
                 <a href="{{ url('job-orders/create', $subscription->id) }}" class="btn btn-primary">Create Job Order</a>
             @endif
             @if($subscription->job_order)
@@ -139,6 +139,9 @@
                             <label for="remarks">Status</label>
                             <select name="status" id="status" class="form-control" required>
                                 <option value="" selected disabled>Select Status</option>
+                                @if($subscription->status == 'pending')
+                                    <option value="cancelled">Cancel</option>
+                                @endif
                                 @if($subscription->status == 'for-activation')
                                     <option value="active">Activate</option>
                                     <option value="cancelled">Cancel</option>
@@ -325,6 +328,10 @@
 
 $('#status').change(function(){
             var val = $('#status option:selected').val();
+
+            if(val == 'cancelled'){
+                $('#activateSub').attr('disabled', false);
+            }
 
             if(val == 'active'){
                 $('#activeForm').removeAttr('hidden');

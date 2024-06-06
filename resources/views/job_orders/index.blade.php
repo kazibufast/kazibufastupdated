@@ -14,6 +14,7 @@
                         <option value="active" {{ $status == 'active' ? 'selected' : '' }}>Installed</option>
                         <option value="pending" {{ $status == 'pending' ? 'selected' : '' }}>Pending</option>
                         <option value="for-installation" {{ $status == 'for-installation' ? 'selected' : '' }}>For Installation</option>
+                        <option value="cancelled" {{ $status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
                         <option value="ended" {{ $status == 'ended' ? 'selected' : '' }}>Ended</option>
                     </select>
                 </form>

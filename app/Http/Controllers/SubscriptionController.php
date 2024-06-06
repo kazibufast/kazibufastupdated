@@ -327,6 +327,10 @@ class SubscriptionController extends Controller
                 // }
             } 
 
+            if ($request->status == 'cancelled') {
+                $subscription->status = $request->status;
+            }
+
             if($request->status == 'ended'){
                 if($subscription->job_order){
                     $job_order->status          =   $request->status;

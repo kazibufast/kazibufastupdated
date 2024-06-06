@@ -1,6 +1,12 @@
 @extends('layouts.master')
 @section('title', 'Job Order Details')
-
+@section('styles')
+<style>
+    .custom-status-cancelled {
+        color: #e67e22 !important;
+    }
+</style>
+@endsection
 @section('content')
 <div class="col-4">
     <div class="QA_section card mb-4">
@@ -35,6 +41,7 @@
                             @if($job_order->status == 'installed') text-success @endif
                             @if($job_order->status == 'for-installation') text-secondary @endif
                             @if($job_order->status == 'pending') text-warning @endif
+                            @if($job_order->status == 'cancelled') custom-status-cancelled @endif
                             @if($job_order->status == 'ended') text-danger @endif
                         ">
                             {{ ucfirst($job_order->status) }}
@@ -76,7 +83,7 @@
                     </tr>
                 @endif
             </table>
-            @if($job_order->status != 'installed')
+            @if($job_order->status != 'installed' && $job_order->status !== 'cancelled')
                 <hr>
                 <hr>
                 <h4>Update Job Order Status</h4>
@@ -89,15 +96,18 @@
                                 <option value="" selected disabled>Select Status</option>
                                 @if($job_order->status == 'pending')
                                     <option value="for-installation">For Installation</option>
+                                    <option value="cancelled">Cancel</option>
                                     <option value="ended">End Subscription</option>
                                 @endif
 
                                 @if($job_order->status == 'for-installation')
                                     <option value="installed">Installed</option>
+                                    <option value="cancelled">Cancel</option>
                                     <option value="ended">End Subscription</option>
                                 @endif
 
                                 @if($job_order->status == 'installed')
+                                    <option value="cancelled">Cancel</option>
                                     <option value="ended">End Subscription</option>
                                 @endif
                             </select>
