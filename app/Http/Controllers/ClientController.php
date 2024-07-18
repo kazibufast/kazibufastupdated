@@ -9,6 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Str;
 use App\Mail\SendUserCredentialMail;
 use App\Mail\SendPasswordResetMail;
+use App\Models\Branch;
 use Illuminate\Support\Facades\Mail;
 
 class ClientController extends Controller
@@ -41,8 +42,9 @@ class ClientController extends Controller
     public function create()
     {
         $all_users  =   User::where('user_type', 'sales')->get();
+        $branchTown = Branch::where('id', env('DEFAULT_BRANCH'))->first();
 
-        return view('clients.create', compact('all_users'));
+        return view('clients.create', compact(['all_users', 'branchTown']));
     }
 
     public function edit($id)
