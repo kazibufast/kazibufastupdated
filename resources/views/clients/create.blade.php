@@ -45,7 +45,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="clientTown">Town</label>
-                    <input type="text" class="form-control @error('town') is-invalid @enderror" name="town" id="clientTown" placeholder="Enter client town" value="{{ old('town', env('DEFAULT_BRANCH') == 1 ? 'Tubigon' : 'San Miguel') }}">
+                    <input type="text" class="form-control @error('town') is-invalid @enderror" name="town" id="clientTown" placeholder="Enter client town" value="{{ old('town', str_replace("Branch", "", $branchTown->name)) }}">
                     @error('town')
                     <div class="invalid-feedback">
                         {{ $message }}
