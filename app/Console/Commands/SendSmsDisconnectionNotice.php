@@ -53,9 +53,63 @@ class SendSmsDisconnectionNotice extends Command
                 if ($billing->subscription->user) {
                     if ($billing->subscription->user->mobile_number) {
                         if (env('APP_ENV') == 'production') {
+                            switch ($billing->branch_id) {
+                                case 1:
+                                    // TUBIGON
+                                    $branchAssistance = "09505358971 or 09305401449";
+                                    break;
+                                case 2:
+                                    // SAN MIGUEL
+                                    $branchAssistance = "09469336004/09505358971";
+                                    break;
+                                case 3:
+                                    // TALIBON
+                                    $branchAssistance = "09691112050/09636551918-Field";
+                                    break;
+                                case 4:
+                                    // GETAFE
+                                    $branchAssistance = "09204839944";
+                                    break;
+                                case 5:
+                                    // CATIGBIAN
+                                    $branchAssistance = "09505358971 or 09305401449";
+                                    break;
+                                case 6:
+                                    // CPG
+                                    $branchAssistance = "09691112050/09636551918";
+                                    break;
+                                case 7:
+                                    // MABINI
+                                    $branchAssistance = "09750380315";
+                                    break;
+                                case 8:
+                                    // CARMEN
+                                    $branchAssistance = "09104626865";
+                                    break;
+                                case 9:
+                                    // Trinidad
+                                    $branchAssistance = "09194384068";
+                                    break;
+                                case 10:
+                                    // Dauis
+                                    $branchAssistance = "09097492028";
+                                    break;
+                                case 11:
+                                    // Dauis
+                                    $branchAssistance = "09097492028";
+                                    break;
+                                case 12:
+                                    // Beunavista
+                                    $branchAssistance = "09505358971 or 09305401449";
+                                    break;
+                                default:
+                                    break;
+                            }
+
                             $mobileNumber = $billing->subscription->user->mobile_number;
                             $name = $billing->subscription->user->name;
-                            $message = "Hi $name! Please be advised that your account has been temporary suspended due to unpaid balance. Please settle immediately to continue your internet service. If payment has been made ,kindly inform us. Thank you.";
+                            $message = "Hi $name! Your account is temporarily suspended due to an unpaid balance. Please settle it ASAP to resume your internet service. If you’ve already paid, call $branchAssistance. Thank you!";
+                            // $message = "Hi $name! Please be advised that your account has been temporary suspended due to unpaid balance. Please settle immediately to continue your internet service. If payment has been made ,kindly inform us. Thank you.";
                             SendSmsJob::dispatch($mobileNumber, $message);
                         }
                     }

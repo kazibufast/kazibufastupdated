@@ -143,13 +143,15 @@ class SendSmsOnDueDate extends Command
                                     break;
                             }
 
-                            if (env('DEFAULT_BRANCH') == 9) {
-                                $message = "Hi $name! A friendly reminder on your billing that will be due today. For this bill, the amount to pay for Account $accountNo is PHP$amountDue. It's due on $dueDate .Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. If you need assistance kindly chat our page Kazibufast Networks Trinidad. Thank you!";
+                            $message = "Hi $name! This is a reminder that your PHP$amountDue bill for Account $accountNo is due today, $dueDate. Pay easily via GCASH to $branchGcashName at $branchGcash or at our office in $branchAddress. For assistance, call $branchAssistance. Thank you!";
+
+                            // if (env('DEFAULT_BRANCH') == 9) {
+                            //     $message = "Hi $name! A friendly reminder on your billing that will be due today. For this bill, the amount to pay for Account $accountNo is PHP$amountDue. It's due on $dueDate .Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. If you need assistance kindly chat our page Kazibufast Networks Trinidad. Thank you!";
                             
-                            } else {
-                                $message = "Hi $name! A friendly reminder on your billing that will be due today. For this bill, the amount to pay for Account $accountNo is PHP$amountDue. It's due on $dueDate .Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                            // } else {
+                            //     $message = "Hi $name! A friendly reminder on your billing that will be due today. For this bill, the amount to pay for Account $accountNo is PHP$amountDue. It's due on $dueDate .Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
                             
-                            }
+                            // }
                             
                             SendSmsJob::dispatch($mobileNumber, $message);
                         }

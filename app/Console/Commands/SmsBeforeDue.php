@@ -139,17 +139,24 @@ class SmsBeforeDue extends Command
                                     $branchAddress = "Songculan, Dauis, Bohol";
                                     $branchAssistance = "09097492028";
                                     break;
+                                case 12:
+                                    // Beunavista
+                                    $branchGcashName = "BRAIEL TAPDASAN";
+                                    $branchGcash = "09505358971";
+                                    $branchAddress = "Brgy. Potohan(corner Cecile Enterprises), Tubigon";
+                                    $branchAssistance = "09505358971 or 09305401449";
+                                    break;
                                 default:
                                     break;
                             }
-                            
-                            if (env('DEFAULT_BRANCH') == 9) {
-                                $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. If you need assistance kindly chat our page Kazibufast Networks Trinidad. Thank you!";
 
-                            } else {
-                                $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                            $message = "Hi $name! This is a reminder that your bill of PHP$amountDue for Account $accountNo is due on $dueDate. You can pay easily via GCASH to $branchGcashName at $branchGcash or at our office in $branchAddress. For assistance, call $branchAssistance. Thank you!";
 
-                            }
+                            // if (env('DEFAULT_BRANCH') == 9) {
+                            //     $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. If you need assistance kindly chat our page Kazibufast Networks Trinidad. Thank you!";
+                            // } else {
+                            //     $message = "Hi $name! A friendly reminder on your billing due date on $dueDate for Account $accountNo with the amount of $amountDue. Enjoy hassle-free payment using G-CASH: $branchGcashName - $branchGcash. You may pay also at our office in $branchAddress. If you need assistance please contact this number $branchAssistance. Thank you!";
+                            // }
                             
                             SendSmsJob::dispatch($mobileNumber, $message);
                         }
