@@ -67,77 +67,84 @@ class SendSmsOnDueDate extends Command
                                     $branchGcashName = "BRAIEL TAPDASAN";
                                     $branchGcash = "09505358971";
                                     $branchAddress = "Brgy. Potohan(corner Cecile Enterprises), Tubigon";
-                                    $branchAssistance = "09505358971 or 09305401449";
+                                    $branchAssistance = "09505358971 / 09305401449";
                                     break;
                                 case 2:
                                     // SAN MIGUEL
                                     $branchGcashName = "BRAIEL TAPDASAN";
                                     $branchGcash = "09505358971";
                                     $branchAddress = "Poblacion, San Miguel, Bohol";
-                                    $branchAssistance = "09469336004/09505358971";
+                                    $branchAssistance = "09469336004/09505358971/09305401449";
                                     break;
                                 case 3:
                                     // TALIBON
                                     $branchGcashName = "GREG NIÑO ALADEN AUZA";
                                     $branchGcash = "09670140740";
                                     $branchAddress = "Brgy. San Jose, Talibon, Bohol across Caltex Gas Station";
-                                    $branchAssistance = "09691112050/09636551918-Field";
+                                    $branchAssistance = "09691112050/09636551918-Field/09305401449";
                                     break;
                                 case 4:
                                     // GETAFE
                                     $branchGcashName = "JUREM MASAS";
                                     $branchGcash = "09260886074";
                                     $branchAddress = "Poblacion(beside FCB), Getafe, Bohol";
-                                    $branchAssistance = "09204839944";
+                                    $branchAssistance = "09204839944 / 09305401449";
                                     break;
                                 case 5:
                                     // CATIGBIAN
                                     $branchGcashName = "BRAIEL TAPDASAN";
                                     $branchGcash = "09505358971";
                                     $branchAddress = "Brgy. Potohan(corner Cecile Enterprises), Tubigon";
-                                    $branchAssistance = "09505358971 or 09305401449";
+                                    $branchAssistance = "09505358971 / 09305401449";
                                     break;
                                 case 6:
                                     // CPG
                                     $branchGcashName = "VIA OCON";
                                     $branchGcash = "09550661490";
                                     $branchAddress = "Brgy. San Jose Pres. CPG. Bohol";
-                                    $branchAssistance = "09691112050/09636551918";
+                                    $branchAssistance = "09691112050 / 09636551918 / 09305401449";
                                     break;
                                 case 7:
                                     // MABINI
                                     $branchGcashName = "JOEY FELISILDA";
                                     $branchGcash = "09190692725";
                                     $branchAddress = "Poblacion 2, Mabini, Bohol";
-                                    $branchAssistance = "09750380315";
+                                    $branchAssistance = "09750380315 / 09305401449";
                                     break;
                                 case 8:
                                     // CARMEN
                                     $branchGcashName = "Russel Dinoy";
                                     $branchGcash = "09101737965";
                                     $branchAddress = "Poblacion Sur, Carmen, Bohol";
-                                    $branchAssistance = "09104626865";
+                                    $branchAssistance = "09104626865 / 09305401449";
                                     break;
                                 case 9:
                                     // Trinidad
                                     $branchGcashName = "Remberto Austria";
                                     $branchGcash = "09277305060";
                                     $branchAddress = "Sitio Tawid, Poblacion, Trinidad, Bohol";
-                                    $branchAssistance = "09194384068";
+                                    $branchAssistance = "09194384068 / 09305401449";
                                     break;
                                 case 10:
                                     // Dauis
                                     $branchGcashName = "Mechelle Aparece";
                                     $branchGcash = "09097492028";
                                     $branchAddress = "Songculan, Dauis, Bohol";
-                                    $branchAssistance = "09097492028";
+                                    $branchAssistance = "09097492028 / 09305401449";
                                     break;
                                 case 11:
-                                    // Dauis PTP
+                                    // Dauis
                                     $branchGcashName = "Mechelle Aparece";
                                     $branchGcash = "09097492028";
                                     $branchAddress = "Songculan, Dauis, Bohol";
-                                    $branchAssistance = "09097492028";
+                                    $branchAssistance = "09097492028 / 09305401449";
+                                    break;
+                                case 12:
+                                    // Beunavista
+                                    $branchGcashName = "Ma. Shiela Masas";
+                                    $branchGcash = "09105514630";
+                                    $branchAddress = "Brgy Cangawa, Buenavista";
+                                    $branchAssistance = "09505358971 / 09305401449";
                                     break;
                                 default:
                                     break;

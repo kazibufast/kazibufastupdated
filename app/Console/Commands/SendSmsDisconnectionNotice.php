@@ -56,51 +56,51 @@ class SendSmsDisconnectionNotice extends Command
                             switch ($billing->branch_id) {
                                 case 1:
                                     // TUBIGON
-                                    $branchAssistance = "09505358971 or 09305401449";
+                                    $branchAssistance = "09505358971 / 09305401449";
                                     break;
                                 case 2:
                                     // SAN MIGUEL
-                                    $branchAssistance = "09469336004/09505358971";
+                                    $branchAssistance = "09469336004/09505358971/09305401449";
                                     break;
                                 case 3:
                                     // TALIBON
-                                    $branchAssistance = "09691112050/09636551918-Field";
+                                    $branchAssistance = "09691112050/09636551918-Field/09305401449";
                                     break;
                                 case 4:
                                     // GETAFE
-                                    $branchAssistance = "09204839944";
+                                    $branchAssistance = "09204839944 / 09305401449";
                                     break;
                                 case 5:
                                     // CATIGBIAN
-                                    $branchAssistance = "09505358971 or 09305401449";
+                                    $branchAssistance = "09505358971 / 09305401449";
                                     break;
                                 case 6:
                                     // CPG
-                                    $branchAssistance = "09691112050/09636551918";
+                                    $branchAssistance = "09691112050 / 09636551918 / 09305401449";
                                     break;
                                 case 7:
                                     // MABINI
-                                    $branchAssistance = "09750380315";
+                                    $branchAssistance = "09750380315 / 09305401449";
                                     break;
                                 case 8:
                                     // CARMEN
-                                    $branchAssistance = "09104626865";
+                                    $branchAssistance = "09104626865 / 09305401449";
                                     break;
                                 case 9:
                                     // Trinidad
-                                    $branchAssistance = "09194384068";
+                                    $branchAssistance = "09194384068 / 09305401449";
                                     break;
                                 case 10:
                                     // Dauis
-                                    $branchAssistance = "09097492028";
+                                    $branchAssistance = "09097492028 / 09305401449";
                                     break;
                                 case 11:
                                     // Dauis
-                                    $branchAssistance = "09097492028";
+                                    $branchAssistance = "09097492028 / 09305401449";
                                     break;
                                 case 12:
                                     // Beunavista
-                                    $branchAssistance = "09505358971 or 09305401449";
+                                    $branchAssistance = "09505358971 / 09305401449";
                                     break;
                                 default:
                                     break;
