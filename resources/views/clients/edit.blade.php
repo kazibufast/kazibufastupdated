@@ -12,7 +12,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="clientName">Name</label>
-                    <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" id="clientName" placeholder="Enter client name" value="{{ old('name', $user->name) }}">
+                    <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" id="clientName" placeholder="Enter client name" value="{{ old('name', $user->name) }}" required>
                     @error('name')
                     <div class="invalid-feedback">
                         {{ $message }}
@@ -78,7 +78,7 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label for="clientMobileNumber">Mobile Number</label>
-                    <input type="text" class="form-control @error('mobile_number') is-invalid @enderror" maxlength="11" name="mobile_number" id="clientMobileNumber" placeholder="Enter client mobile number" value="{{ old('mobile_number', $user->mobile_number) }}">
+                    <input type="tel" class="form-control @error('mobile_number') is-invalid @enderror" maxlength="11" name="mobile_number" id="clientMobileNumber" placeholder="Enter client mobile number" value="{{ old('mobile_number', $user->mobile_number) }}" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
                     @error('mobile_number')
                     <div class="invalid-feedback">
                         {{ $message }}
