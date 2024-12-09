@@ -29,7 +29,13 @@
                     <div class="main-header-four__right">
                         <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
                         {{-- <a href="cart.html" class="main-menu__search"><i class="zeinet-icons-two-cart"></i></a> --}}
-                        <a class="thm-btn thm-btn--home-four" href="tel:09505358971">+639505358971</a>
+                        <div class="offer-one__content__info-wrapper thm-btn thm-btn--home-four" style="margin-right: 50px;">
+                            <div class="offer-one__content__info">
+                                <div class="offer-one__content__info__icon"><img src="{{ asset('frontend/images/shapes/info-icon.png') }}" alt="zeinet"></div>
+                                <h5 class="offer-one__content__info__text"><a href="tel:09305401449">(+63) 930 540 1449</a></h5>
+                            </div>
+                        </div>
+                        {{-- <a class="thm-btn thm-btn--home-four" href="tel:09505358971">+639505358971</a> --}}
                     </div>
                 </div>
             </div>
@@ -111,76 +117,104 @@
     <section class="price-three" id="pricing">
         <div class="container">
             <div class="section-title section-title--home-four text-center">
-                <span class="section-title__tagline">TARIFFS PLAN</span>
+                <span class="section-title__tagline">FAST FIBER INTERNET PLAN</span>
                 <h2 class="section-title__title">
-                    Choose Our Perfect <br>Tariff Plans
+                    Choose Our Perfect <br>Internet Plans
                 </h2>
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
-                <div class="price-three__item__img">
-                    <img src="{{ asset('frontend/images/resources/price-3-1.jpg') }}" alt="zeinet">
+                <div>
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">Internet</h3>
-                    <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p>
-                    <div class="price-three__item__price">$35.00</div>
-                    <p class="price-three__item__off">Save Up To 9%</p>
+                    <h3 class="price-three__item__title">BASIC HOME PLAN</h3>
+                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
+                    <div class="price-three__item__price">&#8369; 955</div>
+                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
-                <div class="price-three__item__list">
-                    <li>Internet with a 1000 Mbps</li>
-                    <li>Connect multiple users at once</li>
-                    <li>Virus scanning & prevention</li>
-                    <li>99% Internet Uptime</li>
-                    <li>Made for 1-3 Devices</li>
+                <div class="price-three__item__list" style="margin-top: 20px;">
+                    <li>Up to 15Mbps</li>
+                    <li>Can connect up to 6 devices</li>
                 </div>
-                <div class="price-three__item__btn">
-                    <div class="price-three__item__pack">20<span>Mbps</span></div>
-                    <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a>
+                <div class="price-three__item__btn" style="margin-top: 20px;">
+                    <div class="price-three__item__pack">15<span>Mbps</span></div>
+                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
-            <div class="price-three__item price-three__item--reverse wow fadeInUp" data-wow-delay="100ms">
-                <div class="price-three__item--reverse__logo"><img src="{{ asset('frontend/images/resources/price-logo.png') }}" alt="zeinet"></div>
+            <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
+                <div>
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">Internet</h3>
-                    <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p>
-                    <div class="price-three__item__price">$35.00</div>
-                    <p class="price-three__item__off">Save Up To 9%</p>
+                    <h3 class="price-three__item__title">STANDARD <br> ECONOMY PLAN</h3>
+                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
+                    <div class="price-three__item__price">&#8369; 1,495</div>
+                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
-                <div class="price-three__item__list">
-                    <li>Internet with a 1000 Mbps</li>
-                    <li>Connect multiple users at once</li>
-                    <li>Virus scanning & prevention</li>
-                    <li>99% Internet Uptime</li>
-                    <li>Made for 1-3 Devices</li>
+                <div class="price-three__item__list" style="margin-top: 20px;">
+                    <li>Up to 35Mbps</li>
+                    <li>Can connect up to 10 devices</li>
                 </div>
-                <div class="price-three__item__btn">
-                    <div class="price-three__item__pack">20<span>Mbps</span></div>
-                    <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a>
-                </div>
-                <div class="price-three__item__img">
-                    <img src="{{ asset('frontend/images/resources/price-3-2.jpg') }}" alt="zeinet">
+                <div class="price-three__item__btn" style="margin-top: 20px;">
+                    <div class="price-three__item__pack">35<span>Mbps</span></div>
+                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
-            <div class="price-three__item wow fadeInUp" data-wow-delay="200ms">
-                <div class="price-three__item__img">
-                    <img src="{{ asset('frontend/images/resources/price-3-1.jpg') }}" alt="zeinet">
+            <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
+                <div>
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">Internet</h3>
-                    <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p>
-                    <div class="price-three__item__price">$35.00</div>
-                    <p class="price-three__item__off">Save Up To 9%</p>
+                    <h3 class="price-three__item__title">BUSINESS <br> STARTER PLAN</h3>
+                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
+                    <div class="price-three__item__price">&#8369; 1,695</div>
+                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
-                <div class="price-three__item__list">
-                    <li>Internet with a 1000 Mbps</li>
-                    <li>Connect multiple users at once</li>
-                    <li>Virus scanning & prevention</li>
-                    <li>99% Internet Uptime</li>
-                    <li>Made for 1-3 Devices</li>
+                <div class="price-three__item__list" style="margin-top: 20px;">
+                    <li>Up to 50Mbps</li>
+                    <li>Can connect up to 12 devices</li>
                 </div>
-                <div class="price-three__item__btn">
-                    <div class="price-three__item__pack">20<span>Mbps</span></div>
-                    <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a>
+                <div class="price-three__item__btn" style="margin-top: 20px;">
+                    <div class="price-three__item__pack">50<span>Mbps</span></div>
+                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
+                </div>
+            </div>
+            <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
+                <div>
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                </div>
+                <div class="price-three__item__content">
+                    <h3 class="price-three__item__title">BUSINESS <br> PREMIUM PLAN</h3>
+                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
+                    <div class="price-three__item__price">&#8369; 1,995</div>
+                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
+                </div>
+                <div class="price-three__item__list" style="margin-top: 20px;">
+                    <li>Up to 75Mbps</li>
+                    <li>Can connect up to 15 devices</li>
+                </div>
+                <div class="price-three__item__btn" style="margin-top: 20px;">
+                    <div class="price-three__item__pack">75<span>Mbps</span></div>
+                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
+                </div>
+            </div>
+            <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
+                <div>
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                </div>
+                <div class="price-three__item__content">
+                    <h3 class="price-three__item__title">Business VIP PLAN</h3>
+                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
+                    <div class="price-three__item__price">&#8369; 2,495</div>
+                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
+                </div>
+                <div class="price-three__item__list" style="margin-top: 20px;">
+                    <li>Up to 100Mbps</li>
+                    <li>Can connect up to 20 devices</li>
+                </div>
+                <div class="price-three__item__btn" style="margin-top: 20px;">
+                    <div class="price-three__item__pack">100<span>Mbps</span></div>
+                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
         </div>
@@ -361,8 +395,8 @@
                     <!--Testimonial Item Start-->
                     <div class="testimonial-four__single">
                         <div class="testimonial-four__single__top">
-                            <h3 class="testimonial-four__title">Nicolas Gonzales</h3>
-                            <p class="testimonial-four__designation">CEO, Agence</p>
+                            <h3 class="testimonial-four__title">MANUEL M.</h3>
+                            {{-- <p class="testimonial-four__designation">CEO, Agence</p> --}}
                             <div class="testimonial-four__rating">
                                 <i class="fa fa-star"></i>
                                 <i class="fa fa-star"></i>
@@ -371,13 +405,12 @@
                                 <i class="fa fa-star"></i>
                             </div>
                             <p class="testimonial-four__text">
-                                “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-                                laboredolore magna aliqua.enim ad minim veniam, quis nostrudexercitation “
+                                "Very good service. Recommended to anyone who needs internet service with reliable internet."
                             </p>
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('frontend/images/testimonial/testimonial-4-1.png') }}" alt="zeinet">
+                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->
@@ -386,8 +419,8 @@
                     <!--Testimonial Item Start-->
                     <div class="testimonial-four__single">
                         <div class="testimonial-four__single__top">
-                            <h3 class="testimonial-four__title">Mark Smith</h3>
-                            <p class="testimonial-four__designation">Founder, Agence</p>
+                            <h3 class="testimonial-four__title">Jelly A.</h3>
+                            {{-- <p class="testimonial-four__designation">Founder, Agence</p> --}}
                             <div class="testimonial-four__rating">
                                 <i class="fa fa-star"></i>
                                 <i class="fa fa-star"></i>
@@ -396,13 +429,12 @@
                                 <i class="fa fa-star"></i>
                             </div>
                             <p class="testimonial-four__text">
-                                “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-                                laboredolore magna aliqua.enim ad minim veniam, quis nostrudexercitation “
+                                "Quality service and very quick response to concern and inquiry."
                             </p>
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('frontend/images/testimonial/testimonial-4-2.png') }}" alt="zeinet">
+                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->
@@ -411,8 +443,8 @@
                     <!--Testimonial Item Start-->
                     <div class="testimonial-four__single">
                         <div class="testimonial-four__single__top">
-                            <h3 class="testimonial-four__title">Sarah Albart</h3>
-                            <p class="testimonial-four__designation">Customer</p>
+                            <h3 class="testimonial-four__title">Mark S.</h3>
+                            {{-- <p class="testimonial-four__designation">Customer</p> --}}
                             <div class="testimonial-four__rating">
                                 <i class="fa fa-star"></i>
                                 <i class="fa fa-star"></i>
@@ -421,13 +453,36 @@
                                 <i class="fa fa-star"></i>
                             </div>
                             <p class="testimonial-four__text">
-                                “Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut 
-                                laboredolore magna aliqua.enim ad minim veniam, quis nostrudexercitation “
+                                "Absolutely fantastic service! The internet speed is lightning-fast, and the connection is incredibly reliable. The customer support team is responsive and always willing to go the extra mile. Highly recommend for anyone looking for hassle-free, top-notch internet service!"
                             </p>
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('frontend/images/testimonial/testimonial-4-3.png') }}" alt="zeinet">
+                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
+                        </div>
+                    </div>
+                    <!--Testimonial Item End-->
+                </div>
+                <div class="item">
+                    <!--Testimonial Item Start-->
+                    <div class="testimonial-four__single">
+                        <div class="testimonial-four__single__top">
+                            <h3 class="testimonial-four__title">Marlon P.</h3>
+                            {{-- <p class="testimonial-four__designation">Customer</p> --}}
+                            <div class="testimonial-four__rating">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            <p class="testimonial-four__text">
+                                "Absolutely fantastic service! The internet speed is lightning-fast, and the connection is incredibly reliable. The customer support team is responsive and always willing to go the extra mile. Highly recommend for anyone looking for hassle-free, top-notch internet service!"
+                            </p>
+                            <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
+                        </div>
+                        <div class="testimonial-four__author">
+                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->
@@ -446,7 +501,7 @@
                     <div class="col-xl-6 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
                         <div class="footer-widget__column site-footer-two__about">
                             <div class="site-footer-two__about__logo">
-                                <a href="index.html"><img src="{{ asset('img/logo.png') }}" alt="zeinet" width="151"></a>
+                                <a href="index.html"><img src="{{ asset('img/logo.png') }}" alt="kazibufastnet" width="151"></a>
                             </div>
                             <p class="site-footer-two__about__text">
                                 is a leading Internet Service Provider (ISP) based in Bohol, Philippines, dedicated to delivering high-speed, reliable, and affordable internet connectivity. With a focus on innovation and customer satisfaction, KAZIBUFASTNET offers a range of services tailored to meet the needs of residential, business, and community users, ensuring seamless online experiences across the region
@@ -514,7 +569,7 @@
 </div><!-- /.page-wrapper -->
 
 
-{{-- <div class="mobile-nav__wrapper">
+<div class="mobile-nav__wrapper">
     <div class="mobile-nav__overlay mobile-nav__toggler"></div>
     <!-- /.mobile-nav__overlay -->
     <div class="mobile-nav__content">
@@ -531,19 +586,19 @@
         <ul class="mobile-nav__contact list-unstyled">
             <li>
                 <i class="fa fa-envelope"></i>
-                <a href="mailto:needhelp@packageName__.com">needhelp@zeinet.com</a>
+                <a href="mailto:kazibufast@gmail.com">kazibufast@gmail.com</a>
             </li>
             <li>
                 <i class="fa fa-phone-alt"></i>
-                <a href="tel:666-888-0000">666 888 0000</a>
+                <a href="tel:09305401449">(+63) 930 540 1449</a>
             </li>
         </ul><!-- /.mobile-nav__contact -->
         <div class="mobile-nav__top">
             <div class="mobile-nav__social">
-                <a href="#" class="fab fa-twitter"></a>
-                <a href="#" class="fab fa-facebook-square"></a>
-                <a href="#" class="fab fa-pinterest-p"></a>
-                <a href="#" class="fab fa-instagram"></a>
+                {{-- <a href="#" class="fab fa-twitter"></a> --}}
+                <a href="https://web.facebook.com/kazibufast" class="fab fa-facebook-square"></a>
+                {{-- <a href="#" class="fab fa-pinterest-p"></a>
+                <a href="#" class="fab fa-instagram"></a> --}}
             </div><!-- /.mobile-nav__social -->
         </div><!-- /.mobile-nav__top -->
 
@@ -551,7 +606,7 @@
 
     </div>
     <!-- /.mobile-nav__content -->
-</div> --}}
+</div>
 <!-- /.mobile-nav__wrapper -->
 
 {{-- <div class="search-popup">

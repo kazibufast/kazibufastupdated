@@ -27,7 +27,7 @@
   --zeinet-base-rgb: 254, 144, 67;
   --zeinet-black: #30353a;
   --zeinet-black-rgb: 48, 53, 58;
-  --zeinet-primary: #089fac;
+  --zeinet-primary: #30BCBB;
   --zeinet-primary-rgb: 8, 159, 172;
   --zeinet-extra: #f7f5f1;
   --zeinet-extra-rgb: 247, 245, 241;
@@ -15788,7 +15788,7 @@ body.megamenu-popup-active .mobile-nav__content {
   transition: all 500ms ease;
 }
 .offer-one__content__info__text a:hover {
-  color: var(--zeinet-primary);
+  /* color: var(--zeinet-primary); */
   background-size: 100% 1px;
 }
 .offer-one__img {
