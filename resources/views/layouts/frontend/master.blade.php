@@ -43,6 +43,16 @@
     <!-- template styles -->
     <link rel="stylesheet" href="{{ asset('frontend/css/zeinet.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/css/zeinet-color-1.css') }}" />
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <script>
+        window.fbAsyncInit = function() {
+            FB.init({
+                xfbml: true,
+                version: 'v17.0'
+            });
+        };
+    </script>
+
     @yield('styles')
 </head>
     <body class="custom-cursor">
@@ -54,9 +64,13 @@
             <div class="preloader__image"></div>
         </div>
         <!-- /.preloader -->
-
+        <div id="fb-root"></div>
         @yield('content')
-
+        <!-- Your Messenger Chat Plugin -->
+        <div class="fb-customerchat"
+            attribution="setup_tool"
+            page_id="116319363610666">
+        </div>
         <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="zeinet-icons-two-arrow-up"></i></a>
 
         <script src="{{ asset('frontend/vendors/jquery/jquery-3.6.0.min.js') }}"></script>

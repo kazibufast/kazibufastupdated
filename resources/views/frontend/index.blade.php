@@ -541,8 +541,8 @@
                         <div class="footer-widget__column footer-widget__links clearfix">
                             {{-- <h3 class="footer-widget__title">Quick Links</h3> --}}
                             <ul class="footer-widget__links-list list-unstyled clearfix">
-                                <li><a href="#">Privacy & Policy</a></li>
-                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal">Privacy & Policy</a></li>
+                                <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsAndConditionsModal">Terms & Conditions</a></li>
                                 {{-- <li><a href="faq.html">FAQ</a></li> --}}
                                 <li><a href="#">Customer Support</a></li>
                                 <li><a href="#">Contact Us</a></li>
@@ -565,6 +565,8 @@
     </footer>
     <!--Site Footer End-->
 
+@include('layouts.frontend.modals.privacy_policy.index')
+@include('layouts.frontend.modals.terms_conditions.index')
 
 </div><!-- /.page-wrapper -->
 

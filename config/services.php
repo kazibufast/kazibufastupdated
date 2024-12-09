@@ -36,4 +36,9 @@ return [
         'enable' => (bool) env('MOVIDER_ENABLE', false),
     ],
 
+    'messenger' => [
+        'page_id' => env('MESSENGER_PAGE_ID'),
+        'is_enable' => (bool) env('MESSENGER_IS_ENABLE', true),
+    ],
+
 ];
