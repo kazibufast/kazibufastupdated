@@ -28,6 +28,10 @@ use App\Models\Subscription;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/landing-page', function () {
+    return view('frontend.index'); // Or any content for testing
+});
+
 Route::prefix('/')->middleware(['auth'])->group(function(){
     Route::get('/', [HomeController::class, 'index']);
     Route::prefix('clients')->group(function(){
@@ -176,3 +180,5 @@ Route::prefix('/')->middleware(['auth'])->group(function(){
 Route::get('billing-statement/{id}', [BillingController::class, 'billingStatement']);
 
 require __DIR__.'/auth.php';
+
+

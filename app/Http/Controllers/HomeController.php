@@ -36,4 +36,9 @@ class HomeController extends Controller
 
         return view('dashboard', compact('clients', 'subscriptions', 'cash_in', 'cash_out', 'total_collectible', 'total_collection', 'total_monthly_collectible', 'total_monthly_collection'));
     }
+
+    public function landingPage() 
+    {
+        return view('index');
+    }
 }
