@@ -93,11 +93,11 @@
         <div class="newsletter-two__bg" style="background-image: url({{ asset('frontend/images/shapes/mail-bg-2.png') }});"></div>
         <div class="container">
             <div class="row">
-                <div class="col-md-6 wow fadeInLeft">
+                <div class="col-md-10 wow fadeInLeft">
                     <h3 class="newsletter-two__title">Track Your Billing Details</h3>
                 </div>
-                <div class="col-md-6 wow fadeInRight">
-                    <form class="newsletter-two__form" method="GET" action="#">
+                <div class="col-md-2 wow fadeInRight">
+                    {{-- <form class="newsletter-two__form" method="GET" action="#">
                         <input 
                             type="text" 
                             placeholder="Enter Account Number" 
@@ -106,8 +106,9 @@
                             class="form-control"
                             style="margin-bottom: 10px;"
                         >
-                        <button type="submit" class="thm-btn thm-btn--home-four">Track Billing</button>
-                    </form>
+                        
+                    </form> --}}
+                    <button type="submit" class="thm-btn thm-btn--home-four">Track Billing</button>
                 </div>
             </div>
         </div>
@@ -216,6 +217,9 @@
                     <div class="price-three__item__pack">100<span>Mbps</span></div>
                     {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
+            </div>
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal" class="thm-btn thm-btn--home-four">Apply Now</a>
             </div>
         </div>
     </section>
@@ -544,8 +548,8 @@
                                 <li><a href="#" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal">Privacy & Policy</a></li>
                                 <li><a href="#" data-bs-toggle="modal" data-bs-target="#termsAndConditionsModal">Terms & Conditions</a></li>
                                 {{-- <li><a href="faq.html">FAQ</a></li> --}}
-                                <li><a href="#">Customer Support</a></li>
-                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="https://web.facebook.com/kazibufast">Chat Us on FaceBook</a></li>
+                                <li><a href="tel:09305401449">Contact Us</a></li>
                             </ul>
                         </div>
                     </div>
@@ -567,6 +571,7 @@
 
 @include('layouts.frontend.modals.privacy_policy.index')
 @include('layouts.frontend.modals.terms_conditions.index')
+@include('layouts.frontend.modals.apply_plans.index')
 
 </div><!-- /.page-wrapper -->
 
@@ -626,4 +631,35 @@
     <!-- /.search-popup__content -->
 </div> --}}
 <!-- /.search-popup -->
+@endsection
+
+@section('scripts')
+    <!-- Script to Enable/Disable Submit Button -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const completeName = document.getElementById('complete_name');
+            const mobileNumber = document.getElementById('mobile_number');
+            const plan = document.getElementById('plan');
+            const sendApplicationBtn = document.getElementById('sendApplicationBtn');
+            const termsCheckbox = document.getElementById('termsCheckbox');
+
+            // Function to validate inputs
+            function validateForm() {
+                if (completeName.value.trim() !== '' &&
+                    mobileNumber.value.trim() !== '' &&
+                    termsCheckbox.checked &&
+                    plan.value !== '') {
+                    sendApplicationBtn.disabled = false;
+                } else {
+                    sendApplicationBtn.disabled = true;
+                }
+            }
+
+            // Event listeners to monitor input changes
+            completeName.addEventListener('input', validateForm);
+            mobileNumber.addEventListener('input', validateForm);
+            termsCheckbox.addEventListener('change', validateForm);
+            plan.addEventListener('change', validateForm);
+        });
+    </script>
 @endsection
