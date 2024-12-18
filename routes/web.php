@@ -33,11 +33,15 @@ if (app()->environment('production')) {
         Route::get('/', function () {
             return view('frontend.index'); // Or any content for testing
         });
+
+        Route::post('/plans/application', [PlanController::class, 'submitPlanApplication'])->name('frontend.submit_application');
     }
 
     Route::get('/landing-page', function () {
         return view('frontend.index'); // Or any content for testing
     });
+    
+    Route::post('/plans/application', [PlanController::class, 'submitPlanApplication'])->name('frontend.submit_application');
 
     Route::prefix('/')->middleware(['auth'])->group(function(){
         Route::get('/', [HomeController::class, 'index']);

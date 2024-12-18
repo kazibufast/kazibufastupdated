@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="{{ asset('frontend/css/zeinet.css') }}" />
     <link rel="stylesheet" href="{{ asset('frontend/css/zeinet-color-1.css') }}" />
     <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         window.fbAsyncInit = function() {
             FB.init({

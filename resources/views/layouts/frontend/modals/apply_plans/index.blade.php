@@ -2,7 +2,7 @@
 <div class="modal fade" id="applyPlansModal" tabindex="-1" aria-labelledby="applyPlansModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="#" method="post">
+            <form action="{{ route('frontend.submit_application') }}" method="post">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="privacyPolicyModalLabel"> Apply for a Plans</h5>
@@ -12,7 +12,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="complete_name">Complete Name</label>
+                                <label for="complete_name">Complete Name <span style="color: red;">*</span></label>
                                 <input type="text" class="form-control" name="complete_name" id="complete_name" required>
                             </div>
                         </div>
@@ -36,7 +36,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="mobile_number">Mobile #</label>
+                                <label for="mobile_number">Mobile # <span style="color: red;">*</span></label>
                                 <input type="text" class="form-control" name="mobile_number" id="mobile_number" required>
                             </div>
                         </div>
@@ -44,7 +44,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="plan">Select Plan</label>
+                                <label for="plan">Select Plan <span style="color: red;">*</span></label>
                                 <select name="plan" class="form-select" id="plan" required>
                                     <option value="" selected disabled>Please select your preferred Plan</option>
                                     <option value="BASIC HOME PLAN">BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)</option>

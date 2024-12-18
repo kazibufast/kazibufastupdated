@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\SendPlanApplicationMail;
 use Illuminate\Http\Request;
 use App\Models\Plan;
 use App\Models\DataHistory;
+use Illuminate\Support\Facades\Mail;
 
 class PlanController extends Controller
 {
@@ -97,5 +99,24 @@ class PlanController extends Controller
         $data->save();
 
         return response()->json(['message' => 'deleted client']);
+    }
+
+    function submitPlanApplication(Request $request) 
+    {
+        // Validate input
+        $validatedData = $request->validate([
+            'complete_name' => 'required|string|max:255',
+            'mobile_number' => 'required|string|max:15',
+            'plan' => 'required|string',
+            'purok' => 'nullable|string|max:255',
+            'barangay' => 'nullable|string|max:255',
+            'terms' => 'required|accepted',
+        ]);
+
+        // Send email to specific address
+        Mail::to('kazibufast@gmail.com')->queue(new SendPlanApplicationMail($validatedData));
+
+        // Return response
+        return back()->with('success', 'Your application has been submitted successfully!');
     }
 }

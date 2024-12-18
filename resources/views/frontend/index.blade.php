@@ -573,6 +573,17 @@
 @include('layouts.frontend.modals.terms_conditions.index')
 @include('layouts.frontend.modals.apply_plans.index')
 
+@if (session('success'))
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Success!',
+            text: '{{ session('success') }}',
+            confirmButtonText: 'OK',
+        });
+    </script>
+@endif
+
 </div><!-- /.page-wrapper -->
 
 
