@@ -116,7 +116,7 @@ class PlanController extends Controller
         ]);
 
         // Send email to specific address
-        Mail::to('kazibufast@gmail.com')->queue(new SendPlanApplicationMail($validatedData));
+        Mail::to('kazibufast@gmail.com')->send(new SendPlanApplicationMail($validatedData));
 
         // Return response
         return back()->with('success', 'Your plan application has been successfully submitted.Thank you for providing your details. We will review your application and get back to you shortly.');
