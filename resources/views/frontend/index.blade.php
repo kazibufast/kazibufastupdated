@@ -29,12 +29,14 @@
                     <div class="main-header-four__right">
                         <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
                         {{-- <a href="cart.html" class="main-menu__search"><i class="zeinet-icons-two-cart"></i></a> --}}
-                        <div class="offer-one__content__info-wrapper thm-btn thm-btn--home-four" style="margin-right: 50px;">
+                        <a style="margin-right: 100px; padding: 20px 80px; font-weight: 700;" href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal" class="thm-btn thm-btn--home-four">Apply Now</a>
+
+                        {{-- <div class="offer-one__content__info-wrapper thm-btn thm-btn--home-four" style="margin-right: 50px;">
                             <div class="offer-one__content__info">
                                 <div class="offer-one__content__info__icon"><img src="{{ asset('frontend/images/shapes/info-icon.png') }}" alt="zeinet"></div>
                                 <h5 class="offer-one__content__info__text"><a href="tel:09305401449">(+63) 930 540 1449</a></h5>
                             </div>
-                        </div>
+                        </div> --}}
                         {{-- <a class="thm-btn thm-btn--home-four" href="tel:09505358971">+639505358971</a> --}}
                     </div>
                 </div>
