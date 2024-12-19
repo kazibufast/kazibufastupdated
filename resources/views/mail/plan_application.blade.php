@@ -52,6 +52,10 @@
                                         <td style="width: 30%; font-weight: bold; color: #000;">Barangay:</td>
                                         <td style="font-weight: bold; color: #000;">: {{ $formData['barangay'] ?? 'N/A' }}</td>
                                     </tr>
+                                    <tr>
+                                        <td style="width: 30%; font-weight: bold; color: #000;">Town/City:</td>
+                                        <td style="font-weight: bold; color: #000;">: {{ $formData['town'] ?? 'N/A' }}</td>
+                                    </tr>
                                 </table>
                             </td>
                         </tr>

@@ -6,6 +6,7 @@ use App\Mail\SendPlanApplicationMail;
 use Illuminate\Http\Request;
 use App\Models\Plan;
 use App\Models\DataHistory;
+use Illuminate\Contracts\Support\ValidatedData;
 use Illuminate\Support\Facades\Mail;
 
 class PlanController extends Controller
@@ -106,10 +107,11 @@ class PlanController extends Controller
         // Validate input
         $validatedData = $request->validate([
             'complete_name' => 'required|string|max:255',
-            'mobile_number' => 'required|string|max:15',
-            'plan' => 'required|string',
             'purok' => 'nullable|string|max:255',
             'barangay' => 'nullable|string|max:255',
+            'town' => 'nullable|string|max:255',
+            'mobile_number' => 'required|string|max:15',
+            'plan' => 'required|string',
             'terms' => 'required|accepted',
         ]);
 
@@ -117,6 +119,6 @@ class PlanController extends Controller
         Mail::to('kazibufast@gmail.com')->queue(new SendPlanApplicationMail($validatedData));
 
         // Return response
-        return back()->with('success', 'Your application has been submitted successfully!');
+        return back()->with('success', 'Your plan application has been successfully submitted.Thank you for providing your details. We will review your application and get back to you shortly.');
     }
 }
