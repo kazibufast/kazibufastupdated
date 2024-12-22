@@ -7,7 +7,7 @@
             <form action="{{ route('frontend.submit_application') }}" method="post">
                 @csrf
                 <div class="modal-header">
-                    <h5 class="modal-title" id="privacyPolicyModalLabel"> Apply for a Plans</h5>
+                    <h5 class="modal-title" id="privacyPolicyModalLabel"> Apply for a Internet Plan</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body" style="max-height: 500px; overflow-y: auto;">
@@ -72,11 +72,11 @@
                                 <label for="plan">Select Plan <span style="color: red;">*</span></label>
                                 <select name="plan" class="form-select" id="plan" required>
                                     <option value="" selected disabled>Please select your preferred Plan</option>
-                                    <option value="BASIC HOME PLAN" {{ old('plan') == 'BASIC HOME PLAN' ? 'selected' : '' }}>BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)</option>
-                                    <option value="STANDARD ECONOMY PLAN" {{ old('plan') == 'STANDARD ECONOMY PLAN' ? 'selected' : '' }}>STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)</option>
-                                    <option value="BUSINESS STARTER PLAN" {{ old('plan') == 'BUSINESS STARTER PLAN' ? 'selected' : '' }}>BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)</option>
-                                    <option value="BUSINESS PREMIUM PLAN" {{ old('plan') == 'BUSINESS PREMIUM PLAN' ? 'selected' : '' }}>BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)</option>
-                                    <option value="BUSINESS VIP PLAN" {{ old('plan') == 'BUSINESS VIP PLAN' ? 'selected' : '' }}>BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)</option>
+                                    <option value="BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)" {{ old('plan') == 'BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)' ? 'selected' : '' }}>BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)</option>
+                                    <option value="STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)" {{ old('plan') == 'STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)' ? 'selected' : '' }}>STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)</option>
+                                    <option value="BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)" {{ old('plan') == 'BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)' ? 'selected' : '' }}>BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)</option>
+                                    <option value="BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)" {{ old('plan') == 'BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)' ? 'selected' : '' }}>BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)</option>
+                                    <option value="BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)" {{ old('plan') == 'BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)' ? 'selected' : '' }}>BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)</option>
                                 </select>
                                 @error('plan')
                                     <span class="text-danger small">{{ $message }}</span>

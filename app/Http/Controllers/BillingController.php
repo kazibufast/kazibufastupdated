@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\BillingResource;
+use App\Http\Resources\SubscriptionResource;
 use Illuminate\Http\Request;
 use App\Models\Subscription;
 use App\Models\Plan;
@@ -591,5 +593,46 @@ class BillingController extends Controller
         $subscription   =   $billing->subscription;
 
         return view('billing.public_billing_statement', compact('billing', 'subscription'));
+    }
+
+    function trackBilling(Request $request) 
+    {
+        try {
+            info($request->accountNumber);
+            // Validate the request
+            $request->validate([
+                'accountNumber' => 'required|string',
+            ]);
+
+            $subscription   =   Subscription::where('subscription_id', $request->accountNumber)->where('status', 'active')->first();
+            info($subscription);
+            if (!$subscription) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Subscription not found.',
+                ], 404); // HTTP 404 Not Found
+            }
+
+            $billing        =   null;
+            $billings       =   null;
+
+            if($subscription){
+                $billing    =   Billing::where('subscription_id', $subscription->id)->where('status', 'unpaid')->first();
+                $billings   =   Billing::where('subscription_id', $subscription->id)->where('status', '!=', 'unpaid')->get();
+            }
+
+            if($subscription){
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Subscription found.',
+                    'subscription'      =>  new SubscriptionResource($subscription),
+                    'current_billing'   =>  $billing ? new BillingResource($billing) : null,
+                    'billings'          =>  $billings ? BillingResource::collection($billings) : null,
+                    'message'           =>  'Subscription found.'
+                ], 200);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 }

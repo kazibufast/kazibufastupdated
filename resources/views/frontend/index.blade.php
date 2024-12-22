@@ -1,6 +1,14 @@
 @extends('layouts.frontend.master')
 @section('title', 'KAZIBUFAST NETWORKS | Providing Simple Solution')
 
+@section('styles')
+    <style>
+        .text-white {
+            color: white !important;
+        }
+    </style>
+@endsection
+
 @section('content')
 <div class="page-wrapper">
     <header class="main-header-four">
@@ -110,7 +118,7 @@
                         >
                         
                     </form> --}}
-                    <button type="submit" class="thm-btn thm-btn--home-four">Track Billing</button>
+                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four">Track Billing</a>
                 </div>
             </div>
         </div>
@@ -130,9 +138,9 @@
                     <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">BASIC HOME PLAN</h3>
+                    <h3 style="font-size: 30px;" class="price-three__item__title">BASIC HOME PLAN</h3>
                     {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
-                    <div class="price-three__item__price">&#8369; 955</div>
+                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 955</div>
                     {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
@@ -149,9 +157,9 @@
                     <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">STANDARD <br> ECONOMY PLAN</h3>
+                    <h3 style="font-size: 30px;" class="price-three__item__title">STANDARD <br> ECONOMY PLAN</h3>
                     {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
-                    <div class="price-three__item__price">&#8369; 1,495</div>
+                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 1,495</div>
                     {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
@@ -168,9 +176,9 @@
                     <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">BUSINESS <br> STARTER PLAN</h3>
+                    <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS <br> STARTER PLAN</h3>
                     {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
-                    <div class="price-three__item__price">&#8369; 1,695</div>
+                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 1,695</div>
                     {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
@@ -187,9 +195,9 @@
                     <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">BUSINESS <br> PREMIUM PLAN</h3>
+                    <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS <br> PREMIUM PLAN</h3>
                     {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
-                    <div class="price-three__item__price">&#8369; 1,995</div>
+                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 1,995</div>
                     {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
@@ -206,9 +214,9 @@
                     <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
-                    <h3 class="price-three__item__title">Business VIP PLAN</h3>
+                    <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS VIP PLAN</h3>
                     {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
-                    <div class="price-three__item__price">&#8369; 2,495</div>
+                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 2,495</div>
                     {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
@@ -574,6 +582,7 @@
 @include('layouts.frontend.modals.privacy_policy.index')
 @include('layouts.frontend.modals.terms_conditions.index')
 @include('layouts.frontend.modals.apply_plans.index')
+@include('layouts.frontend.modals.billing_tracker.index')
 
 @if (session('success'))
     <script>
@@ -674,5 +683,110 @@
             termsCheckbox.addEventListener('change', validateForm);
             plan.addEventListener('change', validateForm);
         });
+
+        // Enable or disable the search button based on input
+        function toggleSearchButton() {
+            const input = document.getElementById('accountNumberInput').value.trim();
+            const button = document.getElementById('searchAccountButton');
+            button.disabled = input === '';
+        }
+
+        function searchAccount() {
+            const accountNumber = $('#accountNumberInput').val().trim();
+            const csrfToken = $('meta[name="csrf-token"]').attr('content');
+
+            // Clear existing data
+            $('#detailsSection').hide();
+
+            // Validate input
+            if (!accountNumber) {
+                alert('Please enter a valid account number.');
+                return;
+            }
+
+            // Show loading indicator (optional)
+            $('#searchAccountButton')
+                .html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Searching...')
+                .prop('disabled', true);
+
+            // AJAX request
+            $.ajax({
+                url: '/frontend/track-billing/',
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                contentType: 'application/json',
+                data: JSON.stringify({ accountNumber }),
+                success: function(data) {
+                    console.log(data);  
+                    $('#searchAccountButton')
+                        .html('<i class="bi bi-search"></i> Search')
+                        .prop('disabled', false);
+                    populateDetails(data);
+                },
+                error: function(xhr, status, error) {
+                    $('#searchAccountButton')
+                        .html('<i class="bi bi-search"></i> Search')
+                        .prop('disabled', false);
+
+                    console.error('Error:', error);
+                    // alert(`Error: ${xhr.responseJSON.message}`);
+                }
+            });
+        }
+
+        // Populate the details section with fetched data
+        function populateDetails(data) {
+            document.getElementById('accountNumber').textContent = data.subscription.subscription_id || 'N/A';
+            document.getElementById('accountName').textContent = data.subscription.user.name || 'N/A';
+            document.getElementById('planDetails').textContent = data.subscription.plan.name + ' - ' + data.subscription.plan.description || 'N/A';
+            document.getElementById('planPrice').textContent = data.subscription.plan.price 
+                    ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.subscription.plan.price)}`
+                    : 'N/A';
+
+            document.getElementById('subscriptionStatus').textContent = data.subscription.status || 'N/A';
+            document.getElementById('branch').textContent = data.subscription.branch.name || 'N/A';
+            document.getElementById('applicationDate').textContent = data.subscription.transaction_date || 'N/A';
+            document.getElementById('dueDate').textContent = data.current_billing.due_date || 'N/A';
+            document.getElementById('previousBalance').textContent = data.current_billing.prev_balance
+                    ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.prev_balance)}`
+                    : '0.00';
+            document.getElementById('currentCharges').textContent = data.current_billing.original_amount 
+                    ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.original_amount)}`
+                    : '0.00';
+            // for checking if the total amount due is already computed or need to combined manually
+            document.getElementById('totalAmountDue').textContent = data.current_billing.amount_due 
+                    ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.amount_due)}`
+                    : '0.00';
+
+            // Populate billing history
+            const historyRows = document.getElementById('billingHistoryRows');
+            historyRows.innerHTML = '';
+
+            const formatCurrency = (value) => {
+                if (value === null || value === undefined || value === '') return 'N/A';
+                return `₱${new Intl.NumberFormat('en-PH', { 
+                    minimumFractionDigits: 2, 
+                    maximumFractionDigits: 2 
+                }).format(value)}`;
+            };
+
+            data.billings.forEach((entry) => {
+                const row = `
+                    <div class="row text-center">
+                        <div class="col-md-3">${entry.due_date || 'N/A'}</div>
+                        <div class="col-md-3">${formatCurrency(entry.amount_due)}</div>
+                        <div class="col-md-3">${entry.payment_date || 'N/A'}</div>
+                        <div class="col-md-3">${formatCurrency(entry.amount_paid)}</div>
+                    </div>
+                    <hr>
+                `;
+                historyRows.innerHTML += row;
+            });
+
+            // Show details section
+            document.getElementById('detailsSection').style.display = 'block';
+        }
     </script>
 @endsection
