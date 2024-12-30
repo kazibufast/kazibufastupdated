@@ -140,7 +140,7 @@
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BASIC HOME PLAN</h3>
                     {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
-                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 955</div>
+                    <div style="font-size: 30px;" class="price-three__item__price">&#8369; 995</div>
                     {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
