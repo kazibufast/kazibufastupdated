@@ -127,7 +127,7 @@
     <!--Price Start-->
     <section class="price-three" id="pricing">
         <div class="container">
-            <div class="section-title section-title--home-four text-center">
+            {{-- <div class="section-title section-title--home-four text-center">
                 <span class="section-title__tagline">FAST FIBER INTERNET PLAN</span>
                 <h2 class="section-title__title">
                     Choose Our Perfect <br>Internet Plans
@@ -139,9 +139,7 @@
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BASIC HOME PLAN</h3>
-                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
                     <div style="font-size: 30px;" class="price-three__item__price">&#8369; 995</div>
-                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
                     <li>Up to 15Mbps</li>
@@ -149,7 +147,6 @@
                 </div>
                 <div class="price-three__item__btn" style="margin-top: 20px;">
                     <div class="price-three__item__pack">15<span>Mbps</span></div>
-                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
@@ -158,9 +155,7 @@
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">STANDARD <br> ECONOMY PLAN</h3>
-                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
                     <div style="font-size: 30px;" class="price-three__item__price">&#8369; 1,495</div>
-                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
                     <li>Up to 35Mbps</li>
@@ -168,7 +163,6 @@
                 </div>
                 <div class="price-three__item__btn" style="margin-top: 20px;">
                     <div class="price-three__item__pack">35<span>Mbps</span></div>
-                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
@@ -177,9 +171,7 @@
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS <br> STARTER PLAN</h3>
-                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
                     <div style="font-size: 30px;" class="price-three__item__price">&#8369; 1,695</div>
-                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
                     <li>Up to 50Mbps</li>
@@ -187,7 +179,6 @@
                 </div>
                 <div class="price-three__item__btn" style="margin-top: 20px;">
                     <div class="price-three__item__pack">50<span>Mbps</span></div>
-                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
@@ -196,9 +187,7 @@
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS <br> PREMIUM PLAN</h3>
-                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
                     <div style="font-size: 30px;" class="price-three__item__price">&#8369; 1,995</div>
-                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
                     <li>Up to 75Mbps</li>
@@ -206,7 +195,6 @@
                 </div>
                 <div class="price-three__item__btn" style="margin-top: 20px;">
                     <div class="price-three__item__pack">75<span>Mbps</span></div>
-                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
                 </div>
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
@@ -215,9 +203,7 @@
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS VIP PLAN</h3>
-                    {{-- <p class="price-three__item__text">For 12 Mos When Bundled<br> Taxes & Equip Fee</p> --}}
                     <div style="font-size: 30px;" class="price-three__item__price">&#8369; 2,495</div>
-                    {{-- <p class="price-three__item__off">Save Up To 9%</p> --}}
                 </div>
                 <div class="price-three__item__list" style="margin-top: 20px;">
                     <li>Up to 100Mbps</li>
@@ -225,7 +211,11 @@
                 </div>
                 <div class="price-three__item__btn" style="margin-top: 20px;">
                     <div class="price-three__item__pack">100<span>Mbps</span></div>
-                    {{-- <a class="thm-btn thm-btn--home-four" href="packages-02.html">View All Services</a> --}}
+                </div>
+            </div> --}}
+            <div class="row">
+                <div class="col-md-12">
+                    <img src="{{ asset('frontend/images/kazibufastnet-plans.jpg') }}" class="img-fluid" alt="">
                 </div>
             </div>
             <div class="text-center" style="margin-top: 50px;">
