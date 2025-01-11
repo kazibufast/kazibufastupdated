@@ -40,7 +40,7 @@
                         <th scope="row"> <a href="#" class="question_content"> {{ $plan->name }}</a></th>
                         <td>{{ $plan->description }}</td>
                         <td>{{ $plan->price }}</td>
-                        <td>{{ $plan->adder->name }}</td>
+                        <td>{{ optional($plan->adder)->name ?? 'Unknown' }}</td>
                         <td>
                             <div class="btn-group dropup">
                                 <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

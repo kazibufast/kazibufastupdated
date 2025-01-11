@@ -127,12 +127,13 @@
     <!--Price Start-->
     <section class="price-three" id="pricing">
         <div class="container">
-            {{-- <div class="section-title section-title--home-four text-center">
+            <div class="section-title section-title--home-four text-center">
                 <span class="section-title__tagline">FAST FIBER INTERNET PLAN</span>
                 <h2 class="section-title__title">
                     Choose Our Perfect <br>Internet Plans
                 </h2>
             </div>
+    {{--
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
                 <div>
                     <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
