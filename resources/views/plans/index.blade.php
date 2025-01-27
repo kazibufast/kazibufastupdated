@@ -31,6 +31,7 @@
                         <th scope="col">Description</th>
                         <th scope="col">Price</th>
                         <th scope="col">Added By</th>
+                        <th scope="col">Status</th>
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
@@ -42,6 +43,14 @@
                         <td>{{ $plan->price }}</td>
                         <td>{{ optional($plan->adder)->name ?? 'Unknown' }}</td>
                         <td>
+                            <span class="badge badge-pill 
+                                @if($plan->status == '1') badge-success @endif
+                                @if($plan->status == '0') badge-danger @endif
+                            ">
+                                {{ $plan->status == '1' ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>
                             <div class="btn-group dropup">
                                 <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     Action
@@ -49,6 +58,11 @@
                                 <div class="dropdown-menu">
                                     <a class="dropdown-item" href="{{ url('plans/edit', $plan->id) }}">Edit</a>
                                     <a class="dropdown-item btnDelete" data-id="{{ $plan->id }}" data-name="{{ $plan->name }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
+                                    <a class="dropdown-item 
+                                            @if($plan->status == '1') btnDeactivate @endif
+                                            @if($plan->status == '0') btnActivate @endif
+                                            " 
+                                            data-id="{{ $plan->id }}" data-name="{{ $plan->name }}" data-token="{{ csrf_token() }}" href="#">{{ ($plan->status == '1' ? 'Deactivate' : 'Activate') }}</a>
                                 </div>
                             </div>
                         </td>
@@ -119,6 +133,73 @@
             });
         });
 
+        $('.plan_table').on('click','.btnActivate',function(){
+
+            var id      = $(this).data('id');
+            var token   = $(this).data("token");
+            var name    = $(this).data("name");
+
+            swal({
+                text: "Are you sure you want to activate " + name + " plan?",
+                icon: "warning",
+                buttons: ["Cancel", "Yes"],
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete){
+
+                    $.ajax({
+                        url: '/plans/activate/'+id,
+                        type: 'POST',
+                        data:{_method: 'post', _token:token, id: id},
+                        success: function(){
+                            swal("Plan " + name + " activated successfully.",{
+                            icon: "success",
+                            timer: 2000
+                            }).then(() => {
+
+                                setTimeout(function(){ location.reload(1); }, 500); 
+                            });
+                        },
+                    });
+
+                }
+            });
+        });
+
+        $('.plan_table').on('click','.btnDeactivate',function(){
+
+            var id      = $(this).data('id');
+            var token   = $(this).data("token");
+            var name    = $(this).data("name");
+
+            swal({
+                text: "Are you sure you want to deactivate " + name + " plan?",
+                icon: "warning",
+                buttons: ["Cancel", "Yes"],
+                dangerMode: true,
+            })
+            .then((willDelete) => {
+                if (willDelete){
+
+                    $.ajax({
+                        url: '/plans/deactivate/'+id,
+                        type: 'POST',
+                        data:{_method: 'post', _token:token, id: id},
+                        success: function(){
+                            swal("Plan " + name + " deactivated successfully.",{
+                            icon: "success",
+                            timer: 2000
+                            }).then(() => {
+
+                                setTimeout(function(){ location.reload(1); }, 500); 
+                            });
+                        },
+                    });
+
+                }
+            });
+        });
     });
 </script>
 @endsection

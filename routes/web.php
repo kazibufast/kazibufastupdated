@@ -38,12 +38,12 @@ if (app()->environment('production')) {
         Route::post('/frontend/track-billing', [BillingController::class, 'trackBilling'])->name('frontend.track_billing');
         
     } else {
-        Route::get('/frontend/landing-page', function () {
-            return view('frontend.index'); // Or any content for testing
-        });
+        // Route::get('/frontend/landing-page', function () {
+        //     return view('frontend.index'); // Or any content for testing
+        // });
         
-        Route::post('/frontend/plans/application', [PlanController::class, 'submitPlanApplication'])->name('frontend.submit_application');
-        Route::post('/frontend/track-billing', [BillingController::class, 'trackBilling'])->name('frontend.track_billing');
+        // Route::post('/frontend/plans/application', [PlanController::class, 'submitPlanApplication'])->name('frontend.submit_application');
+        // Route::post('/frontend/track-billing', [BillingController::class, 'trackBilling'])->name('frontend.track_billing');
         
         Route::prefix('/')->middleware(['auth'])->group(function(){
             Route::get('/', [HomeController::class, 'index']);
@@ -91,6 +91,8 @@ if (app()->environment('production')) {
                 Route::post('destroy/{id}', [PlanController::class, 'destroy']);
                 Route::post('update/{id}', [PlanController::class, 'update']);
                 Route::post('store', [PlanController::class, 'store']);
+                Route::post('activate/{id}', [PlanController::class, 'activate']);
+                Route::post('deactivate/{id}', [PlanController::class, 'deactivate']);
             });
         
             Route::prefix('subscriptions')->group(function(){

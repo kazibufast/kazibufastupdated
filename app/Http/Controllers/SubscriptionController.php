@@ -62,7 +62,7 @@ class SubscriptionController extends Controller
     {
         // $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         $users              =   User::where('user_type', 'client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
-        $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->where('status', '1')->get();
         $subscription_id    =   Carbon::now()->format('Y').rand(000000, 999999);
         $all_users          =   User::where('user_type', 'sales')->get();
 
@@ -185,7 +185,7 @@ class SubscriptionController extends Controller
     {
         // $users              =   User::where('user_type', 'client')->where('status', 'active')->where('branch_id', env('DEFAULT_BRANCH'))->get();
         $users              =   User::where('user_type', 'client')->where('branch_id', env('DEFAULT_BRANCH'))->get();
-        $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->get();
+        $plans              =   Plan::where('branch_id', env('DEFAULT_BRANCH'))->where('status', '1')->get();
         $subscription       =   Subscription::find($id);
         $all_users          =   User::where('user_type', 'sales')->get();
 

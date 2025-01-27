@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Models\Plan;
 use App\Models\DataHistory;
 use Illuminate\Contracts\Support\ValidatedData;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 
 class PlanController extends Controller
@@ -99,7 +101,57 @@ class PlanController extends Controller
         $data->branch_id    =   env('DEFAULT_BRANCH');
         $data->save();
 
-        return response()->json(['message' => 'deleted client']);
+        return response()->json(['message' => 'deleted plan']);
+    }
+
+    public function activate($id)
+    {
+        DB::commit();
+        try {
+            $plan   =   Plan::find($id);
+            $plan1  =   $plan;
+            $plan->status = '1';
+            $plan->save();
+
+            $data               =   new DataHistory;
+            $data->type         =   'plan';
+            $data->description  =   'Activated plan ' . $plan1->name;
+            $data->prev_data    =   json_encode($plan1);
+            $data->user_id      =   \Auth::user()->id;
+            $data->branch_id    =   env('DEFAULT_BRANCH');
+            $data->save();
+
+            return response()->json(['message' => 'Activated plan']);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+
+            throw new \Exception($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    public function deactivate($id)
+    {
+        DB::commit();
+        try {
+            $plan   =   Plan::find($id);
+            $plan1  =   $plan;
+            $plan->status = '0';
+            $plan->save();
+
+            $data               =   new DataHistory;
+            $data->type         =   'plan';
+            $data->description  =   'Deactivated plan ' . $plan1->name;
+            $data->prev_data    =   json_encode($plan1);
+            $data->user_id      =   \Auth::user()->id;
+            $data->branch_id    =   env('DEFAULT_BRANCH');
+            $data->save();
+
+            return response()->json(['message' => 'Deactivated plan']);
+        } catch (\Exception $exception) {
+            DB::rollBack();
+
+            throw new \Exception($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     function submitPlanApplication(Request $request) 
