@@ -6,44 +6,49 @@
     </div>
   </div>
   <ul id="sidebar_menu">
-    <li class="">
-      <a href="{{ url('/') }}" aria-expanded="false">
-        <img src="{{ asset('img/1.svg') }}" alt="">
-        <span>Dashboard</span>
-      </a>
+    @if (!(Auth::user()->user_type == 'cashier'))
+      <li class="">
+        <a href="{{ url('/') }}" aria-expanded="false">
+          <img src="{{ asset('img/1.svg') }}" alt="">
+          <span>Dashboard</span>
+        </a>
 
-    </li>
+      </li>
 
-    <li class="">
-      <a href="{{ url('clients') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Clients</span>
-      </a>
-    </li>
-
+      <li class="">
+        <a href="{{ url('clients') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Clients</span>
+        </a>
+      </li>
+    @endif
+  
     @if(\Auth::user()->user_type == 'admin')
-    <li class="">
-      <a href="{{ url('plans') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Plans</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('plans') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Plans</span>
+        </a>
+      </li>
     @endif
 
-    <li class="">
-      <a href="{{ url('subscriptions') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Subscriptions</span>
-      </a>
-    </li>
+    @if (!(Auth::user()->user_type == 'cashier'))
+      <li class="">
+        <a href="{{ url('subscriptions') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Subscriptions</span>
+        </a>
+      </li>
+    @endif
 
     @if(\Auth::user()->user_type == 'admin')
-    <li class="">
-      <a href="{{ url('job-orders') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Job Orders</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('job-orders') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Job Orders</span>
+        </a>
+      </li>
+    @endif
 
     <!-- <li class="">
           <a href="{{ url('/') }}" aria-expanded="false">
@@ -52,67 +57,67 @@
           </a>
         </li> -->
 
-    <hr>
+    @if (Auth::user()->user_type == 'admin' || Auth::user()->user_type == 'cashier')
+      <hr>
+      <li class="">
+        <a href="javascript:void(0);" aria-expanded="false">
+          <span>Finance</span>
+        </a>
+      </li>
 
-    <li class="">
-      <a href="javascript:void(0);" aria-expanded="false">
-        <span>Finance</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('billing') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Billing</span>
+        </a>
+      </li>
 
-    <li class="">
-      <a href="{{ url('billing') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Billing</span>
-      </a>
-    </li>
+      {{-- <li class="">
+        <a href="{{ url('billing/monthly-dues') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Monthly Dues</span>
+        </a>
+      </li>
 
-    {{-- <li class="">
-      <a href="{{ url('billing/monthly-dues') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Monthly Dues</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('billing/on-dues') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>On Dues</span>
+        </a>
+      </li> --}}
 
-    <li class="">
-      <a href="{{ url('billing/on-dues') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>On Dues</span>
-      </a>
-    </li> --}}
+      <li class="">
+        <a href="{{ url('billing/past-dues') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>For Disconnection</span>
+        </a>
+      </li>
 
-    <li class="">
-      <a href="{{ url('billing/past-dues') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>For Disconnection</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('commissions') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Commission</span>
+        </a>
+      </li>
 
-    <li class="">
-      <a href="{{ url('commissions') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Commission</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('cashflow') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Cash Flow</span>
+        </a>
+      </li>
 
-    <li class="">
-      <a href="{{ url('cashflow') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Cash Flow</span>
-      </a>
-    </li>
+      <li class="">
+        <a href="{{ url('reports') }}" aria-expanded="false">
+          <img src="{{ asset('img/2.svg') }}" alt="">
+          <span>Reports</span>
+        </a>
+      </li>
 
-    <li class="">
-      <a href="{{ url('reports') }}" aria-expanded="false">
-        <img src="{{ asset('img/2.svg') }}" alt="">
-        <span>Reports</span>
-      </a>
-    </li>
-
-    <hr>
     @endif
 
     @if(\Auth::user()->user_type == 'admin')
+    <hr>
     <li class="">
       <a href="javascript:void(0);" aria-expanded="false">
         <span>System</span>

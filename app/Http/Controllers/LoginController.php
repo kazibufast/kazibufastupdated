@@ -21,13 +21,20 @@ class LoginController extends Controller
                 return back()->withInput($request->only('email'))->withError("Oops! We can't find your account.");
             }
 
-            if($user->status == 'active' && $user->user_type != 'client'){
-                return redirect()->intended('/');
-            }
-            else if($user->status != 'active' || $user->user_type == 'client'){
+            if ($user->status == 'active' && $user->user_type !== 'client'){
+                // Redirect based on user role
+                switch ($user->user_type) {
+                    case 'cashier':
+                        return redirect()->route('billing.index'); // Redirect cashier
+                    case 'admin':
+                        return redirect()->intended('/'); // Redirect admin
+                    default:
+                        return redirect()->intended('/'); // Default redirect
+                }
+            } else if ($user->status !== 'active' || $user->user_type == 'client'){
                 Auth::logout();
                 return back()->withInput($request->only('email'))->withError("Oops! We can't find your account.");
-            }else{
+            } else {
                 Auth::logout();
                 return back()->withInput($request->only('email'))->withError("Oops! We can't find your account.");
             }

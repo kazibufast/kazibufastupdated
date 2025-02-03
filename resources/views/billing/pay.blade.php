@@ -8,21 +8,39 @@
             <div class="white_box_tittle list_header">
                 <h4>Subscription </h4>
             </div>
-            <div class="alert alert-info alert-dismissible fade show" role="alert">
-                <strong>Info!</strong> Click blue texts to view details.
-                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div> 
+            @if (auth()->user()->user_type === 'admin')
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <strong>Info!</strong> Click blue texts to view details.
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div> 
+            @endif
             <table style="width: 100%;" class="mb-4">
                 <tr>
                     <td><h5>Account No.:</h5></td>
-                    <td><h5 class="font-weight-bold"><a href="{{ url('subscriptions/view', $subscription->id) }}">{{ $subscription->subscription_id }}</a></h5></td>
+                    <td>
+                        <h5 class="font-weight-bold">
+                            @if(auth()->user()->user_type === 'cashier')
+                                {{ $subscription->subscription_id }}
+                            @else
+                                <a href="{{ url('subscriptions/view', $subscription->id) }}">{{ $subscription->subscription_id }}</a>
+                            @endif
+                        </h5>
+                    </td>
                 </tr>
                 <tr>
                     <td><h5>Account Name:</h5></td>
-                    <td><h5 class="font-weight-bold"><a href="{{ url('clients/view', $subscription->user->id) }}">{{ $subscription->user->name }}</a></h5></td>
-                </tr>
+                    <td>
+                        <h5 class="font-weight-bold">
+                            @if(auth()->user()->user_type === 'cashier')
+                                {{ $subscription->user->name }}
+                            @else
+                                <a href="{{ url('clients/view', $subscription->user->id) }}">{{ $subscription->user->name }}</a>
+                            @endif
+                        </h5>
+                    </td>
+                </tr>                
                 <tr> 
                     <td><h5>Plan:</h5></td>
                     <td><h5 class="font-weight-bold">{{ $subscription->plan->name }}</h5></td>
@@ -161,7 +179,7 @@
                     @enderror
                 </div>
             </div>
-            <div class="form-row" id="notesContainer" hidden>
+            <div class="form-row" id="notesContainer">
                 <div class="form-group col-md-6">
                     <label for="paymentNotes">Notes</label>
                     <input type="text" class="form-control @error('notes') is-invalid @enderror" placeholder="Enter notes" name="notes" id="paymentNotes" value="{{ old('notes') }}">
@@ -273,16 +291,15 @@
             });
         });
 
-        $('#payment_mode').change(function(){
-            var val = $('#payment_mode option:selected').val();
+        // $('#payment_mode').change(function(){
+        //     var val = $('#payment_mode option:selected').val();
 
-            if(val != 'cash'){
-                $('#notesContainer').removeAttr('hidden');
-            }else{
-                $('#notesContainer').attr('hidden', true);
-            }
-        });
-        
+        //     if(val != 'cash'){
+        //         $('#notesContainer').removeAttr('hidden');
+        //     }else{
+        //         $('#notesContainer').attr('hidden', true);
+        //     }
+        // });
     });
 </script>
 @endsection

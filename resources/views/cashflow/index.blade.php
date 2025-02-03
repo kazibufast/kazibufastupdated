@@ -17,14 +17,22 @@
 
         <form action="" id="dateForm" class="mb-5">
             <div class="form-row">
-                <div class="form-group col-md-2">
-                    <label for="fromDate">Transaction Date From</label>
-                    <input type="date" class="form-control" name="from" id="fromDate" value="{{ $from }}">
-                </div>
-                <div class="form-group col-md-2">
-                    <label for="toDate">Transaction Date To</label>
-                    <input type="date" class="form-control" name="to" id="toDate" value="{{ $to }}">
-                </div>
+                @if (auth()->user()->user_type === 'admin')
+                    <div class="form-group col-md-2">
+                        <label for="fromDate">Transaction Date From</label>
+                        <input type="date" class="form-control" name="from" id="fromDate" value="{{ $from }}">
+                    </div>
+                    <div class="form-group col-md-2">
+                        <label for="toDate">Transaction Date To</label>
+                        <input type="date" class="form-control" name="to" id="toDate" value="{{ $to }}">
+                    </div>
+                @endif
+                @if (auth()->user()->user_type === 'cashier')
+                    <div class="form-group col-md-2">
+                        <label for="transactionDate">Transaction Date</label>
+                        <input type="date" class="form-control" name="transaction_date" id="transactionDate" value="{{ $transactionDate }}">
+                    </div>
+                @endif
             </div>
         </form>
 
@@ -37,8 +45,10 @@
             </div>  
         @endif
 
-        <h5>Beginning Balance: <span class="font-weight-bold">{{ number_format($beginning_balance, 2) }} </span></h5>
-        <h5>Ending Balance: <span class="font-weight-bold">{{ number_format($ending_balance, 2) }}</span></h5>
+        @if (auth()->user()->user_type === 'admin')
+            <h5>Beginning Balance: <span class="font-weight-bold">{{ number_format($beginning_balance, 2) }} </span></h5>
+            <h5>Ending Balance: <span class="font-weight-bold">{{ number_format($ending_balance, 2) }}</span></h5>
+        @endif
         <div class="QA_table mb-5 mt-5">
             <table class="table cashflow_table">
                 <thead>
@@ -51,6 +61,7 @@
                         <th scope="col">Cash In</th>
                         <th scope="col">Cash Out</th>
                         <th scope="col">Ending Balance</th>
+                        <th scope="col">Notes</th>
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
@@ -72,6 +83,7 @@
                             @endif
 
                             <td class="text-dark">{{ number_format($beginning_balance, 2) }}</td>
+                            <td class="text-dark">{{ $cashflow->notes }}</td>
                             <td>
                                 <div class="btn-group dropup">
                                     <button type="button" class="btn btn-danger dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -104,6 +116,10 @@
         });
 
         $('#toDate').change(function(){
+            $('#dateForm').submit();
+        });
+
+        $('#transactionDate').change(function(){
             $('#dateForm').submit();
         });
         

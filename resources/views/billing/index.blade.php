@@ -6,24 +6,28 @@
     <div class="QA_section">
         <div class="white_box_tittle list_header">
             <div class="box_left lms_block">
-                <h4>Billing ({{ number_format($billings->sum('amount_due'), 2) }})</h4>
-                <br>
+                @if (auth()->user()->user_type == 'admin')
+                    <h4>Billing ({{ number_format($billings->sum('amount_due'), 2) }})</h4>
+                    <br>
+                @endif
                 <form action="" id="statusForm" class="row">
-                    <div class="form-group col-md-4">
-                        <label for="status">Status</label>
-                        <select name="status" id="status" class="form-control">
-                            <option value="unpaid" {{ $status == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
-                            <option value="paid" {{ $status == 'paid' ? 'selected' : '' }}>Paid</option>
-                        </select>
-                    </div>
-                    <div class="form-group col-md-4">
-                        <label for="from">From</label>
-                        <input type="date" class="form-control" id="from" name="from" value="{{ $from }}">
-                    </div>
-                    <div class="form-group col-md-4">
-                        <label for="to">To</label>
-                        <input type="date" class="form-control" name="to" id="to" value="{{ $to }}">
-                    </div>
+                    @if (auth()->user()->user_type == 'admin')
+                        <div class="form-group col-md-4">
+                            <label for="status">Status</label>
+                            <select name="status" id="status" class="form-control">
+                                <option value="unpaid" {{ $status == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
+                                <option value="paid" {{ $status == 'paid' ? 'selected' : '' }}>Paid</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="from">From</label>
+                            <input type="date" class="form-control" id="from" name="from" value="{{ $from }}">
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="to">To</label>
+                            <input type="date" class="form-control" name="to" id="to" value="{{ $to }}">
+                        </div>
+                    @endif
                 </form>
             </div>
         </div>
@@ -60,7 +64,7 @@
                             <td class="text-dark font-weight-bold">{{ $billing->user->name }}</td>
                             <td class="text-dark font-weight-bold">{{ $billing->subscription->installation_address }}</td>
                             <td class="text-dark font-weight-bold">{{ $billing->user->mobile_number }}</td>
-                            <td class="text-dark font-weight-bold">{{ $billing->plan->name }}</td>
+                            <td class="text-dark font-weight-bold">{{ optional($billing->plan)->name}}</td>
                             <td class="text-dark font-weight-bold">{{ \Carbon\Carbon::parse($billing->due_date)->format('F d, Y') }}</td>
                             <td class="text-dark font-weight-bold">{{ number_format($billing->amount_due, 2) }}</td>
                             <td>

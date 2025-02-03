@@ -15,51 +15,41 @@ class SalesReportExport implements FromView, ShouldAutoSize, WithStyles
     private $reportsType;
     private $from;
     private $to;
+    private $transactionDate;
+    private $userType;
+    private $branchId;
 
-    public function __construct($reportsType, $from, $to)
+    public function __construct($reportsType, $from, $to, $transactionDate, $userType)
     {
         $this->reportsType = $reportsType;
         $this->from = $from;
         $this->to = $to;
+        $this->transactionDate = $transactionDate;
+        $this->userType =  $userType;
+        $this->branchId = env('DEFAULT_BRANCH');
     }
 
     public function view(): View
     {
-        $reports = CashFlow::where('type', $this->reportsType)
-                            ->where('created_at', '>=', $this->from)
-                            ->where('created_at', '<=', $this->to)
-                            // ->where('transacted_by', auth()->user()->id)
-                            ->where('branch_id', env('DEFAULT_BRANCH'))
-                            ->orderBy('created_at', 'asc')
-                            ->get();
+        // Apply filters based on user type
+        $query = CashFlow::where('type', $this->reportsType)
+                        ->where('branch_id', $this->branchId)
+                        ->orderBy('created_at', 'asc');
 
-        // $adminIncomeBalance = DB::table('cash_flows')
-        //                     ->select('cash_flows.*', 'users.name')
-        //                     ->where('cash_flows.type', $this->reportsType)
-        //                     ->where('cash_flows.date', '>=', $this->from)
-        //                     ->where('cash_flows.date', '<=', $this->to)
-        //                     ->where('cash_flows.transacted_by', '1')
-        //                     ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
-        //                     ->orderBy('cash_flows.date', 'asc')
-        //                     ->sum('cash_flows.debit_amount');
+        if ($this->userType === 'admin') {
+            $query->whereBetween('created_at', [$this->from, $this->to]);
+        } elseif ($this->userType === 'cashier') {
+            $query->whereDate('created_at', $this->transactionDate);
+        }
 
-        // $partnerIncomeBalance = DB::table('cash_flows')
-        //                     ->select('cash_flows.*', 'users.name')
-        //                     ->where('cash_flows.type', $this->reportsType)
-        //                     ->where('cash_flows.date', '>=', $this->from)
-        //                     ->where('cash_flows.date', '<=', $this->to)
-        //                     ->where('cash_flows.transacted_by','!=', '1')
-        //                     ->where('cash_flows.branch_id', env('DEFAULT_BRANCH'))
-        //                     ->orderBy('cash_flows.date', 'asc')
-        //                     ->sum('cash_flows.debit_amount');
+        $reports = $query->get();
 
         return view('sales_reports.export', [
             'reports' => $reports,
             'reportsType' => $this->reportsType,
             'from' => $this->from,
             'to' => $this->to,
-            // 'adminIncomeBalance' => $adminIncomeBalance,
-            // 'partnerIncomeBalance' => $partnerIncomeBalance,
+            'transactionDate' => $this->transactionDate,
         ]);
     }
 
