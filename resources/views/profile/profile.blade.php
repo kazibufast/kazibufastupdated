@@ -66,7 +66,7 @@
             
 
 
-            <a href="{{ url('/') }}" class="btn btn-secondary mt-3">Cancel</a>
+            <a href="{{ (auth()->user()->user_type == 'admin' ? url('/') : url('/billing')) }}" class="btn btn-secondary mt-3">Cancel</a>
             <button type="submit" class="btn btn-primary mt-3">Update</button>
         </form>
     </div>

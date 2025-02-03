@@ -40,7 +40,7 @@
             </table>
             <hr>
             <hr>
-            @if($cashflow->subscription)
+            @if($cashflow->subscription && auth()->user()->user_type == 'admin')
                 <a href="{{ url('subscriptions/view', $cashflow->subscription_id) }}" class="btn btn-primary">View Subscription Details</a>
             @endif
 

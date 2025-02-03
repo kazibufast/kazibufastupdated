@@ -68,14 +68,14 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        $this->validate($request,[
-            'name'              =>  'required',
-            'email'             =>  'required|email|unique:users',
-            'address'           =>  'required',
-            'mobile_number'     =>  'required|unique:users',
-            'registration_date' =>  'required',
-            'user_type'         =>  'required'
-        ]); 
+        $this->validate($request, [
+            'name'              => 'required|string|max:255',
+            'email'             => 'required|email|unique:users,email',
+            'address'           => 'required|string|max:255',
+            'mobile_number'     => 'required|string|unique:users,mobile_number',
+            'registration_date' => 'required|date',
+            'user_type'         => 'required|in:admin,cashier,sales,technical support',
+        ]);        
 
         $password_random            =   'kazibuteam';
 

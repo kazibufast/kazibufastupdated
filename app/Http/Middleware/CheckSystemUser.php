@@ -24,7 +24,7 @@ class CheckSystemUser
     {
         $user_type = $this->auth->user_type;
 
-        if($user_type !== 'admin' || $user_type !== 'agent' || $user_type !== 'tech_support' || $user_type !== 'sales' || $status !== 1){
+        if($user_type !== 'admin' || $user_type !== 'agent' || $user_type !== 'tech_support' || $user_type !== 'sales'){
         }
 
         return $next($request);

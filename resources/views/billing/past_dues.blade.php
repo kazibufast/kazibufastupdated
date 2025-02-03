@@ -6,7 +6,11 @@
     <div class="QA_section">
         <div class="white_box_tittle list_header">
             <div class="box_left lms_block">
-                <h4>Dues before {{ \Carbon\Carbon::now()->format('F d, Y') }} ({{ number_format($billings->sum('amount_due'), 2) }})</h4>
+                <h4>Dues before {{ \Carbon\Carbon::now()->format('F d, Y') }} 
+                    @if (auth()->user()->user_type === 'admin')
+                        ({{ number_format($billings->sum('amount_due'), 2) }})
+                    @endif
+                </h4>
                 <br>
             </div>
         </div>

@@ -59,6 +59,7 @@
                     <select class="form-control @error('user_type') is-invalid @enderror" name="user_type" id="userUserType">
                         <option value="" selected disabled>Select position</option>
                         <option value="admin" {{ old('user_type') == 'admin' ? 'selected' : '' }}>Admin</option>
+                        <option value="cashier" {{ old('user_type') == 'cashier' ? 'selected' : '' }}>Cashier</option>
                         <option value="sales" {{ old('user_type') == 'sales' ? 'selected' : '' }}>Sales</option>
                         <option value="tech_support" {{ old('user_type') == 'tech_support' ? 'selected' : '' }}>Tech Support</option>
                         <!-- <option value="agent" {{ old('user_type') == 'agent' ? 'selected' : '' }}>Agent</option> -->
