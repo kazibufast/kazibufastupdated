@@ -52,11 +52,9 @@
                                 </button>
                                 <div class="dropdown-menu">
                                     <a class="dropdown-item" href="{{ url('users/view', $user->id) }}">View</a>
-                                    @if (env('DEFAULT_BRANCH') == '1')
-                                        <a class="dropdown-item" href="{{ url('users/edit', $user->id) }}">Edit</a>
-                                        <a class="dropdown-item btnResetPassword" data-id="{{ $user->id }}" data-name="{{ $user->name }}" data-token="{{ csrf_token() }}" href="#">Reset Password</a>
-                                        <a class="dropdown-item btnDelete" data-id="{{ $user->id }}" data-name="{{ $user->name }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
-                                    @endif
+                                    <a class="dropdown-item" href="{{ url('users/edit', $user->id) }}">Edit</a>
+                                    <a class="dropdown-item btnResetPassword" data-id="{{ $user->id }}" data-name="{{ $user->name }}" data-token="{{ csrf_token() }}" href="#">Reset Password</a>
+                                    <a class="dropdown-item btnDelete" data-id="{{ $user->id }}" data-name="{{ $user->name }}" data-token="{{ csrf_token() }}" href="#">Delete</a>
                                 </div>
                             </div>
                         </td>
