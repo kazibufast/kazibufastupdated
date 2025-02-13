@@ -9,7 +9,9 @@ use Carbon\Carbon;
 use Illuminate\Support\Str;
 use App\Mail\SendUserCredentialMail;
 use App\Mail\SendPasswordResetMail;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Symfony\Component\HttpFoundation\Response;
 
 class UserController extends Controller
 {
@@ -27,8 +29,8 @@ class UserController extends Controller
 
     public function edit($id)
     {
-        if (env('DEFAULT_BRANCH') == '1') {
-            $user   =   User::find($id);
+        if ($id) {
+            $user   =   User::findOrFail($id);
 
             return view('users.edit', compact('user'));
         }
@@ -38,15 +40,20 @@ class UserController extends Controller
 
     public function view($id)
     {
-        $user   =   User::find($id);
+        if ($id) {
+            $user   =   User::findOrFail($id);
 
-        return view('users.view', compact('user'));
+            return view('users.view', compact('user'));
+        }
 
+        return response()->json(['error' => 'Resource not found.'], 404);
     }
 
     public function destroy($id)
     {
-        if (env('DEFAULT_BRANCH') == '1') {
+        DB::beginTransaction();
+
+        try {
             $user   =   User::find($id);
             $user->status = "inactive";
             $userd =   $user;
@@ -61,9 +68,13 @@ class UserController extends Controller
             $data->save();
 
             return response()->json(['message' => 'deleted user']);
-        }
 
-        return response()->json(['error' => 'Resource not found.'], 404);
+        } catch (\Exception $exception) {
+            DB::rollback();
+
+            $errorMessage =  new \Exception($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->json(['error' => $errorMessage], 404);
+        }
     }
 
     public function store(Request $request)
@@ -75,58 +86,70 @@ class UserController extends Controller
             'mobile_number'     => 'required|string|unique:users,mobile_number',
             'registration_date' => 'required|date',
             'user_type'         => 'required|in:admin,cashier,sales,technical support',
-        ]);        
-
-        $password_random            =   'kazibuteam';
-
-        $user                       =   new User;
-        $user->username             =   'kazibu'.Carbon::now()->format('ymdhis');
-        $user->name                 =   $request->name;
-        $user->email                =   $request->email;
-        $user->mobile_number        =   $request->mobile_number;
-        $user->address              =   $request->address;
-        $user->registration_date    =   $request->registration_date;
-        $user->added_by             =   \Auth::user()->id;
-        $user->password             =   \Hash::make($password_random);
-        $user->status               =   'active';
-        $user->user_type            =   $request->user_type;
-        $user->branch_id            =   env('DEFAULT_BRANCH');
-        $user->save();
+        ]);  
         
-        $data               =   new DataHistory;
-        $data->type         =   'user';
-        $data->description  =   'Added new ' . $user->user_type;
-        $data->new_data     =   json_encode($user);
-        $data->user_id      =   \Auth::user()->id;
-        $data->save();
+        DB::beginTransaction();
 
-        if(env('APP_ENV') == 'production'){
-            if($user->email){
-                Mail::to($user->email)->queue(new SendUserCredentialMail($user->name, $user->email, $password_random));
+        try {
+            $password_random            =   'kazibuteam';
+
+            $user                       =   new User;
+            $user->username             =   'kazibu'.Carbon::now()->format('ymdhis');
+            $user->name                 =   $request->name;
+            $user->email                =   $request->email;
+            $user->mobile_number        =   $request->mobile_number;
+            $user->address              =   $request->address;
+            $user->registration_date    =   $request->registration_date;
+            $user->added_by             =   \Auth::user()->id;
+            $user->password             =   \Hash::make($password_random);
+            $user->status               =   'active';
+            $user->user_type            =   $request->user_type;
+            $user->branch_id            =   env('DEFAULT_BRANCH');
+            $user->save();
+            
+            $data               =   new DataHistory;
+            $data->type         =   'user';
+            $data->description  =   'Added new ' . $user->user_type;
+            $data->new_data     =   json_encode($user);
+            $data->user_id      =   \Auth::user()->id;
+            $data->save();
+
+            if(env('APP_ENV') == 'production'){
+                if($user->email){
+                    Mail::to($user->email)->queue(new SendUserCredentialMail($user->name, $user->email, $password_random));
+                }
             }
-        }
 
-        return redirect('users')->withSuccess('New user added successfully.');
+            return redirect('users')->withSuccess('New user added successfully.');
+
+        } catch (\Exception $exception) {
+            DB::rollback();
+
+            $errorMessage =  new \Exception($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->json(['error' => $errorMessage], 404);
+        }
     }
 
     public function update(Request $request, $id)
     {
-        if (env('DEFAULT_BRANCH') == '1') {
-            $this->validate($request,[
-                'name'              =>  'required',
-                'email'             =>  'required|email|unique:users,email,'.$id,
-                'address'           =>  'required',
-                'mobile_number'     =>  'required|unique:users,mobile_number,'.$id,
-                'registration_date' =>  'required',
-                'user_type'         =>  'required'
-            ]);
-    
+        $this->validate($request,[
+            'name'              =>  'required',
+            'email'             =>  'required|email|unique:users,email,'.$id,
+            'address'           =>  'required',
+            'mobile_number'     =>  'required|unique:users,mobile_number,'.$id,
+            'registration_date' =>  'required',
+            'user_type'         =>  'required'
+        ]);
+
+        DB::beginTransaction();
+
+        try {
             $password_random              =   Str::random(10);;
-    
+
             $data                         =   new DataHistory;
-            $user                         =   User::find($id);
+            $user                         =   User::findOrFail($id);
             $data->prev_data              =   json_encode($user);
-    
+
             $user->name                   =   $request->name;
             $user->email                  =   $request->email;
             $user->mobile_number          =   $request->mobile_number;
@@ -143,19 +166,25 @@ class UserController extends Controller
             $data->new_data                 =   json_encode($user);
             $data->user_id                  =   \Auth::user()->id;
             $data->save();
-    
-            return redirect('users')->withSuccess('User updated successfully.');
-        }
 
-        return response()->json(['error' => 'Resource not found.'], 404);
+            return redirect('users')->withSuccess('User updated successfully.');
+
+        } catch (\Exception $exception) {
+            DB::rollback();
+
+            $errorMessage =  new \Exception($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->json(['error' => $errorMessage], 404);
+        }
     }
 
     public function resetPassword($id)
     {
-        if (env('DEFAULT_BRANCH') == '1') {
+        DB::beginTransaction();
+
+        try {
             $password_random    =   'kazibuteam';
 
-            $user               =   User::find($id);
+            $user               =   User::findOrFail($id);
             $userd              =   $user;
             $user->password     =   \Hash::make($password_random);
             $user->save();
@@ -174,8 +203,12 @@ class UserController extends Controller
                 }
             }
             return response()->json(['message' => 'password reset']);
-        }
 
-        return response()->json(['error' => 'Resource not found.'], 404);
+        } catch (\Exception $exception) {
+            DB::rollback();
+
+            $errorMessage =  new \Exception($exception->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+            return response()->json(['error' => $errorMessage], 404);
+        }
     }
 }
