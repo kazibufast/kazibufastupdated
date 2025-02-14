@@ -67,6 +67,8 @@ class UserController extends Controller
             $data->user_id      =   \Auth::user()->id;
             $data->save();
 
+            DB::commit();
+
             return response()->json(['message' => 'deleted user']);
 
         } catch (\Exception $exception) {
@@ -120,6 +122,8 @@ class UserController extends Controller
                 }
             }
 
+            DB::commit();
+
             return redirect('users')->withSuccess('New user added successfully.');
 
         } catch (\Exception $exception) {
@@ -167,6 +171,8 @@ class UserController extends Controller
             $data->user_id                  =   \Auth::user()->id;
             $data->save();
 
+            DB::commit();
+
             return redirect('users')->withSuccess('User updated successfully.');
 
         } catch (\Exception $exception) {
@@ -202,6 +208,9 @@ class UserController extends Controller
                     Mail::to($userd->email)->queue(new SendPasswordResetMail($userd->name, $userd->email, $password_random));
                 }
             }
+
+            DB::commit();
+            
             return response()->json(['message' => 'password reset']);
 
         } catch (\Exception $exception) {
