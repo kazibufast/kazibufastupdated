@@ -86,7 +86,6 @@
                 </tr>
                 @endif
             </table>
-           
 
         </div>
     </div>

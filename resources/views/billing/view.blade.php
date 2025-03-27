@@ -166,6 +166,11 @@
                             <h5 style="margin-top: -20;">Address: Songculan, Dauis, Bohol</h5>
                             <h5 style="margin-top: -20px;">Contact No: 09097492028</h5>
                             @endif
+                            @if(env('DEFAULT_BRANCH') == 13)
+                            <h3 style="margin-top: -50px; font-weight: bold;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                            <h5 style="margin-top: -20;">Address: Tagbilaran City, Bohol</h5>
+                            <h5 style="margin-top: -20px;">Contact No: 09178918925</h5>
+                            @endif
                         </td>
                     </tr>
                     <tr>
