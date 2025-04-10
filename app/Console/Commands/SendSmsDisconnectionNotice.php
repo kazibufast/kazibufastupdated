@@ -106,6 +106,10 @@ class SendSmsDisconnectionNotice extends Command
                                     // Tagbilaran
                                     $branchAssistance = "09178918925";
                                     break;
+                                case 17:
+                                    // Calape
+                                    $branchAssistance = "09505358971 / 09305401449";
+                                    break;
                                 default:
                                     break;
                             }

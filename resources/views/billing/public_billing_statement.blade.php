@@ -106,6 +106,11 @@
                                                 <h5 style="margin-top: -10px; font-size: 14px;">Address: Tagbilaran City, Bohol</h5>
                                                 <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09178918925</h5>
                                                 @endif
+                                                @if(env('DEFAULT_BRANCH') == 17)
+                                                <h3 style="margin-top: -40px; font-weight: bold; font-size: 16px;">KAZIBUFAST HOTSPOT NET & PISONET</h3>
+                                                <h5 style="margin-top: -10px; font-size: 14px;">Address: Sitio Cubacob Purok 2, Bentig, Calape</h5>
+                                                <h5 style="margin-top: -10px; font-size: 14px;">Contact No: 09504743936</h5>
+                                                @endif
                                             </td>
                                         </tr>
                                         <tr>
