@@ -153,6 +153,13 @@ class SendSmsOnDueDate extends Command
                                     $branchAddress = "Tagbilaran City, Bohol";
                                     $branchAssistance = "09178918925";
                                     break;
+                                case 17:
+                                    // Calape
+                                    $branchGcashName = "Frejie Mae Asoy";
+                                    $branchGcash = "09505358971";
+                                    $branchAddress = "Sitio Cubacob Purok 2, Bentig, Calape";
+                                    $branchAssistance = "09505358971";
+                                    break;
                                 default:
                                     break;
                             }
