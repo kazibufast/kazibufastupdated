@@ -154,6 +154,13 @@
     </li>
 
     <li class="">
+      <a href="{{ url('branch-settings') }}" aria-expanded="false">
+        <img src="{{ asset('img/2.svg') }}" alt="">
+        <span>Branch Settings</span>
+      </a>
+    </li>
+
+    <li class="">
       <a href="{{ url('system-settings') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>System Settings</span>
