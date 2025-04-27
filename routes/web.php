@@ -9,6 +9,7 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\BranchSettingsController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\JobOrderController;
@@ -189,6 +190,14 @@ if (request()->getHost() === 'kazibufastnet.com') {
             Route::post('update-profile/{id}', [ProfileController::class, 'updateProfile']);
             Route::post('update-settings/{id}', [ProfileController::class, 'updateSettings']);
         });
+
+        Route::prefix('branch-settings')->group(function () {
+            Route::get('/', [BranchSettingsController::class, 'index']);
+            Route::get('create', [BranchSettingsController::class, 'create']);
+            Route::get('{id}/edit', [BranchSettingsController::class, 'edit'])->name('branch-settings.edit');
+            Route::put('{id}/update', [BranchSettingsController::class, 'update'])->name('branch-settings.update');
+            Route::post('store', [BranchSettingsController::class, 'store']);
+        });        
     });
     
     Route::get('billing-statement/{id}', [BillingController::class, 'billingStatement']);
