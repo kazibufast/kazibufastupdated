@@ -153,12 +153,14 @@
       </a>
     </li>
 
+    @if (auth()->user()->user_type == 'admin' && env('DEFAULT_BRANCH') == '1')
     <li class="">
       <a href="{{ url('branch-settings') }}" aria-expanded="false">
         <img src="{{ asset('img/2.svg') }}" alt="">
         <span>Branch Settings</span>
       </a>
     </li>
+    @endif
 
     <li class="">
       <a href="{{ url('system-settings') }}" aria-expanded="false">
