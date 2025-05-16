@@ -119,6 +119,7 @@ class SubscriptionController extends Controller
     public function view($id)
     {
         $subscription       =   Subscription::find($id);
+        $billings           =   $subscription->billing()->orderByDesc('id')->get();
         $next               =   null;
         $next_amount_due    =   0;
         $next_due_date      =   null;
@@ -134,7 +135,7 @@ class SubscriptionController extends Controller
             $balance            =   $next ? $next->balance : 0;
         }
         
-        return view('subscriptions.view', compact('subscription', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due', 'balance'));
+        return view('subscriptions.view', compact('subscription', 'billings', 'next', 'next_amount_due', 'next_due_date', 'prev_bal', 'total_due', 'balance'));
     }
 
     public function destroy($id)
