@@ -284,7 +284,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($subscription->billing as $k => $bill)
+                @foreach($billings as $k => $bill)
                     <tr>
                         <td>{{ ++$k }}</td>
                         <td>{{ \Carbon\Carbon::parse($bill->due_date)->format('F d, Y') }}</td>
