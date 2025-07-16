@@ -10,6 +10,7 @@ use Illuminate\Contracts\Support\ValidatedData;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\Rule;
 
 class PlanController extends Controller
 {
@@ -27,29 +28,48 @@ class PlanController extends Controller
     
     public function store(Request $request)
     {
+        $branchId = env('DEFAULT_BRANCH');
+
         $this->validate($request, [
-            'name'          =>  'required|unique:plans',
-            'description'   =>  'required',
-            'price'         =>  'required'
+            'name' => [
+                'required',
+                Rule::unique('plans')->where(function ($query) use ($branchId) {
+                    return $query->where('branch_id', $branchId);
+                }),
+            ],
+            'description' => 'required|string|max:255',
+            // Only accept numeric and dot
+            'price' => ['required', 'regex:/^\d+(\.\d{1,2})?$/'],
         ]);
 
-        $plan               =   new Plan;
-        $plan->name         =   $request->name;
-        $plan->description  =   $request->description;
-        $plan->price        =   $request->price;
-        $plan->added_by     =   \Auth::user()->id;
-        $plan->branch_id    =   env('DEFAULT_BRANCH');
-        $plan->save();
+         try {
+            DB::beginTransaction();
 
-        $data               =   new DataHistory;
-        $data->type         =   'plan';
-        $data->description  =   'Added new plan ' . $plan->name;
-        $data->new_data     =   json_encode($plan);
-        $data->user_id      =   \Auth::user()->id;
-        $data->branch_id    =   env('DEFAULT_BRANCH');
-        $data->save();
+            $plan = new Plan;
+            $plan->name = $request->name;
+            $plan->description = $request->description;
+            $plan->price = $request->price;
+            $plan->added_by = auth()->id();
+            $plan->branch_id = $branchId;
+            $plan->save();
 
-        return redirect('plans')->withSuccess('New plan added successfully.');
+            $data = new DataHistory;
+            $data->type = 'plan';
+            $data->description = 'Added new plan ' . $plan->name;
+            $data->new_data = json_encode($plan);
+            $data->user_id = auth()->id();
+            $data->branch_id = $branchId;
+            $data->save();
+
+            DB::commit();
+
+            return redirect('plans')->withSuccess('New plan added successfully.');
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+            return back()->withErrors('Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function edit($id)
@@ -61,30 +81,48 @@ class PlanController extends Controller
 
     public function update(Request $request, $id)
     {
+        $branchId = env('DEFAULT_BRANCH');
+
         $this->validate($request, [
-            'name'          =>  'required|unique:plans,name,'.$id,
-            'description'   =>  'required',
-            'price'         =>  'required'
+            'name' => [
+                'required',
+                Rule::unique('plans')->where(function ($query) use ($branchId, $id) {
+                    return $query->where('branch_id', $branchId)->where('id', '!=', $id);
+                }),
+            ],
+            'description' => 'required',
+            'price' => ['required', 'regex:/^\d+(\.\d{1,2})?$/'],
         ]);
 
-        $plan               =   Plan::find($id);
-        $plan1              =   $plan;
-        $plan->name         =   $request->name;
-        $plan->description  =   $request->description;
-        $plan->price        =   $request->price;
-        $plan->branch_id    =   env('DEFAULT_BRANCH');
-        $plan->save();
+        try {
+            DB::beginTransaction();
 
-        $data               =   new DataHistory;
-        $data->type         =   'plan';
-        $data->description  =   'Updated plan ' . $plan->name;
-        $data->new_data     =   json_encode($plan);
-        $data->prev_data    =   json_encode($plan1);
-        $data->user_id      =   \Auth::user()->id;
-        $data->branch_id    =   env('DEFAULT_BRANCH');
-        $data->save();
+            $plan = Plan::findOrFail($id);
+            // For comparison logging
+            $originalPlan = clone $plan; 
 
-        return redirect('plans')->withSuccess('Plan updated successfully.');
+            $plan->name = $request->name;
+            $plan->description = $request->description;
+            $plan->price = $request->price;
+            $plan->save();
+
+            $data = new DataHistory;
+            $data->type = 'plan';
+            $data->description = 'Updated plan ' . $plan->name;
+            $data->prev_data = json_encode($originalPlan);
+            $data->new_data = json_encode($plan);
+            $data->user_id = auth()->id();
+            $data->branch_id = $branchId;
+            $data->save();
+
+            DB::commit();
+
+            return redirect('plans')->withSuccess('Plan updated successfully.');
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+            return back()->withErrors('Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function destroy($id)
