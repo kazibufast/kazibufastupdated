@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Branch;
 use App\Models\DataHistory;
 use App\Models\SystemSetting;
 use App\Models\User;
@@ -15,33 +16,6 @@ class TubigonBranchDefaultUserSeeder extends Seeder
      * @return void
      */
     public function run()
-    {
-        $admin = \App\Models\User::updateOrCreate(
-            ['email' => 'admin@kazibufastnet.com'],
-            [
-                'name'              => 'Braiel Tapdasan',
-                'username'          => 'kazibu' . User::count(),
-                'address'           => 'Bohol',
-                'mobile_number'     => '09053042246',
-                'password'          => \Hash::make('admin'),
-                'user_type'         => 'admin',
-                'status'     => 'active',
-                'registration_date' => now(),
-            ]
-        );
-
-        DataHistory::create([
-            'type'        => 'user',
-            'description' => 'Added or updated ' . $admin->user_type,
-            'new_data'    => json_encode($admin),
-        ]);
-
-        SystemSetting::updateOrCreate(
-            ['id' => 1], 
-            ['due_date_notification' => 5]
-        );
-    }
-
     {
         $branchDefaultAdminEmail = 'tub.admin@kazibufastnet.com';
 
