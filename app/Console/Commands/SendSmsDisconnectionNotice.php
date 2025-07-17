@@ -110,6 +110,14 @@ class SendSmsDisconnectionNotice extends Command
                                     // Calape
                                     $branchAssistance = "09505358971 / 09305401449";
                                     break;
+                                case 18:
+                                    // Jagna
+                                    $branchAssistance = "09505358971 / 09305401449";
+                                    break;
+                                case 19:
+                                    // Inabanga
+                                    $branchAssistance = "09686955856";
+                                    break;
                                 default:
                                     break;
                             }
