@@ -100,7 +100,7 @@ class SendSmsDisconnectionNotice extends Command
                                     break;
                                 case 12:
                                     // Beunavista
-                                    $branchAssistance = "09505358971 / 09305401449";
+                                    $branchAssistance = "09544408851";
                                     break;
                                 case 13:
                                     // Tagbilaran
