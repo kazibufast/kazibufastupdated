@@ -141,10 +141,10 @@ class SmsBeforeDue extends Command
                                     break;
                                 case 12:
                                     // Beunavista
-                                    $branchGcashName = "Ma. Shiela Masas";
-                                    $branchGcash = "09105514630";
+                                    $branchGcashName = "Carlou Estoce";
+                                    $branchGcash = "09544408851";
                                     $branchAddress = "Brgy Cangawa, Buenavista";
-                                    $branchAssistance = "09505358971 / 09305401449";
+                                    $branchAssistance = "09544408851";
                                     break;
                                 case 17:
                                     // Calape
