@@ -75,6 +75,13 @@
                                     <p><strong>Current Charges:</strong> <span class="text-primary" id="currentCharges"></span></p>
                                     <p><strong>Total Amount Due:</strong> <span class="text-danger" id="totalAmountDue"></span></p>
                                 </div>
+                                <div class="col-lg-6 col-12">
+                                    <a href="" class="pay" target="_blank"> 
+                                        <button type="button" class="btn btn-success" id="showModalBtn">
+                                            <i class="bi bi-x-circle"></i> Pay
+                                        </button>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -27,6 +27,9 @@
                                 <a href="#billing-tracker">Billing Tracker</a>
                             </li>
                             <li class="scrollToLink">
+                                <a href="#online-payment">Pay Bills</a>
+                            </li>
+                            <li class="scrollToLink">
                                 <a href="#pricing">Pricing</a>
                             </li>
                             <li class="scrollToLink">
@@ -124,6 +127,33 @@
         </div>
     </section>
     <!--newsletter-two End-->
+
+    <!--online-payment Start-->
+    <section class="newsletter-two" id="online-payment">
+        <div class="newsletter-two__bg" style="background-image: url({{ asset('frontend/images/shapes/movie-bg-2.png') }});"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-2 wow fadeInRight">
+                    {{-- <form class="newsletter-two__form" method="GET" action="#">
+                        <input 
+                        type="text" 
+                        placeholder="Enter Account Number" 
+                        name="account_number" 
+                        required 
+                        class="form-control"
+                        style="margin-bottom: 10px;"
+                        >
+                        
+                    </form> --}}
+                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four">Pay now</a>
+                </div>
+                <div class="col-md-10 wow fadeInLeft">
+                    <h3 class="newsletter-two__title">Pay online with Gcash/Bank</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--online-payment End-->
     <!--Price Start-->
     <section class="price-three" id="pricing">
         <div class="container">
@@ -721,7 +751,9 @@
                         .html('<i class="bi bi-search"></i> Search')
                         .prop('disabled', false);
 
-                    console.error('Error:', error);
+                    // console.error('Error:', error);
+                    console.log('Error:', error);
+                    
                     // alert(`Error: ${xhr.responseJSON.message}`);
                 }
             });
@@ -746,14 +778,29 @@
             document.getElementById('currentCharges').textContent = data.current_billing.original_amount 
                     ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.original_amount)}`
                     : '0.00';
+             const dueDate = new Date(data.current_billing.due_date);
+            const today = new Date();
+            const diffTime = today - dueDate; // difference in milliseconds
+            const diffDays = diffTime / (1000 * 60 * 60 * 24); // convert to days
+
+            const penaltyAmount = (diffDays > 9) ? 100 : 0;
+
+            document.getElementById('penalty').textContent = `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(penaltyAmount)}`;
             // for checking if the total amount due is already computed or need to combined manually
             document.getElementById('totalAmountDue').textContent = data.current_billing.amount_due 
-                    ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.amount_due)}`
+                    ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.amount_due + penaltyAmount)}`
                     : '0.00';
 
             // Populate billing history
             const historyRows = document.getElementById('billingHistoryRows');
             historyRows.innerHTML = '';
+
+            const paymentUrl = `/payment-portal/${data.current_billing.id}`;
+            
+            const payLink = document.querySelector('a.pay');
+            if (payLink) {
+                payLink.href = paymentUrl;
+            }
 
             const formatCurrency = (value) => {
                 if (value === null || value === undefined || value === '') return 'N/A';

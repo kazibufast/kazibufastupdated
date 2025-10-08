@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\Billing;
 use App\Models\User;
 use Illuminate\Support\Str;
+use App\Services\XenditService;
 
 class BillingController extends Controller
 {
@@ -600,5 +601,231 @@ class BillingController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
+    }
+
+    public function paymentPortal($id) {
+        $billing = Billing::find($id);
+        $subscription = Subscription::with('user')->find($billing->subscription_id);
+
+        if($billing && $billing->status == 'paid'){
+            return back()->redirect('payment-portal/receipt/113123');
+        }
+        $penalty = 0;
+
+        if ($billing->due_date) {
+            $dueDate = Carbon::parse($billing->due_date);
+            $today = Carbon::today();
+
+            // Check if today is at least 10 days after due date
+            if ($today->greaterThanOrEqualTo($dueDate->copy()->addDays(10))) {
+                $penalty = 100;
+            }
+        }
+
+        $service = new XenditService();
+        $params = [
+            'currency'          => 'PHP',
+            'amount'            => $billing->balance + $penalty,
+            'redirect_url'      => 'https://staging.tpzan.net/payment-portal/receipt/' . $billing->id,
+            'reference_number'  => $billing->reference_number,
+            'email'             => $subscription->user->email
+        ];
+
+        $response = $service->createInvoice($params);
+        $url = $response['invoice_url'] ?? null;
+
+        if (!$url) {
+            // handle error, e.g. show message or fallback view
+            return back()->with('error', 'Failed to create invoice.');
+        }
+
+        return view('invoice.index', compact('billing', 'subscription', 'url'));
+    }
+
+
+    public function receipt($id)
+    {
+        $billing = Billing::with('transactor')->find($id);
+
+        if (!$billing || $billing->status !== 'paid') {
+            return back()->with('error', 'Bill is still unpaid');
+        }
+
+        $subscription = Subscription::find($billing->subscription_id);
+
+        return view('layouts.invoice.receipt.index', compact('billing', 'subscription'));
+    }
+
+    public function webhook(Request $request){
+
+        $pay = Billing::where('reference_number', $request->external_id)->latest()->first();
+
+        if(!$pay){
+            return response()->json('Billing not found!');
+        }
+
+        if($pay->status == 'unpaid'){
+            $pay1                       =   $pay;
+            $subscription               =   Subscription::find($pay->subscription_id);
+
+            $amountPaid                 =   $request->paid_amount;
+
+            $created = Carbon::parse($request->created); // from JSON, like "2025-10-07T00:59:14.772Z"
+            $dueDate = Carbon::parse($pay->due_date);
+            $penalty = 0;
+
+            try {
+
+                if ($created->gt($dueDate) && $created->diffInDays($dueDate) >= 9 && $pay->is_penalty_paid == false) {
+                    $penalty = 100;
+                    $cashflow                   =   new CashFlow;
+                    $cashflow->transacted_by    =   1; // make  user for xendit
+                    $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for penalty to acct #'. $subscription->subscription_id;
+                    $cashflow->type             =   'in';
+                    $cashflow->reference_number =   strtoupper(Str::random(10));
+                    $cashflow->date             =   Carbon::parse($request->paid_at);
+                    $cashflow->debit_amount     =   $penalty;
+                    $cashflow->billing_id       =   $pay->id;
+                    $cashflow->subscription_id  =   $subscription->id;
+                    $cashflow->user_id          =   $subscription->user->id;
+                    $cashflow->payment_mode     =   $request->payment_method . " - " . $request->payment_channel;
+                    $cashflow->notes            =   'xendit ref#' . $request->id;
+                    $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                    $cashflow->save();
+                    $amountPaid -= $penalty;
+                }
+
+                $partial_balance            =   $amountPaid;
+                $balance                    =   $pay->amount_due - $amountPaid;
+                $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
+        
+                $pay->amount_paid           =   $amountPaid;
+                // $pay->discount              =   $request->discount;
+                $pay->penalty               =   $penalty;
+                if ($penalty && $pay->is_penalty_paid == false) {
+                    $pay->is_penalty_paid   = 1;
+                }
+                $pay->payment_date          =   Carbon::parse($request->created);
+                $pay->status                =   'paid';
+                $pay->transacted_by         =   1;
+                $pay->balance               =   $balance;
+                $pay->payment_mode          =   $request->payment_method . " - " . $request->payment_channel;
+                $pay->notes                 =   'Online Payment';
+                $pay->branch_id             =   env('DEFAULT_BRANCH');
+                $pay->save();
+
+
+                // $nextBillingAmountDue = 0;
+                // $exceedPaidAmount = 0;
+
+                // if ($request->penalty > 0.00) {
+                //     $nextBillingAmountDue = 
+                // }
+                
+                $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
+
+                if(intval(Carbon::parse($pay->due_date)->format('d')) >= 30){
+                    if(intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('d')) == 30){
+                        $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth();
+                    }
+                }
+
+                if(intval(Carbon::parse($pay->due_date)->format('d')) >= 28){
+                    if(intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('m')) == 2 && intval(Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth()->format('d')) >= 28){
+                        $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->endOfMonth();
+                    }
+                }
+
+                $billing                    =   new Billing;
+                $billing->user_id           =   $subscription->user_id;
+                $billing->plan_id           =   $subscription->plan_id;
+                $billing->subscription_id   =   $subscription->id;
+                $billing->amount_due        =   $total_amount_due;
+                $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
+                $billing->prev_balance      =   $balance;
+                $billing->due_date          =   $due_date;
+                $billing->balance           =   $total_amount_due;
+                $billing->status            =   'unpaid';
+                $billing->reference_number  =   $subscription->subscription_id;
+                $billing->branch_id         =   env('DEFAULT_BRANCH');
+                $billing->save();
+        
+                $data               =   new DataHistory;
+                $data->type         =   'payment';
+                $data->description  =   'Billing payment';
+                $data->new_data     =   json_encode($pay);
+                $data->prev_data    =   json_encode($pay1);
+                $data->user_id      =   1;
+                $data->branch_id    =   env('DEFAULT_BRANCH');
+                $data->save();
+        
+                $cashflow                   =   new CashFlow;
+                $cashflow->transacted_by    =   1;
+                $cashflow->details          =   'Payment from ' . $subscription->user->name . ' for subscription #'. $subscription->subscription_id;
+                $cashflow->type             =   'in';
+                $cashflow->reference_number =   strtoupper(Str::random(10));
+                $cashflow->date             =   Carbon::parse($request->paid_at);
+                $cashflow->debit_amount     =   $amountPaid;
+                $cashflow->billing_id       =   $pay->id;
+                $cashflow->subscription_id  =   $subscription->id;
+                $cashflow->user_id          =   $subscription->user->id;
+                $cashflow->payment_mode     =   $request->payment_method . " - " . $request->payment_channel;
+                $cashflow->notes            =   'Paid through xendit';
+                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->save();
+
+                // $sms_setting    = SmsSetting::where('name', 'SMS_FOR_PAYMENT')->where('branch_id', env('DEFAULT_BRANCH'))->first();
+                // if($sms_setting->is_active){
+                //     $mobileNumber   =   $subscription->user->mobile_number;
+                //     $message        =   "Hi " . $subscription->user->name . "! We've received your payment of PHP" . $request->payment ." for the Acct# " . $subscription->subscription_id . ". Thank you!";
+                //     SendSmsJob::dispatch($mobileNumber, $message, $pay->id, $pay->user_id, $pay->subscription_id , $pay->branch_id ,'payment confirmation', 'KZBU_BILL');
+                // }
+                // $email = $subscription->user->email;
+
+                // if ($email) {
+                //     Mail::to($email)->queue(
+                //         new PaymentConfirmationMail(
+                //             Carbon::parse($pay->due_date)->subMonths(1)->format('F'),//month
+                //             $pay->subscription->subscription_id,//account number
+                //             $pay->subscription->user->name,//account name
+                //             $subscription->plan->name,//plan name
+                //             1, // transacted_by
+                //             Carbon::parse($pay->due_date)->format('F d, Y'),//due date
+                //             $pay->payment_mode,//payment mode
+                //             Carbon::now()->format('F d, Y'), //payment date
+                //             $pay->prev_balance,// previous balance
+                //             number_format($pay->original_amount, 2),// original amount
+                //             number_format($pay->amount_due, 2),// amount due
+                //             number_format($pay->discount, 2),// discount
+                //             number_format($pay->penalty, 2),// penalty
+                //             number_format($pay->amount_paid, 2),// amount paid
+                //             number_format($pay->balance, 2), //balance
+                //             Carbon::parse($pay->due_date)->subMonths(1)->format('F d, Y') . ' - ' . Carbon::parse($pay->due_date)->format('F d, Y'), // billing_period 
+                //         )
+                //     );
+                //     // Log::info([$mailer, $mailed]);
+                // }
+                
+                // Log::info([$mailer, $mailed]);
+            } catch (\Exception $e) {
+                Log::error('Webhook processing failed: ' . $e->getMessage());
+                Log::error($e->getTraceAsString());
+
+                // return response()->json([
+                //     'status' => 'error',
+                //     'message' => 'Webhook processing failed',
+                //     'error' => $e->getMessage()
+                // ], 500);
+            }
+        }
+        return response()->json(['status' => 'success', 'data' => $pay], 200);
+    }
+
+    public function getInvoices(){
+        $params = '';
+        $service = new XenditService();
+        $response = $service->getInvoices($params);
+
+        return response()->json($response);
     }
 }

@@ -36,6 +36,10 @@ if (request()->getHost() === 'kazibufastnet.com') {
 
     Route::post('/frontend/plans/application', [PlanController::class, 'submitPlanApplication'])->name('frontend.submit_application');
     Route::post('/frontend/track-billing', [BillingController::class, 'trackBilling'])->name('frontend.track_billing');
+    Route::get('/payment-portal/{id}', [BillingController::class, 'paymentPortal']);
+    Route::get('/payment-portal/receipt/{id}', [BillingController::class, 'receipt']);
+    Route::post('/xendit/webhook', [BillingController::class, 'webhook']);
+    Route::get('/invoices', [BillingController::class, 'getInvoices']);
     
 } else {
     // Route::get('/frontend/landing-page', function () {
