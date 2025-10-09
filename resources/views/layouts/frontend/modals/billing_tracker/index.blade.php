@@ -73,6 +73,7 @@
                                 </div>
                                 <div class="col-lg-6 col-12">
                                     <p><strong>Current Charges:</strong> <span class="text-primary" id="currentCharges"></span></p>
+                                    <p><strong>Penalty:</strong> <span class="text-danger" id="penalty"></span></p>
                                     <p><strong>Total Amount Due:</strong> <span class="text-danger" id="totalAmountDue"></span></p>
                                 </div>
                                 <div class="col-lg-6 col-12">

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "50882f98eb28b88c43ffd4cf6f66b89f",
+    "content-hash": "7da53deb8d084747ef8d2f87f3b22ff0",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -6041,16 +6041,16 @@
         },
         {
             "name": "xendit/xendit-php",
-            "version": "2.19.0",
+            "version": "2.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/xendit/xendit-php.git",
-                "reference": "02e9e413a072e68d238adb1750d9e125268b16e5"
+                "reference": "cb7078912113706b5e42d2dfc5d8ecfe2bf94e98"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/xendit/xendit-php/zipball/02e9e413a072e68d238adb1750d9e125268b16e5",
-                "reference": "02e9e413a072e68d238adb1750d9e125268b16e5",
+                "url": "https://api.github.com/repos/xendit/xendit-php/zipball/cb7078912113706b5e42d2dfc5d8ecfe2bf94e98",
+                "reference": "cb7078912113706b5e42d2dfc5d8ecfe2bf94e98",
                 "shasum": ""
             },
             "require": {
@@ -6080,9 +6080,9 @@
             ],
             "support": {
                 "issues": "https://github.com/xendit/xendit-php/issues",
-                "source": "https://github.com/xendit/xendit-php/tree/2.19.0"
+                "source": "https://github.com/xendit/xendit-php/tree/2.13.0"
             },
-            "time": "2022-10-12T03:31:31+00:00"
+            "time": "2021-09-15T08:44:02+00:00"
         }
     ],
     "packages-dev": [
@@ -8519,12 +8519,12 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^7.3|^8.0"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.6.0"
 }
