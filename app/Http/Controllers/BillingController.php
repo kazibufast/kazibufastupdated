@@ -15,6 +15,10 @@ use App\Models\Billing;
 use App\Models\User;
 use Illuminate\Support\Str;
 use App\Services\XenditService;
+use Illuminate\Support\Facades\Log;
+use App\Jobs\SendSmsJob;
+use App\Mail\PaymentConfirmationMail;
+use Illuminate\Support\Facades\Mail;
 
 class BillingController extends Controller
 {
@@ -78,7 +82,9 @@ class BillingController extends Controller
                         ->orderBy('b.due_date', 'asc')
                         ->get();
 
-            $billings = $billings->map(fn ($billing) => Billing::find($billing->id));
+            $billings = $billings
+            ->map(fn ($billing) => Billing::find($billing->id))
+            ->filter();
         }
 
         return view('billing.index', compact('billings', 'status', 'from', 'to'));
@@ -566,13 +572,16 @@ class BillingController extends Controller
     {
         try {
             info($request->accountNumber);
-            // Validate the request
+            
             $request->validate([
-                'accountNumber' => 'required|string',
+                'accountNumber' => 'required',
             ]);
 
-            $subscription   =   Subscription::where('subscription_id', $request->accountNumber)->where('status', 'active')->first();
-            info($subscription);
+            $subscription = Subscription::with(['plan', 'branch', 'user'])
+            ->where('subscription_id', $request->accountNumber)
+            ->where('status', 'active')
+            ->first();
+
             if (!$subscription) {
                 return response()->json([
                     'success' => false,
@@ -590,15 +599,15 @@ class BillingController extends Controller
 
             if($subscription){
                 return response()->json([
-                    'success' => true,
-                    'message' => 'Subscription found.',
-                    'subscription'      =>  new SubscriptionResource($subscription),
-                    'current_billing'   =>  $billing ? new BillingResource($billing) : null,
-                    'billings'          =>  $billings ? BillingResource::collection($billings) : null,
-                    'message'           =>  'Subscription found.'
+                    'success'           => true,
+                    'message'           => 'Subscription found.',
+                    'subscription'      =>  $subscription,
+                    'current_billing'   =>  $billing,
+                    'billings'          =>  $billings,
                 ], 200);
             }
         } catch (\Exception $e) {
+            Log::info($e);
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
@@ -608,7 +617,7 @@ class BillingController extends Controller
         $subscription = Subscription::with('user')->find($billing->subscription_id);
 
         if($billing && $billing->status == 'paid'){
-            return back()->redirect('payment-portal/receipt/113123');
+            return redirect('payment-portal/receipt/' . $billing->id);
         }
         $penalty = 0;
 
@@ -626,17 +635,16 @@ class BillingController extends Controller
         $params = [
             'currency'          => 'PHP',
             'amount'            => $billing->balance + $penalty,
-            'redirect_url'      => 'https://staging.tpzan.net/payment-portal/receipt/' . $billing->id,
-            'reference_number'  => $billing->reference_number,
+            'redirect_url'      => 'https://kazibufastnet.com/payment-portal/receipt/' . $billing->id,
+            'reference_number'  => "$billing->id", // change to billing id?
             'email'             => $subscription->user->email
         ];
-
         $response = $service->createInvoice($params);
         $url = $response['invoice_url'] ?? null;
 
         if (!$url) {
             // handle error, e.g. show message or fallback view
-            return back()->with('error', 'Failed to create invoice.');
+            return redirect('/')->with('error', 'Failed to create invoice.');
         }
 
         return view('invoice.index', compact('billing', 'subscription', 'url'));
@@ -648,23 +656,39 @@ class BillingController extends Controller
         $billing = Billing::with('transactor')->find($id);
 
         if (!$billing || $billing->status !== 'paid') {
-            return back()->with('error', 'Bill is still unpaid');
+            return redirect('/')->withError('Failed to process your payment.');
         }
 
         $subscription = Subscription::find($billing->subscription_id);
-
         return view('layouts.invoice.receipt.index', compact('billing', 'subscription'));
     }
 
     public function webhook(Request $request){
 
-        $pay = Billing::where('reference_number', $request->external_id)->latest()->first();
+        if($request->status === 'PENDING'){
+            return response()->json('Pending');
+        }
+
+        if($request->status === 'EXPIRED'){
+            return response()->json('Expired');
+        }
+
+        if($request->status != 'PAID'){
+            return response()->json('Unknown');
+        }
+
+        $id = (int) $request->external_id;  // Cast external_id to an integer (bigint is essentially an integer)
+        $pay = Billing::find($id); // change to billing id?
 
         if(!$pay){
             return response()->json('Billing not found!');
         }
 
-        if($pay->status == 'unpaid'){
+        if($pay->status == 'paid'){
+            return response()->json('Paid');
+        }
+
+        if($pay->status == 'unpaid' && $request->status == 'PAID'){
             $pay1                       =   $pay;
             $subscription               =   Subscription::find($pay->subscription_id);
 
@@ -690,7 +714,7 @@ class BillingController extends Controller
                     $cashflow->user_id          =   $subscription->user->id;
                     $cashflow->payment_mode     =   $request->payment_method . " - " . $request->payment_channel;
                     $cashflow->notes            =   'xendit ref#' . $request->id;
-                    $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                    $cashflow->branch_id        =   $pay->branch_id;
                     $cashflow->save();
                     $amountPaid -= $penalty;
                 }
@@ -699,8 +723,7 @@ class BillingController extends Controller
                 $balance                    =   $pay->amount_due - $amountPaid;
                 $total_amount_due           =   $balance + Plan::find($subscription->plan_id)->price;
         
-                $pay->amount_paid           =   $amountPaid;
-                // $pay->discount              =   $request->discount;
+                $pay->amount_paid           =   $request->paid_amount;
                 $pay->penalty               =   $penalty;
                 if ($penalty && $pay->is_penalty_paid == false) {
                     $pay->is_penalty_paid   = 1;
@@ -710,18 +733,10 @@ class BillingController extends Controller
                 $pay->transacted_by         =   1;
                 $pay->balance               =   $balance;
                 $pay->payment_mode          =   $request->payment_method . " - " . $request->payment_channel;
-                $pay->notes                 =   'Online Payment';
-                $pay->branch_id             =   env('DEFAULT_BRANCH');
+                $pay->notes                 =   $request->id;
+                $pay->branch_id             =   $pay->branch_id;
                 $pay->save();
 
-
-                // $nextBillingAmountDue = 0;
-                // $exceedPaidAmount = 0;
-
-                // if ($request->penalty > 0.00) {
-                //     $nextBillingAmountDue = 
-                // }
-                
                 $due_date   =   Carbon::parse($pay->due_date)->addMonths(1)->toDateString();
 
                 if(intval(Carbon::parse($pay->due_date)->format('d')) >= 30){
@@ -747,7 +762,7 @@ class BillingController extends Controller
                 $billing->balance           =   $total_amount_due;
                 $billing->status            =   'unpaid';
                 $billing->reference_number  =   $subscription->subscription_id;
-                $billing->branch_id         =   env('DEFAULT_BRANCH');
+                $billing->branch_id         =   $pay->branch_id;
                 $billing->save();
         
                 $data               =   new DataHistory;
@@ -756,7 +771,7 @@ class BillingController extends Controller
                 $data->new_data     =   json_encode($pay);
                 $data->prev_data    =   json_encode($pay1);
                 $data->user_id      =   1;
-                $data->branch_id    =   env('DEFAULT_BRANCH');
+                $data->branch_id    =   $pay->branch_id;
                 $data->save();
         
                 $cashflow                   =   new CashFlow;
@@ -770,62 +785,45 @@ class BillingController extends Controller
                 $cashflow->subscription_id  =   $subscription->id;
                 $cashflow->user_id          =   $subscription->user->id;
                 $cashflow->payment_mode     =   $request->payment_method . " - " . $request->payment_channel;
-                $cashflow->notes            =   'Paid through xendit';
-                $cashflow->branch_id        =   env('DEFAULT_BRANCH');
+                $cashflow->notes            =   'xendit ref#' . $request->id;
+                $cashflow->branch_id        =   $pay->branch_id;
                 $cashflow->save();
-
-                // $sms_setting    = SmsSetting::where('name', 'SMS_FOR_PAYMENT')->where('branch_id', env('DEFAULT_BRANCH'))->first();
-                // if($sms_setting->is_active){
-                //     $mobileNumber   =   $subscription->user->mobile_number;
-                //     $message        =   "Hi " . $subscription->user->name . "! We've received your payment of PHP" . $request->payment ." for the Acct# " . $subscription->subscription_id . ". Thank you!";
-                //     SendSmsJob::dispatch($mobileNumber, $message, $pay->id, $pay->user_id, $pay->subscription_id , $pay->branch_id ,'payment confirmation', 'KZBU_BILL');
-                // }
-                // $email = $subscription->user->email;
-
-                // if ($email) {
-                //     Mail::to($email)->queue(
-                //         new PaymentConfirmationMail(
-                //             Carbon::parse($pay->due_date)->subMonths(1)->format('F'),//month
-                //             $pay->subscription->subscription_id,//account number
-                //             $pay->subscription->user->name,//account name
-                //             $subscription->plan->name,//plan name
-                //             1, // transacted_by
-                //             Carbon::parse($pay->due_date)->format('F d, Y'),//due date
-                //             $pay->payment_mode,//payment mode
-                //             Carbon::now()->format('F d, Y'), //payment date
-                //             $pay->prev_balance,// previous balance
-                //             number_format($pay->original_amount, 2),// original amount
-                //             number_format($pay->amount_due, 2),// amount due
-                //             number_format($pay->discount, 2),// discount
-                //             number_format($pay->penalty, 2),// penalty
-                //             number_format($pay->amount_paid, 2),// amount paid
-                //             number_format($pay->balance, 2), //balance
-                //             Carbon::parse($pay->due_date)->subMonths(1)->format('F d, Y') . ' - ' . Carbon::parse($pay->due_date)->format('F d, Y'), // billing_period 
-                //         )
-                //     );
-                //     // Log::info([$mailer, $mailed]);
-                // }
                 
-                // Log::info([$mailer, $mailed]);
+                $mobileNumber   =   $subscription->user->mobile_number;
+                $message        =   "Hi " . $subscription->user->name . "! We've received your payment of PHP" . $request->paid_amount ." for the Acct# " . $subscription->subscription_id . ". Thank you!";
+                SendSmsJob::dispatch($mobileNumber, $message, $pay->id, $pay->user_id, $pay->subscription_id , $pay->branch_id ,'payment confirmation', 'KZBU_BILL');
+                $email = $subscription->user->email;
+
+                if ($email) {
+                    Mail::to($email)->queue(
+                        new PaymentConfirmationMail(
+                            Carbon::parse($pay->due_date)->subMonths(1)->format('F'),//month
+                            $pay->subscription->subscription_id,//account number
+                            $pay->subscription->user->name,//account name
+                            $subscription->plan->name,//plan name
+                            1, // transacted_by
+                            Carbon::parse($pay->due_date)->format('F d, Y'),//due date
+                            $pay->payment_mode,//payment mode
+                            Carbon::now()->format('F d, Y'), //payment date
+                            $pay->prev_balance,// previous balance
+                            number_format($pay->original_amount, 2),// original amount
+                            number_format($pay->amount_due, 2),// amount due
+                            number_format($pay->discount, 2),// discount
+                            number_format($pay->penalty, 2),// penalty
+                            number_format($pay->amount_paid, 2),// amount paid
+                            number_format($pay->balance, 2), //balance
+                            Carbon::parse($pay->due_date)->subMonths(1)->format('F d, Y') . ' - ' . Carbon::parse($pay->due_date)->format('F d, Y'), // billing_period 
+                        )
+                    );
+                }
+                
             } catch (\Exception $e) {
                 Log::error('Webhook processing failed: ' . $e->getMessage());
                 Log::error($e->getTraceAsString());
 
-                // return response()->json([
-                //     'status' => 'error',
-                //     'message' => 'Webhook processing failed',
-                //     'error' => $e->getMessage()
-                // ], 500);
+                return response()->json(['status' => 'error', 'message' => 'Webhook processing failed',]);
             }
         }
         return response()->json(['status' => 'success', 'data' => $pay], 200);
-    }
-
-    public function getInvoices(){
-        $params = '';
-        $service = new XenditService();
-        $response = $service->getInvoices($params);
-
-        return response()->json($response);
     }
 }

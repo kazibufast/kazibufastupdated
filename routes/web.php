@@ -9,6 +9,7 @@ use App\Http\Controllers\PlanController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BillingController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\BranchSettingsController;
 use App\Http\Controllers\CashFlowController;
 use App\Http\Controllers\ProfileController;
@@ -38,9 +39,7 @@ if (request()->getHost() === 'kazibufastnet.com') {
     Route::post('/frontend/track-billing', [BillingController::class, 'trackBilling'])->name('frontend.track_billing');
     Route::get('/payment-portal/{id}', [BillingController::class, 'paymentPortal']);
     Route::get('/payment-portal/receipt/{id}', [BillingController::class, 'receipt']);
-    Route::post('/xendit/webhook', [BillingController::class, 'webhook']);
-    Route::get('/invoices', [BillingController::class, 'getInvoices']);
-    
+    Route::post('/xendit/webhook', [InvoiceController::class, 'webhook']);
 } else {
     // Route::get('/frontend/landing-page', function () {
     //     return view('frontend.index'); // Or any content for testing
@@ -201,7 +200,9 @@ if (request()->getHost() === 'kazibufastnet.com') {
             Route::get('{id}/edit', [BranchSettingsController::class, 'edit'])->name('branch-settings.edit');
             Route::put('{id}/update', [BranchSettingsController::class, 'update'])->name('branch-settings.update');
             Route::post('store', [BranchSettingsController::class, 'store']);
-        });        
+        }); 
+
+        Route::get('/invoices', [InvoiceController::class, 'getInvoices']);       
     });
     
     Route::get('billing-statement/{id}', [BillingController::class, 'billingStatement']);

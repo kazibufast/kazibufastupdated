@@ -17,13 +17,32 @@ class SendSmsJob implements ShouldQueue
 
     protected $mobile_number;
     protected $message;
+    protected $billing;
+    protected $user;
+    protected $subscription;
+    protected $branch;
+    protected $type;
+    protected $from;
+
 
     public function __construct(
         $mobile_number,
-        $message
+        $message,
+        $billing,
+        $user,
+        $subscription,
+        $branch,
+        $type,
+        $from
     ) {
         $this->mobile_number = $mobile_number;
-        $this->message = $message;
+        $this->message      = $message;
+        $this->billing      = $billing;
+        $this->user         = $user;
+        $this->subscription = $subscription;
+        $this->branch       = $branch;
+        $this->type         = $type;
+        $this->from         = $from;
     }
 
     /**
@@ -36,7 +55,13 @@ class SendSmsJob implements ShouldQueue
         try {
             $smsService->messages(
                 $this->mobile_number,
-                $this->message
+                $this->message,
+                $this->billing,
+                $this->user,
+                $this->subscription,
+                $this->branch,
+                $this->type,
+                $this->from
             );
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage(), 1);

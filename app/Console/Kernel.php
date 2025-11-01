@@ -33,41 +33,41 @@ class Kernel extends ConsoleKernel
         if(env('APP_ENV') == 'production' && env('MOVIDER_ENABLE') == 'true' && env('MOVIDER_CRON_SMS_ENABLE') == 'true'){
             $filePath = storage_path('logs/schedule.log');
 
-            $schedule->command('expiry:announcement')
-            ->hourly()
-            ->runInBackground()
-                ->withoutOverlapping()
-                ->appendOutputTo($filePath);
+            // $schedule->command('expiry:announcement')
+            // ->hourly()
+            // ->runInBackground()
+            //     ->withoutOverlapping()
+            //     ->appendOutputTo($filePath);
 
-            $schedule->command('notify:before_due')
-            ->dailyAt('7:00')
-            ->runInBackground()
-                ->withoutOverlapping()
-                ->appendOutputTo($filePath);
+            // $schedule->command('notify:before_due')
+            // ->dailyAt('7:00')
+            // ->runInBackground()
+            //     ->withoutOverlapping()
+            //     ->appendOutputTo($filePath);
 
-            $schedule->command('notify:past_due')
-            ->dailyAt('7:30')
-                ->runInBackground()
-                ->withoutOverlapping()
-                ->appendOutputTo($filePath);
+            // $schedule->command('notify:past_due')
+            // ->dailyAt('7:30')
+            //     ->runInBackground()
+            //     ->withoutOverlapping()
+            //     ->appendOutputTo($filePath);
 
-            $schedule->command('sms:before_due')
-                ->dailyAt('1:00')
-                ->runInBackground()
-                ->withoutOverlapping()
-                ->appendOutputTo($filePath);
+            // $schedule->command('sms:before_due')
+            //     ->dailyAt('1:00')
+            //     ->runInBackground()
+            //     ->withoutOverlapping()
+            //     ->appendOutputTo($filePath);
             
-            $schedule->command('sms:on_due')
-                ->dailyAt('1:30')
-                ->runInBackground()
-                ->withoutOverlapping()
-                ->appendOutputTo($filePath);
+            // $schedule->command('sms:on_due')
+            //     ->dailyAt('1:30')
+            //     ->runInBackground()
+            //     ->withoutOverlapping()
+            //     ->appendOutputTo($filePath);
 
-            $schedule->command('sms:disconnection_notice')
-                ->dailyAt('2:00')
-                ->runInBackground()
-                ->withoutOverlapping()
-                ->appendOutputTo($filePath);
+            // $schedule->command('sms:disconnection_notice')
+            //     ->dailyAt('2:00')
+            //     ->runInBackground()
+            //     ->withoutOverlapping()
+            //     ->appendOutputTo($filePath);
         }
     }
 

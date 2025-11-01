@@ -124,7 +124,7 @@
                                 </tr>
                                 <tr>
                                     <td style="width: 30%;" class="text-dark">Discount: </td>
-                                    <td class="font-weight-bold">{{ number_format($billing->discount, 2) }}</td>
+                                    <td class="font-weight-bold">{{ number_format((today()->diffInDays($billing->due_date) >= 8 && strtotime($billing->due_date) <= strtotime('today')) ? 100 : 0, 2) }}</td>
                                 </tr>
                                 <tr>
                                     <td style="width: 30%;" class="text-dark">Penalty: </td>

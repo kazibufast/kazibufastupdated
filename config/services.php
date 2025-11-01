@@ -35,7 +35,12 @@ return [
         'from' => env('MOVIDER_FROM'),
         'enable' => (bool) env('MOVIDER_ENABLE', false),
     ],
-
+    'm360' => [
+        'api_key' => env('M360_API_KEY'),
+        'api_secret' => env('M360_API_SECRET'),
+        'from' => env('M360_FROM'),
+        'enable' => (bool) env('M360_ENABLE', false),
+    ],
     'messenger' => [
         'page_id' => env('MESSENGER_PAGE_ID'),
         'is_enable' => (bool) env('MESSENGER_IS_ENABLE', true),

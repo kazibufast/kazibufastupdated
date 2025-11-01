@@ -145,7 +145,7 @@
                         >
                         
                     </form> --}}
-                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four">Pay now</a>
+                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four" id='payButton'>Pay now</a>
                 </div>
                 <div class="col-md-10 wow fadeInLeft">
                     <h3 class="newsletter-two__title">Pay online with Gcash/Bank</h3>
@@ -616,6 +616,17 @@
     </script>
 @endif
 
+@if (session('error'))
+    <script>
+        Swal.fire({
+            icon: 'warning',
+            title: 'Error!',
+            text: '{{ session('error') }}',
+            confirmButtonText: 'OK',
+        });
+    </script>
+@endif
+
 </div><!-- /.page-wrapper -->
 
 
@@ -732,7 +743,7 @@
 
             // AJAX request
             $.ajax({
-                url: '/frontend/track-billing/',
+                url: '/api/frontend/track-billing',
                 method: 'POST',
                 headers: {
                     'X-CSRF-TOKEN': csrfToken,
@@ -740,19 +751,20 @@
                 contentType: 'application/json',
                 data: JSON.stringify({ accountNumber }),
                 success: function(data) {
-                    console.log(data);  
+                    console.log('Success:', data);
                     $('#searchAccountButton')
                         .html('<i class="bi bi-search"></i> Search')
                         .prop('disabled', false);
                     populateDetails(data);
                 },
-                error: function(xhr, status, error) {
+                error: function(xhr, status, error, data) {
                     $('#searchAccountButton')
                         .html('<i class="bi bi-search"></i> Search')
                         .prop('disabled', false);
 
-                    // console.error('Error:', error);
+                    // // console.error('Error:', error);
                     console.log('Error:', error);
+                    console.log('Error:', data);
                     
                     // alert(`Error: ${xhr.responseJSON.message}`);
                 }
@@ -761,17 +773,17 @@
 
         // Populate the details section with fetched data
         function populateDetails(data) {
-            document.getElementById('accountNumber').textContent = data.subscription.subscription_id || 'N/A';
-            document.getElementById('accountName').textContent = data.subscription.user.name || 'N/A';
-            document.getElementById('planDetails').textContent = data.subscription.plan.name + ' - ' + data.subscription.plan.description || 'N/A';
+            document.getElementById('accountNumber').textContent = data.subscription.subscription_id ?? 'N/A';
+            document.getElementById('accountName').textContent = data.subscription.user.name ?? 'N/A';
+            document.getElementById('planDetails').textContent = data.subscription.plan.name + ' - ' + data.subscription.plan.description ?? 'N/A';
             document.getElementById('planPrice').textContent = data.subscription.plan.price 
                     ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.subscription.plan.price)}`
                     : 'N/A';
 
-            document.getElementById('subscriptionStatus').textContent = data.subscription.status || 'N/A';
-            document.getElementById('branch').textContent = data.subscription.branch.name || 'N/A';
-            document.getElementById('applicationDate').textContent = data.subscription.transaction_date || 'N/A';
-            document.getElementById('dueDate').textContent = data.current_billing.due_date || 'N/A';
+            document.getElementById('subscriptionStatus').textContent = data.subscription.status ?? 'N/A';
+            document.getElementById('branch').textContent = data.subscription.branch.name ?? 'N/A';
+            document.getElementById('applicationDate').textContent = data.subscription.transaction_date ?? 'N/A';
+            document.getElementById('dueDate').textContent = data.current_billing.due_date ?? 'N/A';
             document.getElementById('previousBalance').textContent = data.current_billing.prev_balance
                     ? `₱${new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(data.current_billing.prev_balance)}`
                     : '0.00';
@@ -813,9 +825,9 @@
             data.billings.forEach((entry) => {
                 const row = `
                     <div class="row text-center">
-                        <div class="col-md-3">${entry.due_date || 'N/A'}</div>
+                        <div class="col-md-3">${entry.due_date ?? 'N/A'}</div>
                         <div class="col-md-3">${formatCurrency(entry.amount_due)}</div>
-                        <div class="col-md-3">${entry.payment_date || 'N/A'}</div>
+                        <div class="col-md-3">${entry.payment_date ?? 'N/A'}</div>
                         <div class="col-md-3">${formatCurrency(entry.amount_paid)}</div>
                     </div>
                     <hr>
@@ -826,5 +838,14 @@
             // Show details section
             document.getElementById('detailsSection').style.display = 'block';
         }
+
+        $('#payButton').on('click', function(e) {
+            e.preventDefault(); // Prevent default anchor behavior (optional)
+
+            Swal.fire({
+                title: 'Payment Guide',
+                html: '<img src="{{ asset("img/instruction1.png") }}" alt="Payment Image" style="max-width: 100%; height: auto; margin: 10px 0;"><img src="{{ asset("img/instruction2.png") }}" alt="Payment Image" style="max-width: 100%; height: auto; margin: 10px 0;">',
+            })
+        });
     </script>
 @endsection

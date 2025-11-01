@@ -31,7 +31,6 @@ class SubscriptionResource extends JsonResource
             'approved_date'         =>  $this->approval_date ? \Carbon\Carbon::parse($this->approval_date)->format('F d, Y') : null,
             'installation_address'  =>  $this->installation_address,
             'job_order'             =>  $this->job_order ? new JobOrderResource($this->job_order) : null,
-            'billings'              =>  BillingResource::collection($this->billing),
             'branch'                =>  new BranchResource($this->branch)
         ];
     }

@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use Xendit\Xendit;
-use Illuminate\Support\Facades\Log;
 
 class XenditService
 {
@@ -17,7 +16,7 @@ class XenditService
         $redirectUrl = '';
         $defParams = [
             'external_id' => $args['reference_number'],
-            'payer_email' => $args['email'], 
+            'payer_email' => $email, 
             'description' => 'Kazibufast Networks online payment',
             'failure_redirect_url' => $redirectUrl, 
             'success_redirect_url' => $redirectUrl
@@ -32,12 +31,11 @@ class XenditService
         
         try {
             $response = \Xendit\Invoice::create($params);
-            // Log::info($params);
         } catch (\Throwable $e) {
             $response['message'] = $e->getMessage();
         }
 
-        logger($response);
+        // logger($response);
         return $response;
     }
 
@@ -49,7 +47,15 @@ class XenditService
         }
         try {
             $response = \Xendit\Invoice::retrieveAll($params);
-            // Log::info($params);
+        } catch (\Throwable $e) {
+            $response['message'] = $e->getMessage();
+        }
+        return $response;
+    }
+
+    public function getInvoice($args){
+        try {
+            $response = \Xendit\Invoice::retrieve($args);
         } catch (\Throwable $e) {
             $response['message'] = $e->getMessage();
         }
