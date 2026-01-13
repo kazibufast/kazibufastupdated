@@ -14679,7 +14679,7 @@ body.megamenu-popup-active .mobile-nav__content {
 --------------------------------------------------------------*/
 .newsletter-two {
   position: relative;
-  background-color: var(--zeinet-primary);
+  background-color: var(--zeinet-base);
   padding: 68px 0 70px;
 }
 .newsletter-two__bg {
@@ -14755,6 +14755,188 @@ body.megamenu-popup-active .mobile-nav__content {
 }
 .newsletter-two--home-five .thm-btn:hover {
   color: var(--zeinet-base);
+}
+
+#trackButton {
+  background-color: var(--zeinet-white);
+}
+
+#trackButton:hover {
+  background-color: var(--zeinet-primary);
+}
+
+/*--------------------------------------------------------------
+# Online Payment
+--------------------------------------------------------------*/
+.online-payment {
+  position: relative;
+  background-color: var(--zeinet-primary);
+  padding: 68px 0 70px;
+}
+.online-payment__bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.online-payment__title {
+  color: var(--zeinet-white);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 767px) {
+  .online-payment__title {
+    font-size: 32px;
+  }
+}
+.online-payment__form {
+  max-width: 470px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 21px;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 991px) {
+  .online-payment__form {
+    display: block;
+    margin: 30px 0 0;
+  }
+}
+.online-payment__form input[type=email] {
+  height: 56px;
+  width: 100%;
+  border: none;
+  background-color: var(--zeinet-white);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--zeinet-gray);
+  letter-spacing: 0;
+  padding: 0 21px;
+  outline: none;
+}
+@media (max-width: 991px) {
+  .online-payment__form input[type=email] {
+    margin: 0 0 15px;
+  }
+}
+.online-payment__form .thm-btn {
+  min-width: 175px;
+  padding: 13px 30px;
+}
+.online-payment__form .thm-btn::before {
+  background-color: var(--zeinet-black);
+}
+.online-payment--home-five {
+  background-color: var(--zeinet-black);
+}
+.online-payment--home-five .thm-btn::before {
+  background-color: var(--zeinet-white);
+}
+.online-payment--home-five .thm-btn:hover {
+  color: var(--zeinet-base);
+}
+
+/*--------------------------------------------------------------
+# Apply Now
+--------------------------------------------------------------*/
+.newsletter-two-2 {
+  position: relative;
+  background-color: var(--zeinet-base);
+  padding: 68px 0 70px;
+}
+.newsletter-two-2__bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.newsletter-two-2__title {
+  color: var(--zeinet-white);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 767px) {
+  .newsletter-two-2__title {
+    font-size: 32px;
+  }
+}
+.newsletter-two-2__form {
+  max-width: 470px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 21px;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 991px) {
+  .newsletter-two-2__form {
+    display: block;
+    margin: 30px 0 0;
+  }
+}
+.newsletter-two-2__form input[type=email] {
+  height: 56px;
+  width: 100%;
+  border: none;
+  background-color: var(--zeinet-white);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--zeinet-gray);
+  letter-spacing: 0;
+  padding: 0 21px;
+  outline: none;
+}
+@media (max-width: 991px) {
+  .newsletter-two-2__form input[type=email] {
+    margin: 0 0 15px;
+  }
+}
+.newsletter-two-2__form .thm-btn {
+  min-width: 175px;
+  padding: 13px 30px;
+}
+.newsletter-two-2__form .thm-btn::before {
+  background-color: var(--zeinet-black);
+}
+.newsletter-two-2--home-five {
+  background-color: var(--zeinet-black);
+}
+.newsletter-two-2--home-five .thm-btn::before {
+  background-color: var(--zeinet-white);
+}
+.newsletter-two-2--home-five .thm-btn:hover {
+  color: var(--zeinet-base);
+}
+
+#applyButton {
+  background-color: var(--zeinet-white);
+}
+
+#applyButton:hover {
+  background-color: var(--zeinet-primary);
 }
 
 /*--------------------------------------------------------------

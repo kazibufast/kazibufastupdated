@@ -12,6 +12,7 @@ use App\Models\CashFlow;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use App\Models\Billing;
+use App\Models\Branch;
 use App\Models\User;
 use Illuminate\Support\Str;
 use App\Services\XenditService;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Log;
 use App\Jobs\SendSmsJob;
 use App\Mail\PaymentConfirmationMail;
 use Illuminate\Support\Facades\Mail;
+use App\Models\Raffle;
 
 class BillingController extends Controller
 {
@@ -816,6 +818,22 @@ class BillingController extends Controller
                         )
                     );
                 }
+
+                // if($billing->branch_id == 1){
+
+                //     $printed             =   Raffle::where('subscription_id', $subscription->id)->get();
+    
+                //     if($printed->isEmpty()){
+                //         $raffle                     =   new Raffle;
+                //         $raffle->raffle_number      =   now()->format('md') . '-' . rand(10000, 99999);
+                //         $raffle->subscription_id    =   $subscription->id;
+                //         $raffle->user_id            =   $subscription->user_id;
+                //         $raffle->date_generated     =   \Carbon\Carbon::now();
+                //         $raffle->save(); 
+
+                //     }
+                // }
+
                 
             } catch (\Exception $e) {
                 Log::error('Webhook processing failed: ' . $e->getMessage());
@@ -826,4 +844,5 @@ class BillingController extends Controller
         }
         return response()->json(['status' => 'success', 'data' => $pay], 200);
     }
+
 }

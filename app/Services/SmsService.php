@@ -13,12 +13,7 @@ class SmsService
 {
     public function messages($mobile_number,  $message, $billing, $user, $subscription , $branch ,$type , $from)
     {
-        // if (!$billing) {
-        //     Log::error('Billing model not found for job with mobile number ' . $mobile_number);
-        //     return;
-        // }
 
-        // Perform validation on the input
         $validator = Validator::make([
             'mobile_number'     => $mobile_number,
             'message'           => $message,
@@ -29,7 +24,7 @@ class SmsService
             'type'              => $type,
             'from'              => $from,
         ], [
-            'mobile_number'     => ['required', 'regex:/^(\+639\d{9}|9\d{9}|09\d{9})$/'], // Validate PH mobile numbers
+            'mobile_number'     => ['required', 'regex:/^(\+639\d{9}|639\d{9}|09\d{9}|9\d{9})$/'], // Validate PH mobile numbers
             'message'           => 'required|string', // Enforce max 160 characters for SMS
             'billing_id'        => 'nullable',
             'client_id'         => 'required',
@@ -75,8 +70,13 @@ class SmsService
             Log::info("Invalid mobile number: {$mobile_number}, with message: {$message}");
             return; // or return an error response if inside a function/controller
         }
+
+        if($user == 5324){
+            Log::info("$subscription : client ask to disabled the sms");
+            return;
+        }
         
-        // Send SMS via Movider API
+        // Send SMS via m360 API
         try {
             $response = Http::asForm()->post('https://api.m360.com.ph/v3/api/broadcast', [ 
                 'app_key' => config('services.m360.api_key'),
@@ -86,7 +86,6 @@ class SmsService
                 'content' => $message,
                 'is_intl' => false 
             ]);
-            Log::info($response);
             $smsLog = SmsLog::create([
                 'billing_id'        => $billing,
                 'client_id'         => $user,
@@ -113,21 +112,4 @@ class SmsService
 
         return $response->body();
     }
-
-    // public function messages(int $mobile_number,  $message)
-    // {
-    //     if (config('services.movider.enable') != true) {
-    //         return;
-    //     }
-
-    //     $response = Http::asForm()->post('https://api.movider.co/v1/sms', [
-    //         'api_key' => config('services.movider.api_key'),
-    //         'api_secret' => config('services.movider.api_secret'),
-    //         'from' => config('services.movider.from'),
-    //         'to' => '+63' . $mobile_number,
-    //         'text' => $message,
-    //     ]);
-
-    //     return $response->body();
-    // }
 }

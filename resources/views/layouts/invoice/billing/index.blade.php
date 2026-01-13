@@ -136,9 +136,9 @@
                                 </tr>
                             </table>
                         </div>
-                        <button class="btn btn-success float-right d-flex d-lg-none mx-2" id="showModalBtn">Pay</button>
                         <button class="btn btn-info float-right" id="print"><i class="fa fa-print"></i>Print</button>
                     </div>
+                    <button class="btn btn-success float-right d-flex d-lg-none mx-2" id="showModalBtn">Pay</button>
                 </div>
                 
             </div>

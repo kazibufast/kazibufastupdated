@@ -17,7 +17,7 @@
                 <div class="main-menu__wrapper clearfix">
                     <div class="main-menu__left">
                         <div class="main-menu__logo">
-                            <a href="#"><img src="{{ asset('img/kazibufast.png') }}"  alt="KAZIBUFASTNET" width="100" height="100"></a>
+                            <a href="#"><img src="{{ asset('img/kazibufastnet.png') }}"  alt="KAZIBUFASTNET" width="100" height="100"></a>
                         </div>
                     </div>
                     <div class="main-menu__main-menu-box">
@@ -40,7 +40,7 @@
                     <div class="main-header-four__right">
                         <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
                         {{-- <a href="cart.html" class="main-menu__search"><i class="zeinet-icons-two-cart"></i></a> --}}
-                        <a style="margin-right: 100px; padding: 20px 80px; font-weight: 700;" href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal" class="thm-btn thm-btn--home-four">Apply Now</a>
+                        <a style="margin-right: 100px; padding: 20px 80px; font-weight: 700;" href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal" class="thm-btn thm-btn--home-four rounded">Apply Now</a>
 
                         {{-- <div class="offer-one__content__info-wrapper thm-btn thm-btn--home-four" style="margin-right: 50px;">
                             <div class="offer-one__content__info">
@@ -105,23 +105,12 @@
     <section class="newsletter-two" id="billing-tracker">
         <div class="newsletter-two__bg" style="background-image: url({{ asset('frontend/images/shapes/mail-bg-2.png') }});"></div>
         <div class="container">
-            <div class="row">
-                <div class="col-md-10 wow fadeInLeft">
+            <div class="row d-flex align-items-center">
+                <div class="col-md-10 wow fadeInLeft w-50">
                     <h3 class="newsletter-two__title">Track Your Billing Details</h3>
                 </div>
-                <div class="col-md-2 wow fadeInRight">
-                    {{-- <form class="newsletter-two__form" method="GET" action="#">
-                        <input 
-                            type="text" 
-                            placeholder="Enter Account Number" 
-                            name="account_number" 
-                            required 
-                            class="form-control"
-                            style="margin-bottom: 10px;"
-                        >
-                        
-                    </form> --}}
-                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four">Track Billing</a>
+                <div class="col-md-2 wow fadeInRight w-50 text-end">
+                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four rounded" id='trackButton'>Track Billing</a>
                 </div>
             </div>
         </div>
@@ -129,31 +118,37 @@
     <!--newsletter-two End-->
 
     <!--online-payment Start-->
-    <section class="newsletter-two" id="online-payment">
+    <section class="online-payment" id="online-payment">
         <div class="newsletter-two__bg" style="background-image: url({{ asset('frontend/images/shapes/movie-bg-2.png') }});"></div>
         <div class="container">
-            <div class="row">
-                <div class="col-md-2 wow fadeInRight">
-                    {{-- <form class="newsletter-two__form" method="GET" action="#">
-                        <input 
-                        type="text" 
-                        placeholder="Enter Account Number" 
-                        name="account_number" 
-                        required 
-                        class="form-control"
-                        style="margin-bottom: 10px;"
-                        >
-                        
-                    </form> --}}
-                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four" id='payButton'>Pay now</a>
+            <div class="row d-flex align-items-center">
+                <div class="col-md-2 wow fadeInLeft w-50 rounded">
+                    <a href="#"  data-bs-toggle="modal" data-bs-target="#billingTrackerModal"  class="thm-btn thm-btn--home-four rounded">Pay now</a>
                 </div>
-                <div class="col-md-10 wow fadeInLeft">
-                    <h3 class="newsletter-two__title">Pay online with Gcash/Bank</h3>
+                <div class="col-md-10 wow fadeInRight text-end w-50">
+                    <h3 class="newsletter-two__title mb-0 me-2">Pay online with Gcash/Bank</h3>
+                    <img src="{{ asset('img/payment-logo.jpg') }}" alt="PAYMENTLOGO" height="30" class='rounded'>
                 </div>
             </div>
         </div>
     </section>
     <!--online-payment End-->
+    <!--apply-section Start-->
+    <section class="newsletter-two-2" id="newsletter-two-2">
+        <div class="newsletter-two-2__bg" style="background-image: url({{ asset('frontend/images/shapes/mail-bg-3.png') }});"></div>
+        <div class="container">
+            <div class="row d-flex align-items-center">
+                <div class="col-md-10 wow fadeInLeft w-50">
+                    <h3 class="newsletter-two-2__title mb-0 me-2">Apply for Unlimited Internet</h3>
+                </div>
+                <div class="col-md-2 wow fadeInRight w-50 text-end">
+                    <a href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal"  class="thm-btn thm-btn--home-four rounded" id='applyButton'>Apply now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--apply-section End-->
+
     <!--Price Start-->
     <section class="price-three" id="pricing">
         <div class="container">
@@ -166,7 +161,7 @@
     {{--
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
                 <div>
-                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BASIC HOME PLAN</h3>
@@ -182,7 +177,7 @@
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
                 <div>
-                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">STANDARD <br> ECONOMY PLAN</h3>
@@ -198,7 +193,7 @@
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
                 <div>
-                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS <br> STARTER PLAN</h3>
@@ -214,7 +209,7 @@
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
                 <div>
-                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS <br> PREMIUM PLAN</h3>
@@ -230,7 +225,7 @@
             </div>
             <div class="price-three__item wow fadeInUp" data-wow-delay="00ms">
                 <div>
-                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet" width="120">
+                    <img style="margin-left: 50px;" src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet" width="120">
                 </div>
                 <div class="price-three__item__content">
                     <h3 style="font-size: 30px;" class="price-three__item__title">BUSINESS VIP PLAN</h3>
@@ -246,11 +241,11 @@
             </div> --}}
             <div class="row">
                 <div class="col-md-12">
-                    <img src="{{ asset('frontend/images/kazibufastnet-plans.jpg') }}" class="img-fluid" alt="">
+                    <img src="{{ asset('frontend/images/kazibufastnet-plans2.png') }}" class="img-fluid" alt="">
                 </div>
             </div>
             <div class="text-center" style="margin-top: 50px;">
-                <a href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal" class="thm-btn thm-btn--home-four">Apply Now</a>
+                <a href="#"  data-bs-toggle="modal" data-bs-target="#applyPlansModal" class="thm-btn thm-btn--home-four rounded">Apply Now</a>
             </div>
         </div>
     </section>
@@ -445,7 +440,7 @@
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
+                            <img src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->
@@ -469,7 +464,7 @@
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
+                            <img src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->
@@ -493,7 +488,7 @@
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
+                            <img src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->
@@ -517,7 +512,7 @@
                             <div class="testimonial-four__quote" style="background-image: url({{ asset('frontend/images/shapes/quote-icon.png') }});"></div>
                         </div>
                         <div class="testimonial-four__author">
-                            <img src="{{ asset('img/kazibufast.png') }}" alt="kazibufastnet">
+                            <img src="{{ asset('img/kazibufastnet.png') }}" alt="kazibufastnet">
                         </div>
                     </div>
                     <!--Testimonial Item End-->

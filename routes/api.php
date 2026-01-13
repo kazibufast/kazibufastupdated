@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\BillingController;
-
+use App\Http\Controllers\SubscriptionController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -35,3 +35,6 @@ Route::middleware('api.key')->group(function () {
     Route::get('/invoices', [InvoiceController::class, 'getInvoices']);
     Route::get('/invoices/{id}', [InvoiceController::class, 'getInvoice']);
 });
+
+Route::get('subscriptions/{id}', [SubscriptionController::class, 'getSubs']);
+// Route::post('sms', [SubscriptionController::class, 'testSms']);

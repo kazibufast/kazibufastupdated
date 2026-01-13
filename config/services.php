@@ -41,6 +41,15 @@ return [
         'from' => env('M360_FROM'),
         'enable' => (bool) env('M360_ENABLE', false),
     ],
+    'mikrotik' => [
+        'host' => env('MIKROTIK_HOST'),
+        'user' => env('MIKROTIK_USER'),
+        'pass' => env('MIKROTIK_PASS'),
+        'port' => (int) env('MIKROTIK_PORT')
+    ],
+    'branch' => [
+        'id' => env('DEFAULT_BRANCH'),
+    ],
     'messenger' => [
         'page_id' => env('MESSENGER_PAGE_ID'),
         'is_enable' => (bool) env('MESSENGER_IS_ENABLE', true),

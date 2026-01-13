@@ -18,7 +18,9 @@ use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\SalesReportController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\TextBlastController;
+use App\Services\MikrotikService;
 use App\Models\Subscription;
+use App\Http\Controllers\SmsLogController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +42,9 @@ if (request()->getHost() === 'kazibufastnet.com') {
     Route::get('/payment-portal/{id}', [BillingController::class, 'paymentPortal']);
     Route::get('/payment-portal/receipt/{id}', [BillingController::class, 'receipt']);
     Route::post('/xendit/webhook', [InvoiceController::class, 'webhook']);
+    Route::get('m360/webhook/mo', [SmsLogController::class, 'moWebhook']);
+    Route::get('m360/webhook/drl', [SmsLogController::class, 'drlWebhook']);
+    // Route::get('get/{id}', [BillingController::class, 'get']);
 } else {
     // Route::get('/frontend/landing-page', function () {
     //     return view('frontend.index'); // Or any content for testing

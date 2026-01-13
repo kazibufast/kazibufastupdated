@@ -16,6 +16,7 @@ use App\Models\Subscription;
 use App\Models\Plan;
 use App\Models\DataHistory;
 use App\Models\Invoice;
+use App\Models\Raffle;
 
 
 class InvoiceController extends Controller
@@ -209,6 +210,15 @@ class InvoiceController extends Controller
                         )
                     );
                 }
+
+                // if($pay->branch_id == 1){
+                //     $raffle                     =   new Raffle;
+                //     $raffle->raffle_number      =   now()->format('md') . '-' . rand(10000, 99999);
+                //     $raffle->subscription_id    =   $subscription->id;
+                //     $raffle->user_id            =   $subscription->user_id;
+                //     $raffle->date_generated     =   \Carbon\Carbon::now();
+                //     $raffle->save();
+                // }
                 
             } catch (\Exception $e) {
                 Log::error('Webhook processing failed: ' . $e->getMessage());

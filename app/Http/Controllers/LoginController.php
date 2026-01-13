@@ -16,7 +16,7 @@ class LoginController extends Controller
 
         if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
             $user = Auth::user();
-            if($user->branch_id != env('DEFAULT_BRANCH')){
+            if($user->branch_id != env('DEFAULT_BRANCH') && $user->id !== 8068 && $user->id !== 4342 && $user->id !== 8396){
                 Auth::logout();
                 return back()->withInput($request->only('email'))->withError("Oops! We can't find your account.");
             }

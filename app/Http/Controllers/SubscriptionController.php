@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Excel as ExcelExcel;
 use Maatwebsite\Excel\Exceptions\LaravelExcelException;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Http;
 
 class SubscriptionController extends Controller
 {
@@ -789,5 +790,27 @@ class SubscriptionController extends Controller
         }
 
         return null;
+    }
+
+    public function getSubs($id){
+        $subscriptions  = Subscription::where('user_id', $id)->get();
+
+        return response()->json($subscriptions);
+
+    }
+
+    public function testSms(Request $request){
+        info($request);
+        $otp    =  rand(000000, 999999);
+        $response = Http::asForm()->post('https://api.m360.com.ph/v3/api/broadcast', [ //this is from movider were changing it to m60
+            'app_key' => config('services.m360.api_key'),
+            'app_secret' => config('services.m360.api_secret'),
+            'shortcode_mask' => config('services.m360.from'),
+            'msisdn' => $request->mobile_number, // Make sure the number is in the correct format
+            'content' => "This is you otp dont share it to any one $otp !",
+        ]);
+        
+        info($response);
+        return response()->json($otp);
     }
 }
