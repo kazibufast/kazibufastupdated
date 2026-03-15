@@ -25,6 +25,28 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
+                                <label for="mobile_number">Mobile # <span style="color: red;">*</span></label>
+                                <input type="text" class="form-control" name="mobile_number" id="mobile_number" value="{{ old('mobile_number') }}" required>
+                                @error('mobile_number')
+                                    <span class="text-danger small">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="text" class="form-control" name="email" id="email" value="{{ old('email') }}">
+                                @error('email')
+                                    <span class="text-danger small">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
                                 <label for="purok">Purok</label>
                                 <input type="text" class="form-control" name="purok" id="purok" value="{{ old('purok') }}">
                                 @error('purok')
@@ -58,25 +80,14 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label for="mobile_number">Mobile # <span style="color: red;">*</span></label>
-                                <input type="text" class="form-control" name="mobile_number" id="mobile_number" value="{{ old('mobile_number') }}" required>
-                                @error('mobile_number')
-                                    <span class="text-danger small">{{ $message }}</span>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
                                 <label for="plan">Select Plan <span style="color: red;">*</span></label>
                                 <select name="plan" class="form-select" id="plan" required>
                                     <option value="" selected disabled>Please select your preferred Plan</option>
-                                    <option value="BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)" {{ old('plan') == 'BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)' ? 'selected' : '' }}>BASIC HOME PLAN - 15Mbps for only &#8369;995 (Can connect up to 6 devices)</option>
-                                    <option value="STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)" {{ old('plan') == 'STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)' ? 'selected' : '' }}>STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495 (Can connect up to 10 devices)</option>
-                                    <option value="BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)" {{ old('plan') == 'BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)' ? 'selected' : '' }}>BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695 (Can connect up to 12 devices)</option>
-                                    <option value="BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)" {{ old('plan') == 'BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)' ? 'selected' : '' }}>BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995 (Can connect up to 15 devices)</option>
-                                    <option value="BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)" {{ old('plan') == 'BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)' ? 'selected' : '' }}>BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495 (Can connect up to 20 devices)</option>
+                                    <option value="BASIC HOME PLAN - 15Mbps for only &#8369;995" {{ old('plan') == 'BASIC HOME PLAN - 30-50Mbps for only &#8369;995' ? 'selected' : '' }}>BASIC HOME PLAN : 30-50Mbps for only &#8369;995</option>
+                                    <option value="STANDARD ECONOMY PLAN - 35Mbps for only &#8369;1,495" {{ old('plan') == 'STANDARD ECONOMY PLAN - 35 - 100Mbps for only &#8369;1,495' ? 'selected' : '' }}>STANDARD ECONOMY PLAN : 35 - 100Mbps for only &#8369;1,495</option>
+                                    <option value="BUSINESS STARTER PLAN - 50Mbps for only &#8369;1,695" {{ old('plan') == 'BUSINESS STARTER PLAN - 75 - 150Mbps for only &#8369;1,695' ? 'selected' : '' }}>BUSINESS STARTER PLAN : 75 - 150Mbps for only &#8369;1,695</option>
+                                    <option value="BUSINESS PREMIUM PLAN - 75Mbps for only &#8369;1,995" {{ old('plan') == 'BUSINESS PREMIUM PLAN - 100 - 200Mbps for only &#8369;1,995' ? 'selected' : '' }}>BUSINESS PREMIUM PLAN : 100 - 200Mbps for only &#8369;1,995</option>
+                                    <option value="BUSINESS VIP PLAN - 100Mbps for only &#8369;2,495" {{ old('plan') == 'BUSINESS VIP PLAN - 200 - 300Mbps for only &#8369;2,495' ? 'selected' : '' }}>BUSINESS VIP PLAN : 200 - 300Mbps for only &#8369;2,495</option>
                                 </select>
                                 @error('plan')
                                     <span class="text-danger small">{{ $message }}</span>

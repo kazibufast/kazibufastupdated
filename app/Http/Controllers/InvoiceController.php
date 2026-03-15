@@ -92,6 +92,44 @@ class InvoiceController extends Controller
             $dueDate = Carbon::parse($pay->due_date);
             $penalty = 0;
 
+            $fee = 0;
+            $vat = 0;
+            $adminFees = 0;
+
+            $method  = $request->payment_method;
+            $channel = $request->payment_channel;
+            $amount  = $request->paid_amount;
+
+            if ($method === 'EWALLET') {
+
+                if ($channel === 'PAYMAYA') {
+                    $fee = $amount * 0.018; // 1.80%
+                } elseif ($channel === 'GCASH') {
+                    $fee = $amount * 0.023; // 2.30%
+                } else {
+                    $fee = $amount * 0.02; // 2.00%
+                }
+
+            } elseif ($method === 'QR_CODE') {
+
+                $fee = ($amount <= 1071) ? 15 : $amount * 0.014; // 1.40% or ₱15
+
+            } elseif ($method === 'CREDIT_CARD') {
+
+                $fee = ($amount * 0.032) + 10; // 3.20% + ₱10
+
+            } elseif ($method === 'DIRECT_DEBIT') {
+
+                $fee = ($amount <= 1500) ? 15 : $amount * 0.01; // 1% or ₱15
+
+            } else {
+
+                $fee = 20.00; // fallback/default fee
+            }
+
+            $vat = $fee * 0.12;
+            $adminFees = $fee + $vat;
+
             try {
 
                 if ($created->gt($dueDate) && $created->diffInDays($dueDate) >= 9 && $pay->is_penalty_paid == false) {
@@ -149,6 +187,7 @@ class InvoiceController extends Controller
                 $billing->user_id           =   $subscription->user_id;
                 $billing->plan_id           =   $subscription->plan_id;
                 $billing->subscription_id   =   $subscription->id;
+                $billing->unique_id         =   Carbon::now()->format('ymd') . $pay->id;
                 $billing->amount_due        =   $total_amount_due;
                 $billing->original_amount   =   Plan::find($subscription->plan_id)->price;
                 $billing->prev_balance      =   $balance;
@@ -210,6 +249,9 @@ class InvoiceController extends Controller
                         )
                     );
                 }
+
+                $pay->discount              =   $adminFees;
+                $pay->save();
 
                 // if($pay->branch_id == 1){
                 //     $raffle                     =   new Raffle;

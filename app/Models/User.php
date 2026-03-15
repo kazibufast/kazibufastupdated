@@ -72,4 +72,9 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Branch::class);
     }
+    
+    public function team()
+    {
+        return $this->belongsTo(TechnicianTeam::class);
+    }
 }

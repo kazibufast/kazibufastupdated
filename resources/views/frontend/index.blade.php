@@ -241,7 +241,7 @@
             </div> --}}
             <div class="row">
                 <div class="col-md-12">
-                    <img src="{{ asset('frontend/images/kazibufastnet-plans2.png') }}" class="img-fluid" alt="">
+                    <img src="{{ asset('frontend/images/kazibufastnet-plans3.png') }}" class="img-fluid" alt="">
                 </div>
             </div>
             <div class="text-center" style="margin-top: 50px;">
@@ -531,7 +531,7 @@
                     <div class="col-xl-6 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
                         <div class="footer-widget__column site-footer-two__about">
                             <div class="site-footer-two__about__logo">
-                                <a href="index.html"><img src="{{ asset('img/logo.png') }}" alt="kazibufastnet" width="151"></a>
+                                <a href="https://kazibufastnet.com/#"><img src="{{ asset('img/logo.png') }}" alt="kazibufastnet" width="151"></a>
                             </div>
                             <p class="site-footer-two__about__text">
                                 is a leading Internet Service Provider (ISP) based in Bohol, Philippines, dedicated to delivering high-speed, reliable, and affordable internet connectivity. With a focus on innovation and customer satisfaction, KAZIBUFASTNET offers a range of services tailored to meet the needs of residential, business, and community users, ensuring seamless online experiences across the region
@@ -556,7 +556,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
+                    <!-- <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
                         <div class="footer-widget__column footer-widget__links clearfix">
                             <h3 class="footer-widget__title">Quick Links</h3>
                             <ul class="footer-widget__links-list list-unstyled clearfix">
@@ -566,7 +566,7 @@
                                 <li><a href="sevices.html">Testimonial</a></li>
                             </ul>
                         </div>
-                    </div>
+                    </div> -->
                     <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
                         <div class="footer-widget__column footer-widget__links clearfix">
                             {{-- <h3 class="footer-widget__title">Quick Links</h3> --}}
@@ -685,6 +685,7 @@
 @section('scripts')
     <!-- Script to Enable/Disable Submit Button -->
     <script>
+
         document.addEventListener('DOMContentLoaded', function () {
             const completeName = document.getElementById('complete_name');
             const mobileNumber = document.getElementById('mobile_number');
@@ -842,5 +843,7 @@
                 html: '<img src="{{ asset("img/instruction1.png") }}" alt="Payment Image" style="max-width: 100%; height: auto; margin: 10px 0;"><img src="{{ asset("img/instruction2.png") }}" alt="Payment Image" style="max-width: 100%; height: auto; margin: 10px 0;">',
             })
         });
+        
+        $('#town').select2();
     </script>
 @endsection

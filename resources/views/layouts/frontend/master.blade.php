@@ -98,7 +98,8 @@
         <script src="{{ asset('frontend/vendors/jquery-ui/jquery-ui.js') }}"></script>
         <script src="{{ asset('frontend/vendors/timepicker/timePicker.js') }}"></script>
         <script src="{{ asset('frontend/vendors/circleType/jquery.circleType.js') }}"></script>
-        <script src="{{ asset('frontend/vendors/circleType/jquery.lettering.min.js') }}"></script>
+        <script src="{{ asset('frontend/vendors/circleType/jquery.lettering.min.js') }}"></script> 
+        <script src="{{ asset('admin/js/select2.min.js') }}"></script>
 
         <!-- template js -->
         <script src="{{ asset('frontend/js/zeinet.js') }}"></script>

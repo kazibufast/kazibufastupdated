@@ -41,6 +41,10 @@
                                         <td style="font-weight: bold; color: #000;">: {{ $formData['mobile_number'] }}</td>
                                     </tr>
                                     <tr>
+                                        <td style="width: 30%; font-weight: bold; color: #000;">Email:</td>
+                                        <td style="font-weight: bold; color: #000;">: {{ $formData['email'] }}</td>
+                                    </tr>
+                                    <tr>
                                         <td style="width: 30%; font-weight: bold; color: #000;">Selected Plan:</td>
                                         <td style="font-weight: bold; color: #000;">: {{ $formData['plan'] }}</td>
                                     </tr>

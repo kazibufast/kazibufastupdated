@@ -194,9 +194,11 @@ class PlanController extends Controller
 
     function submitPlanApplication(Request $request) 
     {
+        info('applied');
         // Validate input
         $validatedData = $request->validate([
             'complete_name' => 'required|string|max:255',
+            'email' => 'nullable|string|max:255',
             'purok' => 'nullable|string|max:255',
             'barangay' => 'nullable|string|max:255',
             'town' => 'nullable|string|max:255',
@@ -208,6 +210,7 @@ class PlanController extends Controller
         // Send email to specific address
         Mail::to('kazibufast@gmail.com')->send(new SendPlanApplicationMail($validatedData));
 
+        info('success');
         // Return response
         return back()->with('success', 'Your plan application has been successfully submitted.Thank you for providing your details. We will review your application and get back to you shortly.');
     }

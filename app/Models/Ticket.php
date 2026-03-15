@@ -17,6 +17,21 @@ class Ticket extends Model
 
     public function subscription()
     {
-        return $this->belongsTo(Subscription::class)->withTrashed();
+        return $this->belongsTo(Subscription::class);
+    }
+
+    public function client()
+    {
+        return $this->belongsTo(User::class, 'client_id', 'id');
+    }
+
+    public function issuedBy() 
+    {
+        return $this->belongsTo(User::class, 'issued_by', 'id');
+    }
+
+    public function team() 
+    {
+        return $this->belongsTo(TechnicianTeam::class);
     }
 }
